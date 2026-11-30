@@ -1,0 +1,18 @@
+{
+  "schema_version": "0.1",
+  "checked_on": "2026-10-22",
+  "archive": "user-provided data.zip",
+  "archive_sha256": "90cf8539396212ab3ce822ccf24219ab308990605744e5d93c2066e0c37226c5",
+  "json_xml_pairs_checked": 658,
+  "hash_id_title_section_mismatch_count": 0,
+  "reclassification_count": 658,
+  "source_review_count": 0,
+  "unclassified_count": 0,
+  "title_review_applied_count": 16,
+  "translation_widget_documents": 1,
+  "translation_widget_sections_processed": 63,
+  "translation_widget_content_id": "5303",
+  "original_files_changed": false,
+  "raw_contents_in_delivery_zip": false,
+  "clinical_approval": false
+}

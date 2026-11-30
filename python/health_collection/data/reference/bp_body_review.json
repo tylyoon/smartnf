@@ -1,0 +1,426 @@
+{
+  "schema_version": "0.1",
+  "reviewed_on": "2026-10-22",
+  "review_scope": "3개 실제 API 본문 읽기·공식 페이지 교차 확인·개발용 근거 매핑",
+  "sources": [
+    {
+      "content_id": "6765",
+      "title": "고혈압",
+      "source_json": "data/api/6765.json",
+      "source_sha256": "490c5afbe6b8db2a8c9c85a3dd2ce9a8c427d67ddca99d4d3608389cca17864d",
+      "public_url": "https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6765",
+      "public_updated_at_observed": "2026-10-21",
+      "rights_marker_observed": "출처표시+상업적이용금지+변경금지",
+      "api_permission_scope_status": "review_required",
+      "clinical_status": "not_approved",
+      "runtime_enabled": false
+    },
+    {
+      "content_id": "6855",
+      "title": "고혈압 환자의 식이요법",
+      "source_json": "data/api/6855.json",
+      "source_sha256": "e70480529c4bd327311cb0d6c3aef877bf33cb55bd62042d0cf45915c1773c60",
+      "public_url": "https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6855",
+      "public_updated_at_observed": "2026-09-28",
+      "rights_marker_observed": "출처표시+상업적이용금지+변경금지",
+      "api_permission_scope_status": "review_required",
+      "clinical_status": "not_approved",
+      "runtime_enabled": false
+    },
+    {
+      "content_id": "5303",
+      "title": "고혈압 환자의 운동요법",
+      "source_json": "data/api/5303.json",
+      "source_sha256": "a659ec3fa788f1b949f8face0bab57cf3e2b203800ed3e3b5bc6d40510f801a8",
+      "public_url": "https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=5303",
+      "public_updated_at_observed": "2026-04-29",
+      "rights_marker_observed": "출처표시+상업적이용금지+변경금지",
+      "api_permission_scope_status": "review_required",
+      "clinical_status": "not_approved",
+      "runtime_enabled": false
+    }
+  ],
+  "actions": [
+    {
+      "action_id": "salt",
+      "title": "짜게 먹는 습관 줄이기",
+      "evidence": [
+        {
+          "content_id": "6765",
+          "source_sha256": "490c5afbe6b8db2a8c9c85a3dd2ce9a8c427d67ddca99d4d3608389cca17864d",
+          "section_index": 20,
+          "section_id": "112",
+          "section_title": "비약물 치료"
+        },
+        {
+          "content_id": "6765",
+          "source_sha256": "490c5afbe6b8db2a8c9c85a3dd2ce9a8c427d67ddca99d4d3608389cca17864d",
+          "section_index": 26,
+          "section_id": "117",
+          "section_title": "생활습관 관리"
+        },
+        {
+          "content_id": "6855",
+          "source_sha256": "e70480529c4bd327311cb0d6c3aef877bf33cb55bd62042d0cf45915c1773c60",
+          "section_index": 4,
+          "section_id": "218",
+          "section_title": "실천 방법"
+        },
+        {
+          "content_id": "6855",
+          "source_sha256": "e70480529c4bd327311cb0d6c3aef877bf33cb55bd62042d0cf45915c1773c60",
+          "section_index": 6,
+          "section_id": "218",
+          "section_title": "실천 방법"
+        }
+      ],
+      "inputs_to_review": [
+        "현재 식습관",
+        "개인 식이 제한",
+        "소금·나트륨 단위"
+      ],
+      "mypage_record_candidates": [
+        "식사별 실천 여부",
+        "식품 영양표시 확인",
+        "메모"
+      ],
+      "numeric_or_applicability_holds": [
+        "SALT_TARGET_5_VS_6"
+      ],
+      "review_status": "body_read_design_candidate",
+      "clinical_status": "not_approved",
+      "runtime_enabled": false
+    },
+    {
+      "action_id": "balanced",
+      "title": "균형 잡힌 식사",
+      "evidence": [
+        {
+          "content_id": "6855",
+          "source_sha256": "e70480529c4bd327311cb0d6c3aef877bf33cb55bd62042d0cf45915c1773c60",
+          "section_index": 4,
+          "section_id": "218",
+          "section_title": "실천 방법"
+        },
+        {
+          "content_id": "6855",
+          "source_sha256": "e70480529c4bd327311cb0d6c3aef877bf33cb55bd62042d0cf45915c1773c60",
+          "section_index": 6,
+          "section_id": "218",
+          "section_title": "실천 방법"
+        },
+        {
+          "content_id": "6855",
+          "source_sha256": "e70480529c4bd327311cb0d6c3aef877bf33cb55bd62042d0cf45915c1773c60",
+          "section_index": 7,
+          "section_id": "222",
+          "section_title": "자주하는 질문"
+        }
+      ],
+      "inputs_to_review": [
+        "콩팥질환·칼륨 제한",
+        "알레르기",
+        "의료진 식이 지시"
+      ],
+      "mypage_record_candidates": [
+        "식품군 구성",
+        "실천 여부"
+      ],
+      "numeric_or_applicability_holds": [
+        "POTASSIUM_PERSONAL_RESTRICTIONS"
+      ],
+      "review_status": "body_read_design_candidate",
+      "clinical_status": "not_approved",
+      "runtime_enabled": false
+    },
+    {
+      "action_id": "movement",
+      "title": "걷기 등 신체활동",
+      "evidence": [
+        {
+          "content_id": "5303",
+          "source_sha256": "a659ec3fa788f1b949f8face0bab57cf3e2b203800ed3e3b5bc6d40510f801a8",
+          "section_index": 45,
+          "section_id": "218",
+          "section_title": "실천 방법"
+        },
+        {
+          "content_id": "5303",
+          "source_sha256": "a659ec3fa788f1b949f8face0bab57cf3e2b203800ed3e3b5bc6d40510f801a8",
+          "section_index": 52,
+          "section_id": "219",
+          "section_title": "일반적 실천 방법"
+        },
+        {
+          "content_id": "5303",
+          "source_sha256": "a659ec3fa788f1b949f8face0bab57cf3e2b203800ed3e3b5bc6d40510f801a8",
+          "section_index": 59,
+          "section_id": "220",
+          "section_title": "맞춤형 실천 방법"
+        },
+        {
+          "content_id": "5303",
+          "source_sha256": "a659ec3fa788f1b949f8face0bab57cf3e2b203800ed3e3b5bc6d40510f801a8",
+          "section_index": 60,
+          "section_id": "222",
+          "section_title": "자주하는 질문"
+        }
+      ],
+      "inputs_to_review": [
+        "현재 활동량",
+        "혈압 조절 상태",
+        "운동 중 증상",
+        "운동 제한·의료진 허용 범위"
+      ],
+      "mypage_record_candidates": [
+        "활동 종류",
+        "실천 시간",
+        "불편 여부"
+      ],
+      "numeric_or_applicability_holds": [
+        "EXERCISE_TOTAL_DURATION",
+        "PERSONAL_EXERCISE_LIMITS"
+      ],
+      "review_status": "body_read_design_candidate",
+      "clinical_status": "not_approved",
+      "runtime_enabled": false
+    },
+    {
+      "action_id": "weightcare",
+      "title": "적정 체중 관리",
+      "evidence": [
+        {
+          "content_id": "6765",
+          "source_sha256": "490c5afbe6b8db2a8c9c85a3dd2ce9a8c427d67ddca99d4d3608389cca17864d",
+          "section_index": 26,
+          "section_id": "117",
+          "section_title": "생활습관 관리"
+        },
+        {
+          "content_id": "6855",
+          "source_sha256": "e70480529c4bd327311cb0d6c3aef877bf33cb55bd62042d0cf45915c1773c60",
+          "section_index": 7,
+          "section_id": "222",
+          "section_title": "자주하는 질문"
+        }
+      ],
+      "inputs_to_review": [
+        "감량·유지·증량 목표",
+        "연령·임신 등 조건",
+        "개인 목표"
+      ],
+      "mypage_record_candidates": [
+        "체중",
+        "허리둘레",
+        "실천 여부"
+      ],
+      "numeric_or_applicability_holds": [
+        "PERSONAL_WEIGHT_TARGET"
+      ],
+      "review_status": "body_read_design_candidate",
+      "clinical_status": "not_approved",
+      "runtime_enabled": false
+    },
+    {
+      "action_id": "alcohol",
+      "title": "음주 줄이기·피하기",
+      "evidence": [
+        {
+          "content_id": "6765",
+          "source_sha256": "490c5afbe6b8db2a8c9c85a3dd2ce9a8c427d67ddca99d4d3608389cca17864d",
+          "section_index": 26,
+          "section_id": "117",
+          "section_title": "생활습관 관리"
+        },
+        {
+          "content_id": "6855",
+          "source_sha256": "e70480529c4bd327311cb0d6c3aef877bf33cb55bd62042d0cf45915c1773c60",
+          "section_index": 6,
+          "section_id": "218",
+          "section_title": "실천 방법"
+        }
+      ],
+      "inputs_to_review": [
+        "현재 음주 여부",
+        "음료 종류·용량",
+        "복약·개인 제한"
+      ],
+      "mypage_record_candidates": [
+        "음주 기록",
+        "실천 여부"
+      ],
+      "numeric_or_applicability_holds": [
+        "ALCOHOL_UNIT_AND_TARGET"
+      ],
+      "review_status": "body_read_design_candidate",
+      "clinical_status": "not_approved",
+      "runtime_enabled": false
+    },
+    {
+      "action_id": "smoking",
+      "title": "금연 실천",
+      "evidence": [
+        {
+          "content_id": "6765",
+          "source_sha256": "490c5afbe6b8db2a8c9c85a3dd2ce9a8c427d67ddca99d4d3608389cca17864d",
+          "section_index": 26,
+          "section_id": "117",
+          "section_title": "생활습관 관리"
+        },
+        {
+          "content_id": "6855",
+          "source_sha256": "e70480529c4bd327311cb0d6c3aef877bf33cb55bd62042d0cf45915c1773c60",
+          "section_index": 6,
+          "section_id": "218",
+          "section_title": "실천 방법"
+        }
+      ],
+      "inputs_to_review": [
+        "현재 흡연 여부",
+        "전자담배 여부",
+        "지원 필요"
+      ],
+      "mypage_record_candidates": [
+        "실천 여부",
+        "지원 이용 여부"
+      ],
+      "numeric_or_applicability_holds": [],
+      "review_status": "body_read_design_candidate",
+      "clinical_status": "not_approved",
+      "runtime_enabled": false
+    }
+  ],
+  "issues": [
+    {
+      "issue_id": "SALT_TARGET_5_VS_6",
+      "observation": "6765의 생활습관 자료는 소금 6 g/일, 6855는 소금 5 g/일을 제시한다.",
+      "evidence": [
+        {
+          "content_id": "6765",
+          "source_sha256": "490c5afbe6b8db2a8c9c85a3dd2ce9a8c427d67ddca99d4d3608389cca17864d",
+          "section_index": 26,
+          "section_id": "117",
+          "section_title": "생활습관 관리"
+        },
+        {
+          "content_id": "6855",
+          "source_sha256": "e70480529c4bd327311cb0d6c3aef877bf33cb55bd62042d0cf45915c1773c60",
+          "section_index": 4,
+          "section_id": "218",
+          "section_title": "실천 방법"
+        },
+        {
+          "content_id": "6855",
+          "source_sha256": "e70480529c4bd327311cb0d6c3aef877bf33cb55bd62042d0cf45915c1773c60",
+          "section_index": 6,
+          "section_id": "218",
+          "section_title": "실천 방법"
+        }
+      ],
+      "decision": "수치 개인 목표로 자동 채택하지 않고 기준 목적·적용 대상·최신 원 지침을 대조한다."
+    },
+    {
+      "issue_id": "EXERCISE_TOTAL_DURATION",
+      "observation": "5303의 일반적 실천 방법에 횟수·회당 시간과 주당 합계의 관계를 재확인할 표현이 있다.",
+      "evidence": [
+        {
+          "content_id": "5303",
+          "source_sha256": "a659ec3fa788f1b949f8face0bab57cf3e2b203800ed3e3b5bc6d40510f801a8",
+          "section_index": 52,
+          "section_id": "219",
+          "section_title": "일반적 실천 방법"
+        }
+      ],
+      "decision": "단일 주간 운동 목표 수치로 자동 변환하지 않는다."
+    },
+    {
+      "issue_id": "POTASSIUM_PERSONAL_RESTRICTIONS",
+      "observation": "6855에 콩팥질환과 칼륨 관련 주의가 명시되어 있다.",
+      "evidence": [
+        {
+          "content_id": "6855",
+          "source_sha256": "e70480529c4bd327311cb0d6c3aef877bf33cb55bd62042d0cf45915c1773c60",
+          "section_index": 6,
+          "section_id": "218",
+          "section_title": "실천 방법"
+        },
+        {
+          "content_id": "6855",
+          "source_sha256": "e70480529c4bd327311cb0d6c3aef877bf33cb55bd62042d0cf45915c1773c60",
+          "section_index": 7,
+          "section_id": "222",
+          "section_title": "자주하는 질문"
+        }
+      ],
+      "decision": "질환·식이 제한 확인 없이 칼륨 증량이나 보충제를 일괄 추천하지 않는다."
+    },
+    {
+      "issue_id": "MEASUREMENT_AND_GOALS",
+      "observation": "혈압 측정 환경 및 분류와 치료 목표를 구분할 필요가 있다.",
+      "evidence": [
+        {
+          "content_id": "6765",
+          "source_sha256": "490c5afbe6b8db2a8c9c85a3dd2ce9a8c427d67ddca99d4d3608389cca17864d",
+          "section_index": 13,
+          "section_id": "109",
+          "section_title": "진단 및 검사"
+        },
+        {
+          "content_id": "6765",
+          "source_sha256": "490c5afbe6b8db2a8c9c85a3dd2ce9a8c427d67ddca99d4d3608389cca17864d",
+          "section_index": 17,
+          "section_id": "110",
+          "section_title": "치료"
+        },
+        {
+          "content_id": "6765",
+          "source_sha256": "490c5afbe6b8db2a8c9c85a3dd2ce9a8c427d67ddca99d4d3608389cca17864d",
+          "section_index": 28,
+          "section_id": "120",
+          "section_title": "자주하는 질문"
+        }
+      ],
+      "decision": "단일 측정치로 진단하거나 연령·동반질환 확인 없이 치료 목표를 정하지 않는다."
+    },
+    {
+      "issue_id": "PERSONAL_EXERCISE_LIMITS",
+      "observation": "5303에 운동 전 상태 확인·증상·저항 운동 관련 주의가 포함되어 있다.",
+      "evidence": [
+        {
+          "content_id": "5303",
+          "source_sha256": "a659ec3fa788f1b949f8face0bab57cf3e2b203800ed3e3b5bc6d40510f801a8",
+          "section_index": 59,
+          "section_id": "220",
+          "section_title": "맞춤형 실천 방법"
+        },
+        {
+          "content_id": "5303",
+          "source_sha256": "a659ec3fa788f1b949f8face0bab57cf3e2b203800ed3e3b5bc6d40510f801a8",
+          "section_index": 60,
+          "section_id": "222",
+          "section_title": "자주하는 질문"
+        }
+      ],
+      "decision": "운동 종류·시간만 추출하지 않고 관련 주의와 적용 조건을 함께 검토한다."
+    },
+    {
+      "issue_id": "RIGHTS_SCOPE",
+      "observation": "세 공식 웹페이지에 동일한 공공누리 이용조건이 표시되어 있다. API 승인 범위와 웹페이지 조건을 별도로 확인한다.",
+      "decision": "이번 보고서·메타데이터를 서비스 원문 재게시/변형 허가로 간주하지 않는다."
+    },
+    {
+      "issue_id": "PERSONAL_WEIGHT_TARGET",
+      "observation": "체중 관련 목표와 적용 조건을 개인별로 확인해야 한다.",
+      "decision": "사용자 목표·연령·제한을 확인하지 않고 감량이나 단일 BMI 목표를 자동 설정하지 않는다."
+    },
+    {
+      "issue_id": "ALCOHOL_UNIT_AND_TARGET",
+      "observation": "자료에 잔 수와 알코올 g/용량 표현이 함께 등장한다.",
+      "decision": "잔을 고정 용량으로 간주하거나 음주 시작을 권하는 목표로 사용하지 않는다."
+    }
+  ],
+  "screen_code_changed": false,
+  "database_changed": false,
+  "clinical_status": "not_approved",
+  "runtime_enabled": false
+}

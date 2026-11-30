@@ -27,3 +27,22 @@ t=saveContext({initial:[{type:'CHOICE',simulation:{input:{meal:'breakfast',dishe
 // IDs used in JS must exist in the shipped template, including new checkbox/target fields.
 const html=fs.readFileSync(new URL('templates/preview/recipes/simulator.html',root),'utf8'),ids=new Set([...html.matchAll(/id="([^"]+)"/g)].map(m=>m[1]));for(const m of source.matchAll(/\$\('([^']+)'\)/g))assert(ids.has(m[1]),'Missing ID '+m[1]);
 console.log('PASS actual calendar exclusion/restore and shopping checkbox events; actual save handler multi-day roundtrip, partial failure, uncertain retry and excluded-day deletion; shipped DOM IDs');
+
+const planSource=fs.readFileSync(new URL('static/js/simulator-plan-data.js',root),'utf8');
+const planModule=await import('data:text/javascript;base64,'+Buffer.from(planSource.replace(/^import .*;\n/, '')).toString('base64'));
+const datedSlot={date:'2026-12-04',meal:'lunch'};
+const selected=[{name:'두부',servings:2.5,ingredients:[{foodId:'f',grams:250}]}];
+const oldPlan={type:'CHOICE',items:[],simulation:{input:planModule.toSimulationPlan({...datedSlot,meal:'dinner'},parts).simulation}};
+t=saveContext({initial:[oldPlan]});
+t.c.URLSearchParams=URLSearchParams;
+t.c.labels={lunch:"점심"};
+t.c.toPlan=planModule.toSimulationPlan;
+vm.runInContext(source.slice(source.indexOf('function savedPlanLink('), source.indexOf('async function saveSlots(')),t.c);
+status=element('p');
+await t.c.saveSlots([{slot:datedSlot,parts:selected}],status);
+const savedPlans=t.store.get(datedSlot.date);
+assert.equal(savedPlans[0].simulation.input.meal,'dinner');
+assert.equal(savedPlans[1].simulation.input.meal,'lunch');
+assert.equal(savedPlans[1].simulation.input.dishes[0].servings,2.5);
+assert.equal(savedPlans[1].simulation.input.dishes[0].ingredients[0].grams,250);
+assert.equal(status.children[1].href,'/mypage/plans?date=2026-12-04&meal=lunch');

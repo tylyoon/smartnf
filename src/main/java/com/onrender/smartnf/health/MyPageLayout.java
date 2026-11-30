@@ -9,7 +9,9 @@ public final class MyPageLayout {
     public static final List<String> DEFAULT=List.of("care","profile","history","privacy");
     public record State(long revision,List<String> widgets) {}
     public record Save(Long expectedRevision,List<String> widgets) {}
-    public record Prompt(String text) {}
+    public record Prompt(String text,boolean allowExternal) {
+        public Prompt(String text){this(text,false);}
+    }
     public record Suggestion(String mode,String explanation,List<String> widgets) {}
     public static List<String> validate(List<String> ids){
         if(ids==null||ids.isEmpty()||ids.size()>ALLOWED.size()||new HashSet<>(ids).size()!=ids.size())throw HealthException.invalid();

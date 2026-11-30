@@ -62,5 +62,6 @@ selector.onchange=()=>{
 };
 async function poll(){if(!document.hidden)await refresh();timer=setTimeout(poll,5000);}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh();});
+window.addEventListener('smartnf-business-changed',()=>{if(!document.hidden)refresh();});
 window.addEventListener('pagehide',()=>clearTimeout(timer));
 poll();

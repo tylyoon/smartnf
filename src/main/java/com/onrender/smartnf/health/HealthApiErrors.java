@@ -4,7 +4,7 @@ import java.util.Map;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-@RestControllerAdvice(assignableTypes={HealthApiController.class,MyPageLayoutController.class,HealthDailyController.class,MealController.class,FoodPlanController.class})
+@RestControllerAdvice(assignableTypes={HealthApiController.class,MyPageLayoutController.class,HealthDailyController.class,MealController.class,FoodPlanController.class,FoodConditionController.class})
 public class HealthApiErrors {
     @ExceptionHandler(HealthException.class) ResponseEntity<Map<String,Object>> health(HealthException error){return ResponseEntity.status(error.status()).body(Map.of("message",error.getMessage()));}
     @ExceptionHandler(org.springframework.http.converter.HttpMessageNotReadableException.class)

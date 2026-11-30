@@ -1,0 +1,67 @@
+{
+  "release": 299,
+  "base": 298,
+  "javaMainCompile": "PASS",
+  "junit": {
+    "new": 27,
+    "previous": 17,
+    "passed": 44,
+    "failed": 0,
+    "skipped": 0
+  },
+  "dom": {
+    "new": 13,
+    "previous": 15,
+    "passed": 28,
+    "failed": 0,
+    "skipped": 0
+  },
+  "migration": "V36__site_member_administration.sql",
+  "newTables": [
+    "site_admin_guard",
+    "site_admin_role_audit"
+  ],
+  "schemaTest": "Exact migration applied to temporary H2 2.4.240 MySQL mode after existing member fixtures",
+  "currentDatabaseRoleChecks": true,
+  "actualSecurityConfig": true,
+  "transactionalBeanProxy": true,
+  "lastAdminConcurrentTest": "PASS",
+  "duplicateConfirmation": "PASS",
+  "auditFailureRollback": "PASS",
+  "prior298AnonymousHomeRegression": "PASS",
+  "browserVisual": "NOT_VERIFIED_UNIX_SOCKET_BLOCKED",
+  "realMySql": "NOT_VERIFIED",
+  "userPc": "NOT_VERIFIED",
+  "productionMemberRoleWrites": false,
+  "externalProviderCalls": false,
+  "unchangedBundles": {
+    "src/main/resources/static/js/personal-mypage.js": true,
+    "src/main/resources/static/js/chat-widget.js": true
+  },
+  "files": [
+    "docs/SMARTNF_ADMIN_299_APPLY.md",
+    "docs/SMARTNF_ADMIN_299_REPORT.md",
+    "docs/SmartNF_IMPROVEMENTS.md",
+    "docs/verification/admin299-checks.json",
+    "src/main/java/com/onrender/smartnf/member/SiteMemberAdminService.java",
+    "src/main/java/com/onrender/smartnf/web/SiteMemberAdminController.java",
+    "src/main/java/com/onrender/smartnf/web/SiteMemberAdminErrors.java",
+    "src/main/java/com/onrender/smartnf/web/SmartAdminController.java",
+    "src/main/java/com/onrender/smartnf/web/SmartNavigation.java",
+    "src/main/resources/db/migration/V36__site_member_administration.sql",
+    "src/main/resources/static/css/admin-members.css",
+    "src/main/resources/static/css/smart-services.css",
+    "src/main/resources/static/js/admin-members.js",
+    "src/main/resources/static/js/my-recipe-flow.js",
+    "src/main/resources/templates/admin/audit.html",
+    "src/main/resources/templates/admin/hub.html",
+    "src/main/resources/templates/admin/members.html",
+    "src/main/resources/templates/fragments/admin-sections.html",
+    "src/main/resources/templates/health/my-recipes.html",
+    "src/test/java/com/onrender/smartnf/config/SiteMemberAdminSecurityTests.java",
+    "src/test/java/com/onrender/smartnf/member/SiteAdminTestStore.java",
+    "src/test/java/com/onrender/smartnf/member/SiteMemberAdminTests.java",
+    "src/test/java/com/onrender/smartnf/web/SiteAdminTemplateTests.java",
+    "tests/admin299-dom.test.cjs"
+  ]
+}

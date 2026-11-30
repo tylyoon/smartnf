@@ -1,0 +1,292 @@
+[
+  {
+    "id": "rda_10_4:A013000A039a",
+    "name": "멥쌀, 백미, 밥",
+    "basis": 100,
+    "version": "v-d82f6ce4b51512872246",
+    "source": "농촌진흥청 국가표준식품성분표 10.4",
+    "attribution": "농진청('25)",
+    "nutrients": {
+      "energy": {
+        "raw": 152,
+        "value": 152.0,
+        "status": "numeric",
+        "unit": "kcal"
+      },
+      "protein": {
+        "raw": 2.61,
+        "value": 2.61,
+        "status": "numeric",
+        "unit": "g"
+      },
+      "carbohydrate": {
+        "raw": 32.86,
+        "value": 32.86,
+        "status": "numeric",
+        "unit": "g"
+      },
+      "fat": {
+        "raw": 0.38,
+        "value": 0.38,
+        "status": "numeric",
+        "unit": "g"
+      },
+      "sodium": {
+        "raw": 1,
+        "value": 1.0,
+        "status": "numeric",
+        "unit": "mg"
+      },
+      "sugars": {
+        "raw": 0.01,
+        "value": 0.01,
+        "status": "numeric",
+        "unit": "g"
+      },
+      "fiber": {
+        "raw": 0.2,
+        "value": 0.2,
+        "status": "numeric",
+        "unit": "g"
+      },
+      "saturated_fat": {
+        "raw": 0.13,
+        "value": 0.13,
+        "status": "numeric",
+        "unit": "g"
+      }
+    }
+  },
+  {
+    "id": "rda_10_4:J0030000009b",
+    "name": "달걀, 삶은것",
+    "basis": 100,
+    "version": "v-d82f6ce4b51512872246",
+    "source": "농촌진흥청 국가표준식품성분표 10.4",
+    "attribution": "농진청('18)",
+    "nutrients": {
+      "energy": {
+        "raw": 145,
+        "value": 145.0,
+        "status": "numeric",
+        "unit": "kcal"
+      },
+      "protein": {
+        "raw": 13.49,
+        "value": 13.49,
+        "status": "numeric",
+        "unit": "g"
+      },
+      "carbohydrate": {
+        "raw": 1.37,
+        "value": 1.37,
+        "status": "numeric",
+        "unit": "g"
+      },
+      "fat": {
+        "raw": 8.69,
+        "value": 8.69,
+        "status": "numeric",
+        "unit": "g"
+      },
+      "sodium": {
+        "raw": 128,
+        "value": 128.0,
+        "status": "numeric",
+        "unit": "mg"
+      },
+      "sugars": {
+        "raw": 0.13,
+        "value": 0.13,
+        "status": "numeric",
+        "unit": "g"
+      },
+      "fiber": {
+        "raw": 0,
+        "value": 0.0,
+        "status": "numeric",
+        "unit": "g"
+      },
+      "saturated_fat": {
+        "raw": 2.78,
+        "value": 2.78,
+        "status": "numeric",
+        "unit": "g"
+      }
+    }
+  },
+  {
+    "id": "rda_10_4:M0090000009a",
+    "name": "우유",
+    "basis": 100,
+    "version": "v-d82f6ce4b51512872246",
+    "source": "농촌진흥청 국가표준식품성분표 10.4",
+    "attribution": "농진청('22)",
+    "nutrients": {
+      "energy": {
+        "raw": 67,
+        "value": 67.0,
+        "status": "numeric",
+        "unit": "kcal"
+      },
+      "protein": {
+        "raw": 3.09,
+        "value": 3.09,
+        "status": "numeric",
+        "unit": "g"
+      },
+      "carbohydrate": {
+        "raw": 4.86,
+        "value": 4.86,
+        "status": "numeric",
+        "unit": "g"
+      },
+      "fat": {
+        "raw": 3.85,
+        "value": 3.85,
+        "status": "numeric",
+        "unit": "g"
+      },
+      "sodium": {
+        "raw": 40,
+        "value": 40.0,
+        "status": "numeric",
+        "unit": "mg"
+      },
+      "sugars": {
+        "raw": 4.81,
+        "value": 4.81,
+        "status": "numeric",
+        "unit": "g"
+      },
+      "fiber": {
+        "raw": 0,
+        "value": 0.0,
+        "status": "numeric",
+        "unit": "g"
+      },
+      "saturated_fat": {
+        "raw": 2.17,
+        "value": 2.17,
+        "status": "numeric",
+        "unit": "g"
+      }
+    }
+  },
+  {
+    "id": "rda_10_4:H0500020000a",
+    "name": "사과, 부사, 생것",
+    "basis": 100,
+    "version": "v-d82f6ce4b51512872246",
+    "source": "농촌진흥청 국가표준식품성분표 10.4",
+    "attribution": "농진청('16)",
+    "nutrients": {
+      "energy": {
+        "raw": 53,
+        "value": 53.0,
+        "status": "numeric",
+        "unit": "kcal"
+      },
+      "protein": {
+        "raw": 0.2,
+        "value": 0.2,
+        "status": "numeric",
+        "unit": "g"
+      },
+      "carbohydrate": {
+        "raw": 14.28,
+        "value": 14.28,
+        "status": "numeric",
+        "unit": "g"
+      },
+      "fat": {
+        "raw": 0.07,
+        "value": 0.07,
+        "status": "numeric",
+        "unit": "g"
+      },
+      "sodium": {
+        "raw": 0,
+        "value": 0.0,
+        "status": "numeric",
+        "unit": "mg"
+      },
+      "sugars": {
+        "raw": 11.13,
+        "value": 11.13,
+        "status": "numeric",
+        "unit": "g"
+      },
+      "fiber": {
+        "raw": 1.7,
+        "value": 1.7,
+        "status": "numeric",
+        "unit": "g"
+      },
+      "saturated_fat": {
+        "raw": 0.01,
+        "value": 0.01,
+        "status": "numeric",
+        "unit": "g"
+      }
+    }
+  },
+  {
+    "id": "rda_10_4:D0150000009a",
+    "name": "두부",
+    "basis": 100,
+    "version": "v-d82f6ce4b51512872246",
+    "source": "농촌진흥청 국가표준식품성분표 10.4",
+    "attribution": "농진청('14)",
+    "nutrients": {
+      "energy": {
+        "raw": 97,
+        "value": 97.0,
+        "status": "numeric",
+        "unit": "kcal"
+      },
+      "protein": {
+        "raw": 9.62,
+        "value": 9.62,
+        "status": "numeric",
+        "unit": "g"
+      },
+      "carbohydrate": {
+        "raw": 3.75,
+        "value": 3.75,
+        "status": "numeric",
+        "unit": "g"
+      },
+      "fat": {
+        "raw": 4.63,
+        "value": 4.63,
+        "status": "numeric",
+        "unit": "g"
+      },
+      "sodium": {
+        "raw": 1,
+        "value": 1.0,
+        "status": "numeric",
+        "unit": "mg"
+      },
+      "sugars": {
+        "raw": 0,
+        "value": 0.0,
+        "status": "numeric",
+        "unit": "g"
+      },
+      "fiber": {
+        "raw": 2.9,
+        "value": 2.9,
+        "status": "numeric",
+        "unit": "g"
+      },
+      "saturated_fat": {
+        "raw": 0.7,
+        "value": 0.7,
+        "status": "numeric",
+        "unit": "g"
+      }
+    }
+  }
+]

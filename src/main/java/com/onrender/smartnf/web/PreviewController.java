@@ -28,6 +28,8 @@ public class PreviewController {
         "business/documents",
         "business/jobs",
         "business/payment",
+        "business/operations",
+        "business/integrations",
         "community",
         "community/notices",
         "community/board",
@@ -53,7 +55,6 @@ public class PreviewController {
         "mypage/weight",
         "mypage/feedback",
         "mypage/consent",
-        "business/data",
         "about/contact");
 
     @GetMapping("/preview/{area}")
@@ -64,6 +65,9 @@ public class PreviewController {
 
     @GetMapping("/preview/{area}/{screen}")
     public String screen(@PathVariable String area, @PathVariable String screen) {
+        if ("business".equals(area) && "data".equals(screen)) {
+            return "redirect:/admin/health/reference-data";
+        }
         if ("recipes".equals(area) && "pantry".equals(screen)) {
             return "redirect:/preview/recipes/recommend?mode=ingredients";
         }

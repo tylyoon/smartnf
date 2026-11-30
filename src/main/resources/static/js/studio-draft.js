@@ -21,12 +21,22 @@ export function stageMealTransfer(){
  const id=crypto.randomUUID(),raw=JSON.stringify({account:member(),created:Date.now(),recipes});const key=transferPrefix+member()+':'+id;
  sessionStorage.setItem(key,raw);if(sessionStorage.getItem(key)!==raw)throw Error('요리 이동을 준비하지 못했습니다. 담은 목록은 유지했습니다.');return id;
 }
+export function stageSavedRecipeTransfer(recipe){
+ if(!recipesValid([recipe]))throw Error('식단에 적용할 저장 레시피를 확인하지 못했습니다.');
+ const old=readStudioDraft();
+ const identities=new Set([...(old?.recipes||[]),recipe].map(recipeIdentity));
+ if(identities.size>30)throw Error('시뮬레이터 초안에 최대 30개 요리를 둘 수 있습니다. 기존 초안을 정리한 뒤 다시 적용해 주세요.');
+ const id=crypto.randomUUID(),key=transferPrefix+member()+':'+id;
+ const raw=JSON.stringify({account:member(),created:Date.now(),recipes:[recipe],source:'myrecipe'});
+ sessionStorage.setItem(key,raw);if(sessionStorage.getItem(key)!==raw)throw Error('레시피 이동을 준비하지 못했습니다. 원본은 유지됩니다.');return id;
+}
 export function loadMealTransfer(id){
  if(!id)return null;const raw=sessionStorage.getItem(transferPrefix+member()+':'+id);if(!raw)return null;
  const value=JSON.parse(raw);if(value.account!==member()||Date.now()-value.created>3600000||!recipesValid(value.recipes)||value.recipes.length>20)throw Error('이동할 요리를 확인하지 못했습니다. 추천 화면에서 다시 보내주세요.');return value;
 }
 export function acknowledgeMealTransfer(id,transfer){
  let changed=false;
+ if(transfer.source==='myrecipe'){sessionStorage.removeItem(transferPrefix+member()+':'+id);return false;}
  if(JSON.stringify(readDraft())===JSON.stringify(transfer.recipes)){writeDraft([]);if(readDraft().length)throw Error('초안은 보관했지만 담은 목록을 비우지 못했습니다.');}
  else if(readDraft().length)changed=true; // Never erase another tab's changed basket.
  sessionStorage.removeItem(transferPrefix+member()+':'+id);return changed;

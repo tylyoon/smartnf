@@ -1,0 +1,123 @@
+{
+  "release": 306,
+  "base": 305,
+  "date": "2026-11-25",
+  "mainCompilation": "passed-direct-Java21-with-parameters",
+  "junit": {
+    "passed": 55,
+    "new": 7,
+    "skipped": 0
+  },
+  "dom": {
+    "passed": 36,
+    "new": 5,
+    "skipped": 0
+  },
+  "chromium": {
+    "status": "not-executed-launch-failed",
+    "reason": "Chromium binary missing; /usr/bin/chromium wrapper has no executable target"
+  },
+  "untouchedLatestPatchFilesPreserved": 41,
+  "latest305FooterPreserved": true,
+  "newDatabaseMigration": false,
+  "productionDatabaseAccessed": false,
+  "externalServicesCalled": false,
+  "files": [
+    {
+      "path": "src/main/resources/templates/preview/business/documents.html",
+      "sha256": "e5cbca9b0d3be8ae40cb1bab95e184fe55dd6e30fc94a8f490c9f6a28716626a"
+    },
+    {
+      "path": "src/main/resources/templates/preview/business/integrations.html",
+      "sha256": "54b7add8de2f1a021f9787bd60a9c1da8f62e5cf4a06904db962b013a0aa0d6c"
+    },
+    {
+      "path": "src/main/resources/templates/preview/business/jobs.html",
+      "sha256": "cc697a27760f3dd22c97d90cebed5b5e902b9aa19bd7b72d5075e9b03db06118"
+    },
+    {
+      "path": "src/main/resources/templates/preview/business/operations.html",
+      "sha256": "bf1573daedb46804cc95f3768c24e6471ec2c33e12ea4b30b785a071d3d7dc15"
+    },
+    {
+      "path": "src/main/resources/templates/preview/business/orders.html",
+      "sha256": "652dae1be3211dbd3d708ffef864e9a06a9ef00512c2c364854bf727d7d2033f"
+    },
+    {
+      "path": "src/main/resources/templates/preview/business/partners.html",
+      "sha256": "0321fabbac708ca9e578f72eead99df356b75bdbcb51d7a005174bc4011e5d96"
+    },
+    {
+      "path": "src/main/resources/templates/preview/business/payment.html",
+      "sha256": "84f59e17f6620165abffd83645b6dbad38cc97725df98eff1a4facfd2638d883"
+    },
+    {
+      "path": "src/main/resources/templates/preview/business/purchase.html",
+      "sha256": "071f48a0c87c1735c98492ea1a8217c800a098edfff141a4b10367b30191f68c"
+    },
+    {
+      "path": "src/main/resources/templates/preview/business/shop.html",
+      "sha256": "5e5ebe1752968e6c4fb5ab59361d1ac80048da3755ef39501aba180d5df462fb"
+    },
+    {
+      "path": "src/main/resources/templates/preview/business.html",
+      "sha256": "35e5b94b868e3088820ae4a3b8d42ec2e46865056db95490426bf4fcbdf9a1cf"
+    },
+    {
+      "path": "src/main/resources/templates/preview/business/data.html",
+      "sha256": "108b331f539aab433a40e4893f8279b8064a5dbf74086a8b0a893db0583ebeb9"
+    },
+    {
+      "path": "src/main/resources/static/js/business-trade.js",
+      "sha256": "6867b374b4e38de40af6c8374153601d9e8798665101e07461d294269a2a5c46"
+    },
+    {
+      "path": "src/main/java/com/onrender/smartnf/web/PreviewController.java",
+      "sha256": "7da0541cd249764cbb73f8ac7b67786f1664988da1357100c912c40ebc13a6bd"
+    },
+    {
+      "path": "src/main/java/com/onrender/smartnf/web/SmartNavigation.java",
+      "sha256": "25da69016c0a15ce83a77f5918ad68ae69c36a2f014b3114b228e0cf71b180af"
+    },
+    {
+      "path": "src/main/java/com/onrender/smartnf/web/SmartAdminController.java",
+      "sha256": "217d260e786477ad07d4703e0ceab5db476db636a0916cb5074b5699bf72a778"
+    },
+    {
+      "path": "src/main/java/com/onrender/smartnf/web/SmartAssistantController.java",
+      "sha256": "910a81bfbc83aa119995f250a57ce83331b74e48c5c12919786a7575214afcd6"
+    },
+    {
+      "path": "src/main/resources/templates/admin/health-reference-data.html",
+      "sha256": "d27b1c56369a63ca2087cd02c9d4a1533a5b4750eac64440c76d9f58409b9014"
+    },
+    {
+      "path": "src/main/resources/static/css/admin-reference-data.css",
+      "sha256": "49739110bd2a1de9c6029b7a63f8f0f34cd12a9e1dd5847a2ff7098b1e481d76"
+    },
+    {
+      "path": "src/test/java/com/onrender/smartnf/web/Navigation306Tests.java",
+      "sha256": "e44ebc054289ffa11508cad1a84ff7933e7e9aec26ba371a38cb1d1468f58c5c"
+    },
+    {
+      "path": "src/test/java/com/onrender/smartnf/config/Navigation306SecurityTests.java",
+      "sha256": "7ee2e72d86d0397b706a77a60fd6f50728555dbf204b15e9f53542208ab7c14e"
+    },
+    {
+      "path": "tests/navigation306-dom.test.cjs",
+      "sha256": "bfbad635a1498cdc22c0501fed9f68cdf260faed550a99d6160cff2cde4ad568"
+    },
+    {
+      "path": "docs/SmartNF_IMPROVEMENTS.md",
+      "sha256": "b78912f332be02a495d70d37bc4e909b97937f024961251d4c75135a541c0bf6"
+    },
+    {
+      "path": "docs/SMARTNF_NAVIGATION_306_APPLY.md",
+      "sha256": "b58b3b43c375352a715db928936759f71506b47bf10510fcedbda4b7569d701d"
+    },
+    {
+      "path": "docs/SMARTNF_NAVIGATION_306_REPORT.md",
+      "sha256": "b03010cdc829d83639ef335b4bdcae449fe66032753790d602c2ed3b13e502d4"
+    }
+  ]
+}

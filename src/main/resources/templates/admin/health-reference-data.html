@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>기준 데이터 관리 · SmartNF</title>
+<link rel="stylesheet" href="/css/site.css"><link rel="stylesheet" href="/css/smart-services.css?v=299"><link rel="stylesheet" href="/css/admin-reference-data.css?v=306">
+</head><body><header th:replace="~{fragments/layout :: header}"></header>
+<main id="main" class="container smart-admin">
+  <nav class="reference-breadcrumb" aria-label="현재 위치"><a href="/admin">통합 관리자</a><span aria-hidden="true">/</span><a href="/admin/health">헬스케어 관리</a><span aria-hidden="true">/</span><span aria-current="page">기준 데이터 관리</span></nav>
+  <p class="smart-eyebrow">SMARTNF / HEALTH ADMINISTRATION</p><h1>기준 데이터 관리</h1>
+  <p>헬스케어 기준 자료의 출처·버전과 검토 흐름을 한곳에서 살펴보세요.</p>
+  <nav th:replace="~{fragments/admin-sections :: navigation}"></nav>
+  <section class="smart-admin-notice" aria-labelledby="reference-preview-title"><h2 id="reference-preview-title">읽기 전용 관리 화면 시안</h2><p>아래 표는 화면 검토용 가상 예시입니다. 실제 연결 상태를 조회하거나 입력값을 저장하지 않습니다. API 키 입력·수집 실행·데이터 수정·서비스 반영 기능은 제공하지 않습니다.</p><p>사이트 관리자만 열람할 수 있으며, 회원 개인의 건강정보 원문을 표시하지 않습니다.</p></section>
+  <section aria-labelledby="reference-sources-title"><h2 id="reference-sources-title">기준 자료와 출처 후보</h2>
+    <div class="reference-table-wrap" tabindex="0" role="region" aria-label="기준 자료 시안 표 — 가로로 이동해 확인"><table class="reference-table"><caption>화면 검토용 가상 데이터 · 실제 수집 상태와 구분</caption><thead><tr><th scope="col">데이터</th><th scope="col">제공처 후보</th><th scope="col">예시 상태</th><th scope="col">확보 방식 예시</th></tr></thead><tbody>
+      <tr><td>건강정보</td><td>질병관리청 국가건강정보포털</td><td>신청·이용조건 확인 전</td><td>승인된 OpenAPI/원문 연결</td></tr>
+      <tr><td>식품 영양</td><td>식약처 식품영양성분DB</td><td>샘플 호출 전</td><td>공공데이터 API</td></tr>
+      <tr><td>원재료 성분</td><td>농촌진흥청 식품성분 DB</td><td>버전·조건 확인</td><td>API/파일</td></tr>
+      <tr><td>레시피</td><td>식약처 COOKRCP01</td><td>운영 조건 확인 전</td><td>API</td></tr>
+      <tr><td>영양 기준</td><td>2025 KDRIs</td><td>수치 추출·검토 전</td><td>검토 후 버전 등록</td></tr>
+    </tbody></table></div>
+  </section>
+  <section class="smart-admin-grid" aria-label="기준 자료 운영 흐름 시안">
+    <article><h2>수집과 서비스 반영 분리</h2><p>원본 확보 → 단위·중복·누락 검증 → 변경 검토 → 서비스 반영. 실패 시 직전 검토 자료를 보존하는 흐름을 검토합니다.</p></article>
+    <article><h2>운영 중 추적할 항목</h2><p>출처·자료 ID·버전·기준일·수집일·해시·권리 조건·오류·재실행·검토자를 관리하는 구상입니다.</p></article>
+    <article><h2>예시 상태와 실제 결과 구분</h2><p>이 시안의 표는 사이트 전체의 수집·적재 여부를 판정하지 않습니다. 기존 영양 검색·추천 서비스의 실제 사용 자료와 운영 결과는 해당 기능에서 확인하세요.</p></article>
+  </section>
+  <p><a class="button" href="/admin/health">헬스케어 관리로 돌아가기</a></p>
+</main><footer th:replace="~{fragments/layout :: footer}"></footer></body></html>

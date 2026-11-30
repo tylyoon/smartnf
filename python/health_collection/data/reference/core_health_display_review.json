@@ -1,0 +1,420 @@
+{
+  "schema_version": "0.1",
+  "checked_at": "2026-10-22",
+  "scope": "targeted_section_review_for_existing_frontend_actions",
+  "raw_bodies_included": false,
+  "sources": [
+    {
+      "content_id": "3388",
+      "title": "당뇨환자의 식이요법",
+      "raw_sha256": "79be9a45aaf68f933539f8d6083aa0d1137efae687de783374988599f0622d94",
+      "reviewed_section_indices": [
+        2
+      ],
+      "reviewed_sections": [
+        {
+          "index": 2,
+          "title": "실천 방법",
+          "id": "218"
+        }
+      ],
+      "status": "targeted_sections_read_display_mapping_only",
+      "clinical_status": "not_approved",
+      "runtime_rules_enabled": false
+    },
+    {
+      "content_id": "3390",
+      "title": "당뇨환자의 운동요법",
+      "raw_sha256": "5c1214313f3ee916f1eb0c56ff2a7a6be3ac926a4cd84aa568be9f3fb5d27b13",
+      "reviewed_section_indices": [
+        2,
+        4
+      ],
+      "reviewed_sections": [
+        {
+          "index": 2,
+          "title": "평가 및 검사",
+          "id": "217"
+        },
+        {
+          "index": 4,
+          "title": "평가 및 검사",
+          "id": "217"
+        }
+      ],
+      "status": "targeted_sections_read_display_mapping_only",
+      "clinical_status": "not_approved",
+      "runtime_rules_enabled": false
+    },
+    {
+      "content_id": "6714",
+      "title": "이상지질혈증 식사요법",
+      "raw_sha256": "2b6d18476c77e3ae28e43a642f4935924cde74db18b0d4e4bb8f88ca11f5e460",
+      "reviewed_section_indices": [
+        5,
+        6
+      ],
+      "reviewed_sections": [
+        {
+          "index": 5,
+          "title": "실천 방법",
+          "id": "218"
+        },
+        {
+          "index": 6,
+          "title": "일반적 실천 방법",
+          "id": "219"
+        }
+      ],
+      "status": "targeted_sections_read_display_mapping_only",
+      "clinical_status": "not_approved",
+      "runtime_rules_enabled": false
+    },
+    {
+      "content_id": "6715",
+      "title": "이상지질혈증",
+      "raw_sha256": "63a616e40024684ab937d8ebefea29ac78d3c2ea6fa85801a39869ccba5aef35",
+      "reviewed_section_indices": [
+        21
+      ],
+      "reviewed_sections": [
+        {
+          "index": 21,
+          "title": "비약물 치료",
+          "id": "112"
+        }
+      ],
+      "status": "targeted_sections_read_display_mapping_only",
+      "clinical_status": "not_approved",
+      "runtime_rules_enabled": false
+    },
+    {
+      "content_id": "6547",
+      "title": "건강한 체중조절을 위한 식사",
+      "raw_sha256": "125b09af66242822e50f87f215161c60e763c743a2690431fb74fa782062da83",
+      "reviewed_section_indices": [
+        0,
+        16,
+        17,
+        21
+      ],
+      "reviewed_sections": [
+        {
+          "index": 0,
+          "title": "요약문",
+          "id": "3672"
+        },
+        {
+          "index": 16,
+          "title": "실천 방법",
+          "id": "218"
+        },
+        {
+          "index": 17,
+          "title": "맞춤형 실천 방법",
+          "id": "220"
+        },
+        {
+          "index": 21,
+          "title": "자주하는 질문",
+          "id": "222"
+        }
+      ],
+      "status": "targeted_sections_read_display_mapping_only",
+      "clinical_status": "not_approved",
+      "runtime_rules_enabled": false
+    },
+    {
+      "content_id": "6694",
+      "title": "비만",
+      "raw_sha256": "4e6d50d6d0da04dfeb820668a15ab9c6303488ad006cfc472ad6228f025a8aff",
+      "reviewed_section_indices": [
+        0,
+        15,
+        17
+      ],
+      "reviewed_sections": [
+        {
+          "index": 0,
+          "title": "요약문",
+          "id": "3672"
+        },
+        {
+          "index": 15,
+          "title": "맞춤형 실천 방법",
+          "id": "220"
+        },
+        {
+          "index": 17,
+          "title": "맞춤형 실천 방법",
+          "id": "220"
+        }
+      ],
+      "status": "targeted_sections_read_display_mapping_only",
+      "clinical_status": "not_approved",
+      "runtime_rules_enabled": false
+    },
+    {
+      "content_id": "6693",
+      "title": "식이영양",
+      "raw_sha256": "dc5d25e34cce7e4e3b06f5003aa64d6b152d8efd32564a6b38b711cd304a577c",
+      "reviewed_section_indices": [
+        0,
+        10
+      ],
+      "reviewed_sections": [
+        {
+          "index": 0,
+          "title": "요약문",
+          "id": "3672"
+        },
+        {
+          "index": 10,
+          "title": "일반적 실천 방법",
+          "id": "219"
+        }
+      ],
+      "status": "targeted_sections_read_display_mapping_only",
+      "clinical_status": "not_approved",
+      "runtime_rules_enabled": false
+    },
+    {
+      "content_id": "6763",
+      "title": "영양표시 읽는 법! 알려드리겠습니다!",
+      "raw_sha256": "df2c84a30495351b6c0d3cce4086842fbe785082a74a637b8e53063e32621688",
+      "reviewed_section_indices": [
+        0,
+        12
+      ],
+      "reviewed_sections": [
+        {
+          "index": 0,
+          "title": "요약문",
+          "id": "3672"
+        },
+        {
+          "index": 12,
+          "title": "개요",
+          "id": "211"
+        }
+      ],
+      "status": "targeted_sections_read_display_mapping_only",
+      "clinical_status": "not_approved",
+      "runtime_rules_enabled": false
+    },
+    {
+      "content_id": "5293",
+      "title": "운동",
+      "raw_sha256": "a7d5076ed821fd2ec9ffe873b26f165075603515079bc576e1351a3216081ec4",
+      "reviewed_section_indices": [
+        9,
+        11,
+        18,
+        22
+      ],
+      "reviewed_sections": [
+        {
+          "index": 9,
+          "title": "평가 및 검사",
+          "id": "217"
+        },
+        {
+          "index": 11,
+          "title": "실천 방법",
+          "id": "218"
+        },
+        {
+          "index": 18,
+          "title": "맞춤형 실천 방법",
+          "id": "220"
+        },
+        {
+          "index": 22,
+          "title": "맞춤형 실천 방법",
+          "id": "220"
+        }
+      ],
+      "status": "targeted_sections_read_display_mapping_only",
+      "clinical_status": "not_approved",
+      "runtime_rules_enabled": false
+    },
+    {
+      "content_id": "6251",
+      "title": "신체활동! 알려드리겠습니다!",
+      "raw_sha256": "417addc320e2506ae95bc7d337619281c25bf6a57bf48d2566b2c2d1f8d49621",
+      "reviewed_section_indices": [
+        0,
+        10,
+        12
+      ],
+      "reviewed_sections": [
+        {
+          "index": 0,
+          "title": "개요",
+          "id": "211"
+        },
+        {
+          "index": 10,
+          "title": "평가 및 검사",
+          "id": "217"
+        },
+        {
+          "index": 12,
+          "title": "평가 및 검사",
+          "id": "217"
+        }
+      ],
+      "status": "targeted_sections_read_display_mapping_only",
+      "clinical_status": "not_approved",
+      "runtime_rules_enabled": false
+    }
+  ],
+  "display_sources": {
+    "3388": {
+      "title": "당뇨환자의 식이요법"
+    },
+    "3390": {
+      "title": "당뇨환자의 운동요법"
+    },
+    "6714": {
+      "title": "이상지질혈증 식사요법"
+    },
+    "6715": {
+      "title": "이상지질혈증"
+    },
+    "6547": {
+      "title": "건강한 체중조절을 위한 식사"
+    },
+    "6694": {
+      "title": "비만"
+    },
+    "6693": {
+      "title": "식이영양"
+    },
+    "6763": {
+      "title": "영양표시 읽는 법! 알려드리겠습니다!"
+    },
+    "5293": {
+      "title": "운동"
+    },
+    "6251": {
+      "title": "신체활동! 알려드리겠습니다!"
+    }
+  },
+  "action_scope_map": {
+    "bmi": {
+      "weightcare": [
+        "6547",
+        "6694"
+      ],
+      "balanced": [
+        "6693",
+        "6763"
+      ],
+      "regular": [
+        "6693",
+        "6547"
+      ],
+      "sugar": [
+        "6693",
+        "6763"
+      ],
+      "movement": [
+        "5293",
+        "6251"
+      ]
+    },
+    "glucose": {
+      "regular": [
+        "3388"
+      ],
+      "sugar": [
+        "3388",
+        "6763"
+      ],
+      "balanced": [
+        "3388",
+        "6693"
+      ],
+      "movement": [
+        "3390",
+        "5293"
+      ],
+      "weightcare": [
+        "6547",
+        "6694"
+      ]
+    },
+    "lipid": {
+      "fat": [
+        "6714",
+        "6715",
+        "6763"
+      ],
+      "sugar": [
+        "6715",
+        "6714",
+        "6763"
+      ],
+      "balanced": [
+        "6714",
+        "6693"
+      ],
+      "movement": [
+        "6715",
+        "5293"
+      ],
+      "weightcare": [
+        "6715",
+        "6547"
+      ],
+      "alcohol": [
+        "6715",
+        "6714"
+      ]
+    },
+    "habits": {
+      "regular": [
+        "6693",
+        "6547"
+      ],
+      "balanced": [
+        "6693",
+        "6763"
+      ],
+      "sugar": [
+        "6693",
+        "6763"
+      ],
+      "salt": [
+        "6693",
+        "6763"
+      ],
+      "late": [
+        "6547"
+      ]
+    },
+    "activity": {
+      "movement": [
+        "5293",
+        "6251"
+      ],
+      "balanced": [
+        "6693",
+        "6763"
+      ],
+      "weightcare": [
+        "6547",
+        "6694"
+      ],
+      "alcohol": [
+        "6855",
+        "6765"
+      ],
+      "smoking": [
+        "6855",
+        "6765"
+      ]
+    }
+  }
+}

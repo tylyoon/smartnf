@@ -1,0 +1,16 @@
+{
+  "jobs": [
+    {
+      "sourceType": "CRAWL",
+      "provider": "HOMEPLUS",
+      "url": "https://m.my.homeplus.co.kr/leaflet",
+      "input": "flyer.local.html",
+      "merchant": "홈플러스",
+      "branch": "실제 적용 점포를 입력",
+      "validFrom": "",
+      "validTo": "",
+      "priceKind": "FLYER",
+      "conditions": "원문의 회원·카드·행사 조건을 입력"
+    }
+  ]
+}

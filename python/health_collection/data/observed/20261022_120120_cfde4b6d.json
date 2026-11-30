@@ -1,0 +1,27 @@
+{
+  "schema_version": "0.1",
+  "checked_at": "2026-10-22T12:01:20.090908+09:00",
+  "collection_scope": "public_metadata_only",
+  "body_saved": false,
+  "warning": "메타데이터 확인은 본문 수집/이용허락/임상 승인/변경 없음 보장이 아님",
+  "results": [
+    {
+      "source_id": "kdca-bp-6765",
+      "url": "https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6765",
+      "checked_at": "2026-10-22T12:01:06.927748+09:00",
+      "rights_status": "review_required",
+      "clinical_status": "not_approved",
+      "runtime_enabled": false,
+      "robots_status": "not_provided_404",
+      "page_title": "고혈압 | 국가건강정보포털 | 질병관리청 고혈압 | 국가건강정보포털 | 질병관리청",
+      "expected_title_found": true,
+      "published_at": "2025-08-01",
+      "updated_at": "2026-10-21",
+      "rights_marker_seen": true,
+      "metadata_sha256": "7f7ecd56f179cb0410f0744bad517c547982b943609f87673c078c5e3f0864ae",
+      "status": "metadata_checked",
+      "http_status": 200,
+      "metadata_changed": null
+    }
+  ]
+}

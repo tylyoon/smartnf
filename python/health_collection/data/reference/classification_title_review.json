@@ -1,0 +1,169 @@
+{
+  "schema_version": "0.1",
+  "reviewed_on": "2026-10-22",
+  "review_scope": "title_and_classification_metadata_only",
+  "clinical_status": "not_approved",
+  "records": [
+    {
+      "content_id": "1402",
+      "expected_title": "안외상(외상성 망막박리)",
+      "source_sha256": "a84607bb0164d52db082f46a2da1134fec3cd0e98912b0842ffebc7013ee4b8d",
+      "topic_groups": [
+        "눈 건강"
+      ],
+      "content_roles": [],
+      "basis": "제목에서 확인한 주제 분류. 임상 내용·적용 대상 검토 아님."
+    },
+    {
+      "content_id": "1403",
+      "expected_title": "안외상(외상성 백내장 및 수정체 이탈)",
+      "source_sha256": "9ecdde466aeb95badb0bcd329a66be4214fbb857bef9b49b5278f9edba00c4e1",
+      "topic_groups": [
+        "눈 건강"
+      ],
+      "content_roles": [],
+      "basis": "제목에서 확인한 주제 분류. 임상 내용·적용 대상 검토 아님."
+    },
+    {
+      "content_id": "3627",
+      "expected_title": "척추의 형태 이상",
+      "source_sha256": "8246f1421b9ea763d166a52e897675bf83328d2dfb469343706fcbb58da532d9",
+      "topic_groups": [
+        "근육·뼈"
+      ],
+      "content_roles": [],
+      "basis": "제목에서 확인한 주제 분류. 임상 내용·적용 대상 검토 아님."
+    },
+    {
+      "content_id": "5689",
+      "expected_title": "자극접촉피부염",
+      "source_sha256": "eb50feb286cfea7438c4b7973edeb0f8253bf8232a9820d5aa35e6145172da8e",
+      "topic_groups": [
+        "피부 건강"
+      ],
+      "content_roles": [],
+      "basis": "제목에서 확인한 주제 분류. 임상 내용·적용 대상 검토 아님."
+    },
+    {
+      "content_id": "5838",
+      "expected_title": "수질오염",
+      "source_sha256": "328e5e91b15fd0736b316ceca8d0aecd3661132e95c7b83b17cd58f44332effc",
+      "topic_groups": [
+        "환경 건강"
+      ],
+      "content_roles": [],
+      "basis": "제목에서 확인한 주제 분류. 임상 내용·적용 대상 검토 아님."
+    },
+    {
+      "content_id": "6248",
+      "expected_title": "바이러스성출혈열",
+      "source_sha256": "3f18364a6f3a30abbc252965c7e94c60ad77e57e23c8222c3faee18a60c6db8e",
+      "topic_groups": [
+        "감염·위생"
+      ],
+      "content_roles": [],
+      "basis": "제목에서 확인한 주제 분류. 임상 내용·적용 대상 검토 아님."
+    },
+    {
+      "content_id": "6293",
+      "expected_title": "세포검사",
+      "source_sha256": "9e4db8f74cecc8b7fc5c59fd9092a2347fa8d3d9a1cbf3fde68af186d22d6776",
+      "topic_groups": [
+        "검사 정보"
+      ],
+      "content_roles": [],
+      "basis": "제목에서 확인한 주제 분류. 임상 내용·적용 대상 검토 아님."
+    },
+    {
+      "content_id": "6481",
+      "expected_title": "얼굴떨림(얼굴연축)",
+      "source_sha256": "134ffa8d0c334db7861ddab6a9ffbeea43ae807bed5c3b45152e3d7162025247",
+      "topic_groups": [
+        "신경 건강"
+      ],
+      "content_roles": [],
+      "basis": "제목에서 확인한 주제 분류. 임상 내용·적용 대상 검토 아님."
+    },
+    {
+      "content_id": "6493",
+      "expected_title": "연조직염과 종기(종기)",
+      "source_sha256": "b675b6359ebaff5c9c617e4c60723d6fa0a30e089cf3ff11d9afd7e973c90d43",
+      "topic_groups": [
+        "피부 건강"
+      ],
+      "content_roles": [],
+      "basis": "제목에서 확인한 주제 분류. 임상 내용·적용 대상 검토 아님."
+    },
+    {
+      "content_id": "6545",
+      "expected_title": "손씻기",
+      "source_sha256": "692a9ff08d70ec10a0395379482723f53106f173e3231ca6b7b75ad7427aa423",
+      "topic_groups": [
+        "감염·위생"
+      ],
+      "content_roles": [],
+      "basis": "제목에서 확인한 주제 분류. 임상 내용·적용 대상 검토 아님."
+    },
+    {
+      "content_id": "6571",
+      "expected_title": "라미네이트 치료",
+      "source_sha256": "5161c4f19f13f89e721cbd6177ab13280ad0c484d489fa87c3fb971693f29958",
+      "topic_groups": [
+        "구강·치아"
+      ],
+      "content_roles": [],
+      "basis": "제목에서 확인한 주제 분류. 임상 내용·적용 대상 검토 아님."
+    },
+    {
+      "content_id": "6872",
+      "expected_title": "외이도염(알레르기 외이도염)",
+      "source_sha256": "20970bda58a1803f24fec4fe8b14988f3d178caad85686a4ea50bb4e7ea24327",
+      "topic_groups": [
+        "귀 건강"
+      ],
+      "content_roles": [],
+      "basis": "제목에서 확인한 주제 분류. 임상 내용·적용 대상 검토 아님."
+    },
+    {
+      "content_id": "6892",
+      "expected_title": "간의 양성종양(담관낭선종)",
+      "source_sha256": "791371a0ef26411b5df75d7751d72da130890171faa21f6a12637326d4640f89",
+      "topic_groups": [
+        "간 건강"
+      ],
+      "content_roles": [],
+      "basis": "제목에서 확인한 주제 분류. 임상 내용·적용 대상 검토 아님."
+    },
+    {
+      "content_id": "6893",
+      "expected_title": "간의 양성종양(국소결절증식증)",
+      "source_sha256": "26efbd6f20abaca62bba57b7b57be1956f557dd707605cb32866cad19ffdc347",
+      "topic_groups": [
+        "간 건강"
+      ],
+      "content_roles": [],
+      "basis": "제목에서 확인한 주제 분류. 임상 내용·적용 대상 검토 아님."
+    },
+    {
+      "content_id": "6964",
+      "expected_title": "간의 양성종양(간낭종)",
+      "source_sha256": "f895d127565ff3e28aaa2e5478d421eea591bf218f7d8c156d1f57d057895c79",
+      "topic_groups": [
+        "간 건강"
+      ],
+      "content_roles": [],
+      "basis": "제목에서 확인한 주제 분류. 임상 내용·적용 대상 검토 아님."
+    },
+    {
+      "content_id": "2052",
+      "expected_title": "겨울철 대표 질환별 응급조치 요령",
+      "source_sha256": "1e5fc718f3df8178cb862a0b11ed7ef17d8388329a0783d6a806535cef411e83",
+      "topic_groups": [],
+      "content_roles": [
+        "건강 지식",
+        "응급대처 정보"
+      ],
+      "basis": "제목의 응급조치 요령에 따른 용도 분류. 응급 처치 내용 승인 아님."
+    }
+  ]
+}

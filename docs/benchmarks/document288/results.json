@@ -1,0 +1,2633 @@
+{
+  "scope": "SYNTHETIC_OFFLINE_LOCAL_OCR_ONLY",
+  "date": "2026-11-20",
+  "python": "3.12.14",
+  "language": "kor+eng",
+  "baselineSha256": "945bde05ff9a1cdd6baac5eff55359bd4dc4d8ee9cf218485c81cc0edf01f378",
+  "cases": [
+    {
+      "name": "wide.png",
+      "group": "SYNTHETIC_REGRESSION",
+      "sha256": "41078c49e0db5241022d5dffe47d50034a1f2e89d76b66a4ab9fb4c7031d98bc",
+      "before287": {
+        "seconds": 0.669,
+        "ocrHits": 17,
+        "fields": 21,
+        "nameHits": 0,
+        "names": 3,
+        "structuredHits": 0,
+        "expectedRows": 3,
+        "actualRows": 0,
+        "falseRows": 0,
+        "missingRows": 3,
+        "errors": [
+          {
+            "row": 1,
+            "field": "supplier",
+            "expected": "테스트 농장",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 1,
+            "field": "item",
+            "expected": "토마토 2kg",
+            "stage": "OCR_EVIDENCE",
+            "actual": "토 마 토 28 4 포 장 7000 0 28000"
+          },
+          {
+            "row": 1,
+            "field": "item",
+            "expected": "토마토 2kg",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 1,
+            "field": "qty",
+            "expected": "4",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 1,
+            "field": "quantityUnit",
+            "expected": "pack",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 1,
+            "field": "unitPrice",
+            "expected": "7000",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 1,
+            "field": "tax",
+            "expected": "0",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 1,
+            "field": "total",
+            "expected": "28000",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "supplier",
+            "expected": "테스트 농장",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "item",
+            "expected": "우유 500ml",
+            "stage": "OCR_EVIDENCE",
+            "actual": "우유 50007 2 포 장 2000 400 4400"
+          },
+          {
+            "row": 2,
+            "field": "item",
+            "expected": "우유 500ml",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "qty",
+            "expected": "2",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "quantityUnit",
+            "expected": "pack",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "unitPrice",
+            "expected": "2000",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "tax",
+            "expected": "400",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "total",
+            "expected": "4400",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 3,
+            "field": "supplier",
+            "expected": "테스트 농장",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 3,
+            "field": "item",
+            "expected": "쌀 10kg",
+            "stage": "OCR_EVIDENCE",
+            "actual": "쌀 1066 포장 32000 0 32000"
+          },
+          {
+            "row": 3,
+            "field": "item",
+            "expected": "쌀 10kg",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 3,
+            "field": "qty",
+            "expected": "1",
+            "stage": "OCR_EVIDENCE",
+            "actual": "쌀 1066 포장 32000 0 32000"
+          },
+          {
+            "row": 3,
+            "field": "qty",
+            "expected": "1",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 3,
+            "field": "quantityUnit",
+            "expected": "pack",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 3,
+            "field": "unitPrice",
+            "expected": "32000",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 3,
+            "field": "tax",
+            "expected": "0",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 3,
+            "field": "total",
+            "expected": "32000",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          }
+        ],
+        "engines": [
+          "OCR"
+        ]
+      },
+      "after288": {
+        "seconds": 1.33,
+        "ocrHits": 19,
+        "fields": 21,
+        "nameHits": 2,
+        "names": 3,
+        "structuredHits": 0,
+        "expectedRows": 3,
+        "actualRows": 0,
+        "falseRows": 0,
+        "missingRows": 3,
+        "errors": [
+          {
+            "row": 1,
+            "field": "supplier",
+            "expected": "테스트 농장",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 1,
+            "field": "item",
+            "expected": "토마토 2kg",
+            "stage": "OCR_EVIDENCE",
+            "actual": "토 마 토 28 4 포 장 7000 0 28000"
+          },
+          {
+            "row": 1,
+            "field": "item",
+            "expected": "토마토 2kg",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 1,
+            "field": "qty",
+            "expected": "4",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 1,
+            "field": "quantityUnit",
+            "expected": "pack",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 1,
+            "field": "unitPrice",
+            "expected": "7000",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 1,
+            "field": "tax",
+            "expected": "0",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 1,
+            "field": "total",
+            "expected": "28000",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "supplier",
+            "expected": "테스트 농장",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "item",
+            "expected": "우유 500ml",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "qty",
+            "expected": "2",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "quantityUnit",
+            "expected": "pack",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "unitPrice",
+            "expected": "2000",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "tax",
+            "expected": "400",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "total",
+            "expected": "4400",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 3,
+            "field": "supplier",
+            "expected": "테스트 농장",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 3,
+            "field": "item",
+            "expected": "쌀 10kg",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 3,
+            "field": "qty",
+            "expected": "1",
+            "stage": "OCR_EVIDENCE",
+            "actual": "쌀 10kg 포장 32000 0 32000"
+          },
+          {
+            "row": 3,
+            "field": "qty",
+            "expected": "1",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 3,
+            "field": "quantityUnit",
+            "expected": "pack",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 3,
+            "field": "unitPrice",
+            "expected": "32000",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 3,
+            "field": "tax",
+            "expected": "0",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 3,
+            "field": "total",
+            "expected": "32000",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          }
+        ],
+        "engines": [
+          "OCR"
+        ]
+      }
+    },
+    {
+      "name": "receipt.jpg",
+      "group": "SYNTHETIC_REGRESSION",
+      "sha256": "481e477933f1b21195950f5f05893e7dd7ed3dad473e549f7907dcaf9434c912",
+      "before287": {
+        "seconds": 0.542,
+        "ocrHits": 12,
+        "fields": 14,
+        "nameHits": 1,
+        "names": 2,
+        "structuredHits": 0,
+        "expectedRows": 2,
+        "actualRows": 0,
+        "falseRows": 0,
+        "missingRows": 2,
+        "errors": [
+          {
+            "row": 1,
+            "field": "supplier",
+            "expected": "테스트 농장",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 1,
+            "field": "item",
+            "expected": "양송이 1kg",
+            "stage": "OCR_EVIDENCE",
+            "actual": "양송이 18 3 포 장 9900 0 27000"
+          },
+          {
+            "row": 1,
+            "field": "item",
+            "expected": "양송이 1kg",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 1,
+            "field": "qty",
+            "expected": "3",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 1,
+            "field": "quantityUnit",
+            "expected": "pack",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 1,
+            "field": "unitPrice",
+            "expected": "9000",
+            "stage": "OCR_EVIDENCE",
+            "actual": "양송이 18 3 포 장 9900 0 27000"
+          },
+          {
+            "row": 1,
+            "field": "unitPrice",
+            "expected": "9000",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 1,
+            "field": "tax",
+            "expected": "0",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 1,
+            "field": "total",
+            "expected": "27000",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "supplier",
+            "expected": "테스트 농장",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "item",
+            "expected": "후추 100g 병",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "qty",
+            "expected": "2",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "quantityUnit",
+            "expected": "pack",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "unitPrice",
+            "expected": "3000",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "tax",
+            "expected": "600",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "total",
+            "expected": "6600",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          }
+        ],
+        "engines": [
+          "OCR"
+        ]
+      },
+      "after288": {
+        "seconds": 1.098,
+        "ocrHits": 12,
+        "fields": 14,
+        "nameHits": 1,
+        "names": 2,
+        "structuredHits": 0,
+        "expectedRows": 2,
+        "actualRows": 0,
+        "falseRows": 0,
+        "missingRows": 2,
+        "errors": [
+          {
+            "row": 1,
+            "field": "supplier",
+            "expected": "테스트 농장",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 1,
+            "field": "item",
+            "expected": "양송이 1kg",
+            "stage": "OCR_EVIDENCE",
+            "actual": "양송이 18 3 포 장 9900 0 27000"
+          },
+          {
+            "row": 1,
+            "field": "item",
+            "expected": "양송이 1kg",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 1,
+            "field": "qty",
+            "expected": "3",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 1,
+            "field": "quantityUnit",
+            "expected": "pack",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 1,
+            "field": "unitPrice",
+            "expected": "9000",
+            "stage": "OCR_EVIDENCE",
+            "actual": "양송이 18 3 포 장 9900 0 27000"
+          },
+          {
+            "row": 1,
+            "field": "unitPrice",
+            "expected": "9000",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 1,
+            "field": "tax",
+            "expected": "0",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 1,
+            "field": "total",
+            "expected": "27000",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "supplier",
+            "expected": "테스트 농장",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "item",
+            "expected": "후추 100g 병",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "qty",
+            "expected": "2",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "quantityUnit",
+            "expected": "pack",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "unitPrice",
+            "expected": "3000",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "tax",
+            "expected": "600",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "total",
+            "expected": "6600",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          }
+        ],
+        "engines": [
+          "OCR"
+        ]
+      }
+    },
+    {
+      "name": "low-contrast.png",
+      "group": "SYNTHETIC_REGRESSION",
+      "sha256": "6e038b138b6c8014a3068185ccc9a6a07658e07218785b6b3a511eb156f2190d",
+      "before287": {
+        "seconds": 0.651,
+        "ocrHits": 13,
+        "fields": 21,
+        "nameHits": 0,
+        "names": 3,
+        "structuredHits": 0,
+        "expectedRows": 3,
+        "actualRows": 0,
+        "falseRows": 0,
+        "missingRows": 3,
+        "errors": [
+          {
+            "row": 1,
+            "field": "supplier",
+            "expected": "테스트 농장",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 1,
+            "field": "item",
+            "expected": "토마토 2kg",
+            "stage": "OCR_EVIDENCE",
+            "actual": "토마토 28 4 포 장 7000 0 28000"
+          },
+          {
+            "row": 1,
+            "field": "item",
+            "expected": "토마토 2kg",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 1,
+            "field": "qty",
+            "expected": "4",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 1,
+            "field": "quantityUnit",
+            "expected": "pack",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 1,
+            "field": "unitPrice",
+            "expected": "7000",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 1,
+            "field": "tax",
+            "expected": "0",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 1,
+            "field": "total",
+            "expected": "28000",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "supplier",
+            "expected": "테스트 농장",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "item",
+            "expected": "우유 500ml",
+            "stage": "OCR_EVIDENCE",
+            "actual": "우유 50001 2 포 장 2000 400 4400"
+          },
+          {
+            "row": 2,
+            "field": "item",
+            "expected": "우유 500ml",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "qty",
+            "expected": "2",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "quantityUnit",
+            "expected": "pack",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "unitPrice",
+            "expected": "2000",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "tax",
+            "expected": "400",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "total",
+            "expected": "4400",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 3,
+            "field": "supplier",
+            "expected": "테스트 농장",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 3,
+            "field": "item",
+            "expected": "쌀 10kg",
+            "stage": "OCR_EVIDENCE",
+            "actual": ""
+          },
+          {
+            "row": 3,
+            "field": "item",
+            "expected": "쌀 10kg",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 3,
+            "field": "qty",
+            "expected": "1",
+            "stage": "OCR_EVIDENCE",
+            "actual": ""
+          },
+          {
+            "row": 3,
+            "field": "qty",
+            "expected": "1",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 3,
+            "field": "quantityUnit",
+            "expected": "pack",
+            "stage": "OCR_EVIDENCE",
+            "actual": ""
+          },
+          {
+            "row": 3,
+            "field": "quantityUnit",
+            "expected": "pack",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 3,
+            "field": "unitPrice",
+            "expected": "32000",
+            "stage": "OCR_EVIDENCE",
+            "actual": ""
+          },
+          {
+            "row": 3,
+            "field": "unitPrice",
+            "expected": "32000",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 3,
+            "field": "tax",
+            "expected": "0",
+            "stage": "OCR_EVIDENCE",
+            "actual": ""
+          },
+          {
+            "row": 3,
+            "field": "tax",
+            "expected": "0",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 3,
+            "field": "total",
+            "expected": "32000",
+            "stage": "OCR_EVIDENCE",
+            "actual": ""
+          },
+          {
+            "row": 3,
+            "field": "total",
+            "expected": "32000",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          }
+        ],
+        "engines": [
+          "OCR"
+        ]
+      },
+      "after288": {
+        "seconds": 1.093,
+        "ocrHits": 15,
+        "fields": 21,
+        "nameHits": 2,
+        "names": 3,
+        "structuredHits": 0,
+        "expectedRows": 3,
+        "actualRows": 0,
+        "falseRows": 0,
+        "missingRows": 3,
+        "errors": [
+          {
+            "row": 1,
+            "field": "supplier",
+            "expected": "테스트 농장",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 1,
+            "field": "item",
+            "expected": "토마토 2kg",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 1,
+            "field": "qty",
+            "expected": "4",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 1,
+            "field": "quantityUnit",
+            "expected": "pack",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 1,
+            "field": "unitPrice",
+            "expected": "7000",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 1,
+            "field": "tax",
+            "expected": "0",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 1,
+            "field": "total",
+            "expected": "28000",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "supplier",
+            "expected": "테스트 농장",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "item",
+            "expected": "우유 500ml",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "qty",
+            "expected": "2",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "quantityUnit",
+            "expected": "pack",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "unitPrice",
+            "expected": "2000",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "tax",
+            "expected": "400",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "total",
+            "expected": "4400",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 3,
+            "field": "supplier",
+            "expected": "테스트 농장",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 3,
+            "field": "item",
+            "expected": "쌀 10kg",
+            "stage": "OCR_EVIDENCE",
+            "actual": ""
+          },
+          {
+            "row": 3,
+            "field": "item",
+            "expected": "쌀 10kg",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 3,
+            "field": "qty",
+            "expected": "1",
+            "stage": "OCR_EVIDENCE",
+            "actual": ""
+          },
+          {
+            "row": 3,
+            "field": "qty",
+            "expected": "1",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 3,
+            "field": "quantityUnit",
+            "expected": "pack",
+            "stage": "OCR_EVIDENCE",
+            "actual": ""
+          },
+          {
+            "row": 3,
+            "field": "quantityUnit",
+            "expected": "pack",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 3,
+            "field": "unitPrice",
+            "expected": "32000",
+            "stage": "OCR_EVIDENCE",
+            "actual": ""
+          },
+          {
+            "row": 3,
+            "field": "unitPrice",
+            "expected": "32000",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 3,
+            "field": "tax",
+            "expected": "0",
+            "stage": "OCR_EVIDENCE",
+            "actual": ""
+          },
+          {
+            "row": 3,
+            "field": "tax",
+            "expected": "0",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 3,
+            "field": "total",
+            "expected": "32000",
+            "stage": "OCR_EVIDENCE",
+            "actual": ""
+          },
+          {
+            "row": 3,
+            "field": "total",
+            "expected": "32000",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          }
+        ],
+        "engines": [
+          "OCR"
+        ]
+      }
+    },
+    {
+      "name": "rotated.png",
+      "group": "SYNTHETIC_REGRESSION",
+      "sha256": "7b73e471505638bf6638336fb77a2f7dc634a3ee0557fb127de3c2cfffdecbb5",
+      "before287": {
+        "seconds": 0.531,
+        "ocrHits": 13,
+        "fields": 14,
+        "nameHits": 1,
+        "names": 2,
+        "structuredHits": 0,
+        "expectedRows": 2,
+        "actualRows": 0,
+        "falseRows": 0,
+        "missingRows": 2,
+        "errors": [
+          {
+            "row": 1,
+            "field": "supplier",
+            "expected": "테스트 농장",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 1,
+            "field": "item",
+            "expected": "양송이 1kg",
+            "stage": "OCR_EVIDENCE",
+            "actual": "양 송 이 11(@ 3 포 장 9000 0 27000"
+          },
+          {
+            "row": 1,
+            "field": "item",
+            "expected": "양송이 1kg",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 1,
+            "field": "qty",
+            "expected": "3",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 1,
+            "field": "quantityUnit",
+            "expected": "pack",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 1,
+            "field": "unitPrice",
+            "expected": "9000",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 1,
+            "field": "tax",
+            "expected": "0",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 1,
+            "field": "total",
+            "expected": "27000",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "supplier",
+            "expected": "테스트 농장",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "item",
+            "expected": "후추 100g 병",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "qty",
+            "expected": "2",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "quantityUnit",
+            "expected": "pack",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "unitPrice",
+            "expected": "3000",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "tax",
+            "expected": "600",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "total",
+            "expected": "6600",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          }
+        ],
+        "engines": [
+          "OCR"
+        ]
+      },
+      "after288": {
+        "seconds": 0.661,
+        "ocrHits": 13,
+        "fields": 14,
+        "nameHits": 1,
+        "names": 2,
+        "structuredHits": 0,
+        "expectedRows": 2,
+        "actualRows": 0,
+        "falseRows": 0,
+        "missingRows": 2,
+        "errors": [
+          {
+            "row": 1,
+            "field": "supplier",
+            "expected": "테스트 농장",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 1,
+            "field": "item",
+            "expected": "양송이 1kg",
+            "stage": "OCR_EVIDENCE",
+            "actual": "양 송 이 11(@ 3 포 장 9000 0 27000"
+          },
+          {
+            "row": 1,
+            "field": "item",
+            "expected": "양송이 1kg",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 1,
+            "field": "qty",
+            "expected": "3",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 1,
+            "field": "quantityUnit",
+            "expected": "pack",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 1,
+            "field": "unitPrice",
+            "expected": "9000",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 1,
+            "field": "tax",
+            "expected": "0",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 1,
+            "field": "total",
+            "expected": "27000",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "supplier",
+            "expected": "테스트 농장",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "item",
+            "expected": "후추 100g 병",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "qty",
+            "expected": "2",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "quantityUnit",
+            "expected": "pack",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "unitPrice",
+            "expected": "3000",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "tax",
+            "expected": "600",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "total",
+            "expected": "6600",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          }
+        ],
+        "engines": [
+          "OCR"
+        ]
+      }
+    },
+    {
+      "name": "multipage.pdf",
+      "group": "SYNTHETIC_REGRESSION",
+      "sha256": "311df9aa8e2af0cc40a841d0200218cd382b991612070cadb2b7fe46b58f2553",
+      "before287": {
+        "seconds": 1.811,
+        "ocrHits": 35,
+        "fields": 42,
+        "nameHits": 3,
+        "names": 6,
+        "structuredHits": 0,
+        "expectedRows": 6,
+        "actualRows": 0,
+        "falseRows": 0,
+        "missingRows": 6,
+        "errors": [
+          {
+            "row": 1,
+            "field": "supplier",
+            "expected": "테스트 농장",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 1,
+            "field": "item",
+            "expected": "토마토 2kg",
+            "stage": "OCR_EVIDENCE",
+            "actual": "토 마 토 218 4 포 장 7000 0 28000"
+          },
+          {
+            "row": 1,
+            "field": "item",
+            "expected": "토마토 2kg",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 1,
+            "field": "qty",
+            "expected": "4",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 1,
+            "field": "quantityUnit",
+            "expected": "pack",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 1,
+            "field": "unitPrice",
+            "expected": "7000",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 1,
+            "field": "tax",
+            "expected": "0",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 1,
+            "field": "total",
+            "expected": "28000",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "supplier",
+            "expected": "테스트 농장",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "item",
+            "expected": "우유 500ml",
+            "stage": "OCR_EVIDENCE",
+            "actual": "우유 50001 2 포 장 2000 400 4400"
+          },
+          {
+            "row": 2,
+            "field": "item",
+            "expected": "우유 500ml",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "qty",
+            "expected": "2",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "quantityUnit",
+            "expected": "pack",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "unitPrice",
+            "expected": "2000",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "tax",
+            "expected": "400",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "total",
+            "expected": "4400",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 3,
+            "field": "supplier",
+            "expected": "테스트 농장",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 3,
+            "field": "item",
+            "expected": "쌀 10kg",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 3,
+            "field": "qty",
+            "expected": "1",
+            "stage": "OCR_EVIDENCE",
+            "actual": "쌀 10kg 128 32000 0 32000"
+          },
+          {
+            "row": 3,
+            "field": "qty",
+            "expected": "1",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 3,
+            "field": "quantityUnit",
+            "expected": "pack",
+            "stage": "OCR_EVIDENCE",
+            "actual": "쌀 10kg 128 32000 0 32000"
+          },
+          {
+            "row": 3,
+            "field": "quantityUnit",
+            "expected": "pack",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 3,
+            "field": "unitPrice",
+            "expected": "32000",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 3,
+            "field": "tax",
+            "expected": "0",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 3,
+            "field": "total",
+            "expected": "32000",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 4,
+            "field": "supplier",
+            "expected": "테스트 농장",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 4,
+            "field": "item",
+            "expected": "토마토 2kg",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 4,
+            "field": "qty",
+            "expected": "4",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 4,
+            "field": "quantityUnit",
+            "expected": "pack",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 4,
+            "field": "unitPrice",
+            "expected": "7000",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 4,
+            "field": "tax",
+            "expected": "0",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 4,
+            "field": "total",
+            "expected": "28000",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 5,
+            "field": "supplier",
+            "expected": "테스트 농장",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 5,
+            "field": "item",
+            "expected": "우유 500ml",
+            "stage": "OCR_EVIDENCE",
+            "actual": "우 유 500011 2 포 장 2000 400 4400"
+          },
+          {
+            "row": 5,
+            "field": "item",
+            "expected": "우유 500ml",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 5,
+            "field": "qty",
+            "expected": "2",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 5,
+            "field": "quantityUnit",
+            "expected": "pack",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 5,
+            "field": "unitPrice",
+            "expected": "2000",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 5,
+            "field": "tax",
+            "expected": "400",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 5,
+            "field": "total",
+            "expected": "4400",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 6,
+            "field": "supplier",
+            "expected": "테스트 농장",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 6,
+            "field": "item",
+            "expected": "쌀 10kg",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 6,
+            "field": "qty",
+            "expected": "1",
+            "stage": "OCR_EVIDENCE",
+            "actual": "쌀 10kg 122 32000 0 32000"
+          },
+          {
+            "row": 6,
+            "field": "qty",
+            "expected": "1",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 6,
+            "field": "quantityUnit",
+            "expected": "pack",
+            "stage": "OCR_EVIDENCE",
+            "actual": "쌀 10kg 122 32000 0 32000"
+          },
+          {
+            "row": 6,
+            "field": "quantityUnit",
+            "expected": "pack",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 6,
+            "field": "unitPrice",
+            "expected": "32000",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 6,
+            "field": "tax",
+            "expected": "0",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 6,
+            "field": "total",
+            "expected": "32000",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          }
+        ],
+        "engines": [
+          "OCR"
+        ]
+      },
+      "after288": {
+        "seconds": 3.106,
+        "ocrHits": 36,
+        "fields": 42,
+        "nameHits": 4,
+        "names": 6,
+        "structuredHits": 0,
+        "expectedRows": 6,
+        "actualRows": 0,
+        "falseRows": 0,
+        "missingRows": 6,
+        "errors": [
+          {
+            "row": 1,
+            "field": "supplier",
+            "expected": "테스트 농장",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 1,
+            "field": "item",
+            "expected": "토마토 2kg",
+            "stage": "OCR_EVIDENCE",
+            "actual": "토 마 토 218 4 포 장 7000 0 28000"
+          },
+          {
+            "row": 1,
+            "field": "item",
+            "expected": "토마토 2kg",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 1,
+            "field": "qty",
+            "expected": "4",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 1,
+            "field": "quantityUnit",
+            "expected": "pack",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 1,
+            "field": "unitPrice",
+            "expected": "7000",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 1,
+            "field": "tax",
+            "expected": "0",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 1,
+            "field": "total",
+            "expected": "28000",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "supplier",
+            "expected": "테스트 농장",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "item",
+            "expected": "우유 500ml",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "qty",
+            "expected": "2",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "quantityUnit",
+            "expected": "pack",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "unitPrice",
+            "expected": "2000",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "tax",
+            "expected": "400",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "total",
+            "expected": "4400",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 3,
+            "field": "supplier",
+            "expected": "테스트 농장",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 3,
+            "field": "item",
+            "expected": "쌀 10kg",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 3,
+            "field": "qty",
+            "expected": "1",
+            "stage": "OCR_EVIDENCE",
+            "actual": "쌀 10kg 128 32000 0 32000"
+          },
+          {
+            "row": 3,
+            "field": "qty",
+            "expected": "1",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 3,
+            "field": "quantityUnit",
+            "expected": "pack",
+            "stage": "OCR_EVIDENCE",
+            "actual": "쌀 10kg 128 32000 0 32000"
+          },
+          {
+            "row": 3,
+            "field": "quantityUnit",
+            "expected": "pack",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 3,
+            "field": "unitPrice",
+            "expected": "32000",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 3,
+            "field": "tax",
+            "expected": "0",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 3,
+            "field": "total",
+            "expected": "32000",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 4,
+            "field": "supplier",
+            "expected": "테스트 농장",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 4,
+            "field": "item",
+            "expected": "토마토 2kg",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 4,
+            "field": "qty",
+            "expected": "4",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 4,
+            "field": "quantityUnit",
+            "expected": "pack",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 4,
+            "field": "unitPrice",
+            "expected": "7000",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 4,
+            "field": "tax",
+            "expected": "0",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 4,
+            "field": "total",
+            "expected": "28000",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 5,
+            "field": "supplier",
+            "expected": "테스트 농장",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 5,
+            "field": "item",
+            "expected": "우유 500ml",
+            "stage": "OCR_EVIDENCE",
+            "actual": "우 유 500011 2 포 장 2000 400 4400"
+          },
+          {
+            "row": 5,
+            "field": "item",
+            "expected": "우유 500ml",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 5,
+            "field": "qty",
+            "expected": "2",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 5,
+            "field": "quantityUnit",
+            "expected": "pack",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 5,
+            "field": "unitPrice",
+            "expected": "2000",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 5,
+            "field": "tax",
+            "expected": "400",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 5,
+            "field": "total",
+            "expected": "4400",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 6,
+            "field": "supplier",
+            "expected": "테스트 농장",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 6,
+            "field": "item",
+            "expected": "쌀 10kg",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 6,
+            "field": "qty",
+            "expected": "1",
+            "stage": "OCR_EVIDENCE",
+            "actual": "쌀 10kg 122 32000 0 32000"
+          },
+          {
+            "row": 6,
+            "field": "qty",
+            "expected": "1",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 6,
+            "field": "quantityUnit",
+            "expected": "pack",
+            "stage": "OCR_EVIDENCE",
+            "actual": "쌀 10kg 122 32000 0 32000"
+          },
+          {
+            "row": 6,
+            "field": "quantityUnit",
+            "expected": "pack",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 6,
+            "field": "unitPrice",
+            "expected": "32000",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 6,
+            "field": "tax",
+            "expected": "0",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 6,
+            "field": "total",
+            "expected": "32000",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          }
+        ],
+        "engines": [
+          "OCR"
+        ]
+      }
+    },
+    {
+      "name": "table.txt",
+      "group": "SYNTHETIC_REGRESSION",
+      "sha256": "8736d6544aa2e24a1402efcbe61d3d23b2a3d95bc39950cd091b4dba42c28e4a",
+      "before287": {
+        "seconds": 0.001,
+        "ocrHits": 21,
+        "fields": 21,
+        "nameHits": 3,
+        "names": 3,
+        "structuredHits": 21,
+        "expectedRows": 3,
+        "actualRows": 3,
+        "falseRows": 0,
+        "missingRows": 0,
+        "errors": [],
+        "engines": [
+          "TEXT"
+        ]
+      },
+      "after288": {
+        "seconds": 0.0,
+        "ocrHits": 21,
+        "fields": 21,
+        "nameHits": 3,
+        "names": 3,
+        "structuredHits": 21,
+        "expectedRows": 3,
+        "actualRows": 3,
+        "falseRows": 0,
+        "missingRows": 0,
+        "errors": [],
+        "engines": [
+          "TEXT"
+        ]
+      }
+    },
+    {
+      "name": "mail.eml",
+      "group": "SYNTHETIC_REGRESSION",
+      "sha256": "34afe5345f5921a7731d4fee6de8d16586fc6ecdb1ff400a683ae24af3814749",
+      "before287": {
+        "seconds": 0.001,
+        "ocrHits": 21,
+        "fields": 21,
+        "nameHits": 3,
+        "names": 3,
+        "structuredHits": 21,
+        "expectedRows": 3,
+        "actualRows": 3,
+        "falseRows": 0,
+        "missingRows": 0,
+        "errors": [],
+        "engines": [
+          "EML"
+        ]
+      },
+      "after288": {
+        "seconds": 0.001,
+        "ocrHits": 21,
+        "fields": 21,
+        "nameHits": 3,
+        "names": 3,
+        "structuredHits": 21,
+        "expectedRows": 3,
+        "actualRows": 3,
+        "falseRows": 0,
+        "missingRows": 0,
+        "errors": [],
+        "engines": [
+          "EML"
+        ]
+      }
+    },
+    {
+      "name": "table.xlsx",
+      "group": "SYNTHETIC_REGRESSION",
+      "sha256": "7c2df0900fded5b557e34c2b833b068cd6f477e2e18e4d64e97bf9a9e0de027d",
+      "before287": {
+        "seconds": 0.116,
+        "ocrHits": 21,
+        "fields": 21,
+        "nameHits": 3,
+        "names": 3,
+        "structuredHits": 21,
+        "expectedRows": 3,
+        "actualRows": 3,
+        "falseRows": 0,
+        "missingRows": 0,
+        "errors": [],
+        "engines": [
+          "XLSX"
+        ]
+      },
+      "after288": {
+        "seconds": 0.003,
+        "ocrHits": 21,
+        "fields": 21,
+        "nameHits": 3,
+        "names": 3,
+        "structuredHits": 21,
+        "expectedRows": 3,
+        "actualRows": 3,
+        "falseRows": 0,
+        "missingRows": 0,
+        "errors": [],
+        "engines": [
+          "XLSX"
+        ]
+      }
+    },
+    {
+      "name": "virtual.png",
+      "group": "SYNTHETIC_REGRESSION",
+      "sha256": "40feb6be64f6293d493c59113955dfb2b3e924aa3fd69b1b14949ef6058786ea",
+      "before287": {
+        "seconds": 2.071,
+        "ocrHits": 13,
+        "fields": 14,
+        "nameHits": 1,
+        "names": 2,
+        "structuredHits": 0,
+        "expectedRows": 2,
+        "actualRows": 0,
+        "falseRows": 0,
+        "missingRows": 2,
+        "errors": [
+          {
+            "row": 1,
+            "field": "supplier",
+            "expected": "테스트 농장",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 1,
+            "field": "item",
+            "expected": "양송이 1kg",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 1,
+            "field": "qty",
+            "expected": "3",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 1,
+            "field": "quantityUnit",
+            "expected": "pack",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 1,
+            "field": "unitPrice",
+            "expected": "9000",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 1,
+            "field": "tax",
+            "expected": "0",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 1,
+            "field": "total",
+            "expected": "27000",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "supplier",
+            "expected": "테스트 농장",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "item",
+            "expected": "후추 100g 병",
+            "stage": "OCR_EVIDENCE",
+            "actual": "2 후추 1008 병\t1008/ 포 장 . 2 포 장\t3,000\t6,000\t600\t6,600"
+          },
+          {
+            "row": 2,
+            "field": "item",
+            "expected": "후추 100g 병",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "qty",
+            "expected": "2",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "quantityUnit",
+            "expected": "pack",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "unitPrice",
+            "expected": "3000",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "tax",
+            "expected": "600",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "total",
+            "expected": "6600",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          }
+        ],
+        "engines": [
+          "OCR"
+        ]
+      },
+      "after288": {
+        "seconds": 2.389,
+        "ocrHits": 14,
+        "fields": 14,
+        "nameHits": 2,
+        "names": 2,
+        "structuredHits": 0,
+        "expectedRows": 2,
+        "actualRows": 0,
+        "falseRows": 0,
+        "missingRows": 2,
+        "errors": [
+          {
+            "row": 1,
+            "field": "supplier",
+            "expected": "테스트 농장",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 1,
+            "field": "item",
+            "expected": "양송이 1kg",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 1,
+            "field": "qty",
+            "expected": "3",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 1,
+            "field": "quantityUnit",
+            "expected": "pack",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 1,
+            "field": "unitPrice",
+            "expected": "9000",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 1,
+            "field": "tax",
+            "expected": "0",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 1,
+            "field": "total",
+            "expected": "27000",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "supplier",
+            "expected": "테스트 농장",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "item",
+            "expected": "후추 100g 병",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "qty",
+            "expected": "2",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "quantityUnit",
+            "expected": "pack",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "unitPrice",
+            "expected": "3000",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "tax",
+            "expected": "600",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "total",
+            "expected": "6600",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          }
+        ],
+        "engines": [
+          "OCR"
+        ]
+      }
+    },
+    {
+      "name": "virtual.pdf",
+      "group": "SYNTHETIC_REGRESSION",
+      "sha256": "2b58c453caed9820566fae289ff6356c4d1b8fa6e5a9ee29bebf2db7ec01f61c",
+      "before287": {
+        "seconds": 2.189,
+        "ocrHits": 14,
+        "fields": 14,
+        "nameHits": 2,
+        "names": 2,
+        "structuredHits": 0,
+        "expectedRows": 2,
+        "actualRows": 0,
+        "falseRows": 0,
+        "missingRows": 2,
+        "errors": [
+          {
+            "row": 1,
+            "field": "supplier",
+            "expected": "테스트 농장",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 1,
+            "field": "item",
+            "expected": "양송이 1kg",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 1,
+            "field": "qty",
+            "expected": "3",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 1,
+            "field": "quantityUnit",
+            "expected": "pack",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 1,
+            "field": "unitPrice",
+            "expected": "9000",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 1,
+            "field": "tax",
+            "expected": "0",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 1,
+            "field": "total",
+            "expected": "27000",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "supplier",
+            "expected": "테스트 농장",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "item",
+            "expected": "후추 100g 병",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "qty",
+            "expected": "2",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "quantityUnit",
+            "expected": "pack",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "unitPrice",
+            "expected": "3000",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "tax",
+            "expected": "600",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "total",
+            "expected": "6600",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          }
+        ],
+        "engines": [
+          "OCR"
+        ]
+      },
+      "after288": {
+        "seconds": 3.009,
+        "ocrHits": 14,
+        "fields": 14,
+        "nameHits": 2,
+        "names": 2,
+        "structuredHits": 0,
+        "expectedRows": 2,
+        "actualRows": 0,
+        "falseRows": 0,
+        "missingRows": 2,
+        "errors": [
+          {
+            "row": 1,
+            "field": "supplier",
+            "expected": "테스트 농장",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 1,
+            "field": "item",
+            "expected": "양송이 1kg",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 1,
+            "field": "qty",
+            "expected": "3",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 1,
+            "field": "quantityUnit",
+            "expected": "pack",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 1,
+            "field": "unitPrice",
+            "expected": "9000",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 1,
+            "field": "tax",
+            "expected": "0",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 1,
+            "field": "total",
+            "expected": "27000",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "supplier",
+            "expected": "테스트 농장",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "item",
+            "expected": "후추 100g 병",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "qty",
+            "expected": "2",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "quantityUnit",
+            "expected": "pack",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "unitPrice",
+            "expected": "3000",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "tax",
+            "expected": "600",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "total",
+            "expected": "6600",
+            "stage": "LOCAL_STRUCTURED",
+            "actual": ""
+          }
+        ],
+        "engines": [
+          "OCR"
+        ]
+      }
+    }
+  ]
+}

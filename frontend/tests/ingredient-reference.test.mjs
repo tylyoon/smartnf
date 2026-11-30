@@ -1,0 +1,3 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {referenceValue,preparation} from '../src/ingredient-reference-data.mjs';
+test('reference values preserve source zero and missing without quantities or totals',()=>{assert.equal(referenceValue({sodium:0},'sodium'),0);assert.equal(referenceValue({},'sodium'),null);assert.equal(referenceValue({protein:NaN},'protein'),null);assert.equal(referenceValue({energy:152},'energy'),152);});
+test('preparation uses explicit source state and does not infer unknown state',()=>{assert.equal(preparation('시금치, 데친것'),'데친것');assert.equal(preparation('달걀, 삶은것'),'삶은것');assert.match(preparation('두부'),/확인 필요/);});

@@ -1,0 +1,26 @@
+{
+  "mode": "OFFLINE_CHECKOUT_SIMULATION",
+  "realExternalConnections": false,
+  "networkAttempts": 0,
+  "sellers": 2,
+  "orders": 2,
+  "firstCheckout": 2842,
+  "deposit": 342,
+  "balance": 759,
+  "roundingPreserved": true,
+  "confirmedProviderWrites": 2,
+  "refundProviderWrites": 1,
+  "interruptedCaptureRecoveredWithoutDuplicate": true,
+  "shipmentBlockedUntilBalance": true,
+  "independentOrderRefund": 2500,
+  "remainingOrderSettled": 1101,
+  "invoiceDifference": 0,
+  "isolatedRestore": {
+    "restoredInTemporaryStore": true,
+    "productionWritten": false,
+    "tables": 61,
+    "rows": 116,
+    "documents": 1,
+    "valuesMatched": true
+  }
+}

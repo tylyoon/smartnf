@@ -22,7 +22,7 @@ export function button(text, action, className = 'fs-button fs-secondary') {
     node.addEventListener('click', action);
     return node;
 }
-export async function api(url, data, signal) {
+export async function api(url, data, signal, onResponse) {
     const headers = { Accept: 'application/json', 'X-SmartNF-Account': accountKey() || '' };
     if (data !== undefined) {
         const key = document.querySelector('meta[name="_csrf_header"]')?.content;
@@ -40,6 +40,7 @@ export async function api(url, data, signal) {
         error.status = response.status;
         throw error;
     }
+    onResponse?.(response);
     if (response.status === 204) return null;
     if (!response.ok) {
         const localMessages = {

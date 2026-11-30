@@ -1,0 +1,27 @@
+{
+  "version": "0.1",
+  "status": "review_required_no_personal_thresholds",
+  "map": {
+    "bp": [
+      "sodium"
+    ],
+    "glucose": [
+      "carbohydrate",
+      "sugars",
+      "fiber"
+    ],
+    "lipid": [
+      "saturated_fat",
+      "trans_fat",
+      "cholesterol",
+      "sugars"
+    ],
+    "weight": [
+      "energy",
+      "protein",
+      "fat",
+      "carbohydrate"
+    ]
+  },
+  "note": "관련 성분 탐색 후보. 질환 적합 판정·섭취 후 수치 변화 예측·개인 목표 규칙이 아님"
+}

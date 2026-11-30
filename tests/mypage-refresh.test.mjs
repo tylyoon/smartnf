@@ -17,3 +17,30 @@ test('same-date lookup reloads only clean draft',()=>{
  const start=bundle.indexOf('    function wt('),end=bundle.indexOf('    function Jt(',start),code=bundle.slice(start,end);
  for(const dirty of [false,true]){const calls=[];const ctx={pe:()=>true,M:false,l:'2027-04-01',Kt:{current:{dirty}},Lt:{current:null},At:{current:null},F:()=>{},lt:()=>{},a:()=>{},pl:d=>calls.push(d),T:()=>{}};vm.createContext(ctx);vm.runInContext(code+';wt("2027-04-01")',ctx);assert.equal(calls.length,dirty?0:1);}
 });
+
+test('saved meal link focuses the card for the selected date and meal', () => {
+ const start = bundle.indexOf('      if (M || !u || At.current !== l) return;');
+ const end = bundle.indexOf('    }, [M, u, l, Z, W, linkedDate, linkedMeal]);', start);
+ assert(start >= 0 && end > start);
+ const calls = [];
+ const card = {
+  scrollIntoView: () => calls.push('meal scroll'),
+  focus: () => calls.push('meal focus')
+ };
+ const heading = {
+  closest: () => ({querySelector: selector => selector === '[data-plan-meal="lunch"]:not([hidden])' ? card : null}),
+  scrollIntoView: () => calls.push('heading scroll'),
+  focus: () => calls.push('heading focus')
+ };
+ const date = '2026-12-04';
+ const context = {M:false,u:{},At:{current:date},l:date,ut:{current:heading},linkedDate:date,linkedMeal:'lunch'};
+ vm.createContext(context);
+ const focusMeal = new vm.Script('(function(){\n' + bundle.slice(start, end) + '\n})()');
+ focusMeal.runInContext(context);
+ focusMeal.runInContext(context);
+ assert.deepEqual(calls, ['meal scroll','meal focus']);
+ context.At.current = date;
+ context.linkedMeal = 'dinner';
+ focusMeal.runInContext(context);
+ assert.deepEqual(calls.slice(2), ['heading scroll','heading focus']);
+});

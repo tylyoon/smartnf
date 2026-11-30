@@ -1,0 +1,21 @@
+<!DOCTYPE html><html lang="ko" xmlns:th="http://www.thymeleaf.org"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<meta name="_csrf" th:content="${_csrf.token}"><meta name="_csrf_header" th:content="${_csrf.headerName}"><title>회원·권한 관리 · SmartNF</title>
+<link rel="stylesheet" href="/css/site.css"><link rel="stylesheet" href="/css/smart-services.css?v=299"><link rel="stylesheet" href="/css/admin-members.css?v=299"><script defer src="/js/admin-members.js?v=299"></script>
+</head><body><header th:replace="~{fragments/layout :: header}"></header>
+<main id="main" class="container smart-admin" data-admin-workspace="members">
+<p class="smart-eyebrow">SMARTNF / MEMBERS</p><h1>회원·권한 관리</h1><p>회원의 가입 방식과 계정 상태를 확인하고 사이트 관리자 권한을 관리하세요.</p>
+<nav th:replace="~{fragments/admin-sections :: navigation}"></nav>
+<section class="admin-directory-note"><strong>사이트 권한과 업체 직무는 별도입니다.</strong><p>권한을 변경하면 대상 계정은 다시 로그인해야 합니다. 마지막 활성 관리자는 보호됩니다.</p><a href="/admin/audit">회원 권한 변경 이력 보기 →</a></section>
+<form id="admin-search" class="admin-filter"><label>이름·이메일·회원번호<input id="member-query" maxlength="80" placeholder="검색어 입력" autocomplete="off"></label><label>계정 상태<select id="member-status"><option value="ALL">전체</option><option value="ACTIVE">활성</option><option value="WITHDRAWN">탈퇴</option></select></label><label>사이트 권한<select id="member-role"><option value="ALL">전체</option><option value="ADMIN">관리자</option><option value="USER">일반 회원</option></select></label><button type="submit" class="button">조회</button></form>
+<p id="admin-message" role="status" aria-live="polite"></p><p id="admin-summary"></p>
+<section id="role-editor" class="admin-role-editor" hidden aria-labelledby="role-editor-title" data-private>
+<h2 id="role-editor-title">사이트 권한 변경</h2><p id="role-target"></p>
+<form id="role-prepare"><label>변경 사유<textarea id="role-reason" minlength="3" maxlength="200" rows="2" required placeholder="예: 운영 담당자 변경"></textarea></label><button type="submit" class="button">변경 내용 확인</button><button type="button" id="role-close" class="button button-outline">닫기</button></form>
+<div id="role-review" class="admin-role-review" hidden><h3>최종 확인</h3><dl id="role-review-details"></dl><p id="role-expiry"></p>
+<form id="role-confirm"><label>대상 회원번호를 입력하세요<input id="role-confirm-id" inputmode="numeric" autocomplete="off" required></label><label class="admin-check"><input id="role-confirmed" type="checkbox">대상·변경 권한·사유를 확인했습니다.</label><button type="submit" id="role-commit" class="button" disabled>확인한 권한으로 변경</button></form>
+</div></section>
+<div class="admin-table-wrap" tabindex="0" aria-label="회원 목록 가로 스크롤"><table class="admin-directory"><thead><tr><th scope="col">회원</th><th scope="col">가입 방식</th><th scope="col">계정 상태</th><th scope="col">사이트 권한</th><th scope="col">가입일</th><th scope="col">관리</th></tr></thead><tbody id="admin-rows" data-private><tr><td colspan="6">회원 목록을 불러오고 있습니다.</td></tr></tbody></table></div>
+<nav class="admin-pagination" aria-label="회원 목록 페이지"><button id="admin-prev" type="button" class="button button-outline" disabled>이전</button><span id="admin-page"></span><button id="admin-next" type="button" class="button button-outline" disabled>다음</button></nav>
+<noscript>회원·권한 관리에는 JavaScript가 필요합니다.</noscript>
+</main><footer th:replace="~{fragments/layout :: footer}"></footer></body></html>

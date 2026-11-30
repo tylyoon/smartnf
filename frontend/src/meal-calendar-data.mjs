@@ -1,0 +1,5 @@
+export function iso(date){return /^\d{4}-\d{2}-\d{2}$/.test(date)&&!Number.isNaN(Date.parse(date+'T00:00:00Z'))&&new Date(date+'T00:00:00Z').toISOString().slice(0,10)===date;}
+export function monthDays(month){if(!/^\d{4}-\d{2}$/.test(month)||!iso(month+'-01'))throw Error('Invalid month');const [year,m]=month.split('-').map(Number),first=new Date(Date.UTC(year,m-1,1)).getUTCDay(),count=new Date(Date.UTC(year,m,0)).getUTCDate();return Array.from({length:42},(_,i)=>{const day=i-first+1;return day>0&&day<=count?month+'-'+String(day).padStart(2,'0'):null;});}
+export function moveMonth(month,step){if(!iso(month+'-01'))throw Error('Invalid month');const [year,m]=month.split('-').map(Number);return new Date(Date.UTC(year,m-1+step,1)).toISOString().slice(0,7);}
+export function counts(rows,date){const out={breakfast:0,lunch:0,dinner:0,snack:0};for(const row of rows)if(row.date===date&&Object.hasOwn(out,row.meal))out[row.meal]++;return out;}
+export function koreaToday(){return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());}

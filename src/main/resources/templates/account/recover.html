@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>비밀번호 복구 | SmartNF</title>
+  <link rel="stylesheet" href="/css/site.css"><link rel="stylesheet" href="/css/account-settings.css?v=307">
+</head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<main id="main" class="account-settings">
+  <h1>비밀번호 복구</h1>
+  <p>계정 설정에서 확인한 SmartNF 로그인 이메일로 비밀번호를 복구할 수 있습니다.</p>
+  <p th:if="${recoveryStatus}" th:text="${recoveryStatus}" role="status"></p>
+  <p th:unless="${recoveryMailReady}">현재 메일 발송 설정이 필요합니다. SNS로 가입했다면 이용 중인 SNS에서 비밀번호를 복구해 주세요.</p>
+  <section th:if="${recoveryMailReady}">
+    <h2>복구 코드 받기</h2>
+    <form method="post" th:action="@{/account/recover/request}">
+      <label>로그인 이메일<input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+      <button type="submit">복구 코드 요청</button>
+    </form>
+  </section>
+  <section th:if="${recoveryMailReady}">
+    <h2>코드 확인 및 새 비밀번호 설정</h2>
+    <p>코드는 10분간 유효하며 최대 5회 확인할 수 있습니다. 복구 후 다른 기기의 기존 로그인도 종료됩니다.</p>
+    <form method="post" th:action="@{/account/recover/confirm}">
+      <label>로그인 이메일<input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+      <label>이메일 복구 코드<input name="code" autocomplete="one-time-code" minlength="22" maxlength="22" spellcheck="false" required></label>
+      <label>새 비밀번호<input name="password" type="password" autocomplete="new-password" minlength="12" maxlength="64" required></label>
+      <label>새 비밀번호 확인<input name="passwordConfirm" type="password" autocomplete="new-password" minlength="12" maxlength="64" required></label>
+      <button type="submit">새 비밀번호 저장</button>
+    </form>
+  </section>
+  <a href="/login">로그인으로 돌아가기</a>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

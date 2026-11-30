@@ -3,6 +3,8 @@ import {element,money,packaging,states} from './business-format.js';
 
 const get=id=>document.getElementById(id);
 const query=new URLSearchParams(location.search);
+if(query.get('mode')==='combined'){import('./business-checkout.js?v=294').catch(e=>{(get('checkout-status')||get('pg-status')).textContent=e.message;});}
+else{
 const order=query.get('order'),org=query.get('org');
 const callback={orderId:query.get('orderId'),paymentKey:query.get('paymentKey'),amount:query.get('amount')};
 if(callback.paymentKey)history.replaceState(null,'',location.pathname+'?order='+encodeURIComponent(order||'')+'&org='+encodeURIComponent(org||''));
@@ -99,3 +101,5 @@ for(const [id,action] of [['pg-cancel','cancel'],['pg-refund','refund']]){
         get('pg-status').textContent=displayStates[payment.state]||configuration.message;
     }
 })().catch(e=>{get('pg-status').textContent=e.message;});
+
+}

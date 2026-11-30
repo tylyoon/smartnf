@@ -1,0 +1,39 @@
+{
+  "mode": "OFFLINE_SIMULATION",
+  "realMailAccount": false,
+  "realERP": false,
+  "realPayment": false,
+  "mail": {
+    "imported": 1,
+    "duplicateImported": 0,
+    "readOnly": true,
+    "aiConsent": false
+  },
+  "review": {
+    "approvedVersion": 2,
+    "sourcePreserved": true,
+    "otherMemberDenied": true
+  },
+  "trade": {
+    "orders": 1,
+    "packs": 2,
+    "receivedBaseUnits": 600,
+    "invoiceDifference": 0,
+    "settled": true,
+    "payment": "LOCAL_MOCK"
+  },
+  "erp": {
+    "state": "VERIFIED",
+    "writes": 1,
+    "duplicatePrevented": true
+  },
+  "excel": {
+    "created": true,
+    "bytes": 7675
+  },
+  "backup": {
+    "encryptedRoundtrip": true,
+    "restoredDocumentValuesEqual": true
+  },
+  "networkAttempts": 0
+}

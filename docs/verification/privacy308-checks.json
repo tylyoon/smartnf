@@ -1,0 +1,40 @@
+{
+  "baseline": 307,
+  "release": 308,
+  "verified": {
+    "java": 95,
+    "dom": 66,
+    "partner_python": 7
+  },
+  "pending": [
+    "User PC and MySQL V41",
+    "Live SMTP and Gemini",
+    "Mobile browser"
+  ],
+  "files": {
+    "docs/SMARTNF_PRIVACY_308_APPLY.md": "5fcc534babcb0319c4cb56d448126c256710a1b623ebe98931988bb05ee2642b",
+    "docs/SMARTNF_PRIVACY_308_REPORT.md": "8576f6a2c2e2dbdc089d4305db91c020a1f3bc55aa6501dd56704b9cd994be31",
+    "docs/SmartNF_IMPROVEMENTS.md": "a375a908152350cbc04eb45674fd9591303e3003c3bdd12c108b8c1268f2fb5b",
+    "src/main/java/com/onrender/smartnf/health/FoodConditionService.java": "e8248d28485c04687da01c768b32b629e6cdc231f3257f3c5d95cd4bbdda5ae6",
+    "src/main/java/com/onrender/smartnf/health/FoodPlanService.java": "5331fdb79acdaa1027277c40a65c7617e6e8ad9327e5fc7862532f9eb176d264",
+    "src/main/java/com/onrender/smartnf/health/HealthApiErrors.java": "98b79c11db79a1f482917707fc09157f3bf9f789d8495ce951e27a10af72fad8",
+    "src/main/java/com/onrender/smartnf/health/HealthPageController.java": "840c13564dfc0796c30f21950b64cecc6c62335bc6c8a4618aa3b4649fa0eb2d",
+    "src/main/java/com/onrender/smartnf/health/HealthPageErrors.java": "75ddceb963939397ad3d03df4752068d914c28731a822a5ecd3287f9b7cd8b50",
+    "src/main/java/com/onrender/smartnf/health/HealthPrivacyActivity.java": "f83b757daf8e7bcc836bc54aa1995ad892df88031418fb517c5c71417d9204b7",
+    "src/main/java/com/onrender/smartnf/health/HealthPrivacyActivityController.java": "9157c678a5939cb6a41b63074667383ec11f1c12bd288a343bd734fba831e297",
+    "src/main/java/com/onrender/smartnf/health/HealthRepository.java": "671499a5117e1622437077955a88d5440fa2df8265d98c77b4f5cd9ec99b515f",
+    "src/main/java/com/onrender/smartnf/health/HealthService.java": "84bee2cdfa09d984b8af037a9c8ab2b99274d05b03543fcd18999bf27d12975d",
+    "src/main/java/com/onrender/smartnf/privacy/PrivatePayloadCodec.java": "a68154eafcef9d35b7c838c9b494c99f9bdf316041e42af11e8aea240f2f9767",
+    "src/main/resources/db/migration/V41__protect_health_profiles_and_audit.sql": "6a496b9299b76bf75f0731961530b1af600381d7fcd5057f14ffd70d9f66f230",
+    "src/main/resources/static/css/personal-mypage.css": "7174d17a6b988cf82d681ef024f1af2d17efcd9567e37d35fa862dbd04cd208e",
+    "src/main/resources/static/css/record-feedback.css": "fb113b79e39dbb1b8d0de47e084cf4c904c6a906590751e7a3e2a806176a61a0",
+    "src/main/resources/static/js/personal-mypage.js": "7e5fafc5a2f6feb4b9ca1b36aaa7384681f53b84ad12421213886403f75b3c22",
+    "src/main/resources/templates/health/period-feedback.html": "c81f42b52489313b91e64d8d0860777d7f81d2e3952420f9f2f5fc44afa402ff",
+    "src/main/resources/templates/health/personal-mypage.html": "f69ee2fc6cf0ef4f04d932ecae52bdde4adfa59af85be3649d51fb02a77efe28",
+    "src/main/resources/templates/health/privacy-activity.html": "974d976c86f4c891446611e6f7e7b1eeb3d7d6270e9db960fcfa46a1f6f6a9bb",
+    "src/test/java/com/onrender/smartnf/health/Privacy308Tests.java": "1c5560c1ef1a47cbcb0ce8ae5e9dc2d946f232c3cfd21422dd580cf841378946",
+    "src/test/java/com/onrender/smartnf/web/PhotoAndPages307Tests.java": "49ca9b7b57b401afe3e761dfa76dd5291504362fb34e0357555eb63906ef325b",
+    "src/test/resources/health-test-schema.sql": "bedf7ab5c102a943ddfbc8242ecb3910901b950692b73e592118e67d7001da5e",
+    "tests/integration307-dom.test.cjs": "6ac40eec491fe509926f7d12dc8d423ac55a2ce117da47231c9245bcc5f437b3"
+  }
+}

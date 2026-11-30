@@ -1,0 +1,582 @@
+{
+  "version": "selection-guide-20261027.3",
+  "checked_at": "2026-10-27",
+  "sources": {
+    "kdca-bp-shopping": {
+      "publisher": "질병관리청",
+      "title": "고혈압 환자의 식이요법",
+      "url": "https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6855",
+      "section": "장볼 때 체크리스트 · 자주 사야 할 것",
+      "fact": "채소·과일·통곡물과 생선 등의 구체적인 장보기 식품을 예로 제시. 염장·가공 상태는 별도 주의.",
+      "checked_at": "2026-10-27",
+      "use": "출처와 짧은 사실 요약만 제공; 원문/이미지 재배포 없음"
+    },
+    "kdca-lipid": {
+      "publisher": "질병관리청",
+      "title": "이상지질혈증 식사요법",
+      "url": "https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6714",
+      "section": "요약문 · 개요 · 지방",
+      "fact": "식이섬유를 공급하는 식품을 활용하고 지방 종류를 살피는 식사 방향.",
+      "checked_at": "2026-10-27",
+      "use": "사실 요약·출처만 제공"
+    },
+    "kdca-diabetes": {
+      "publisher": "질병관리청",
+      "title": "당뇨환자의 식이요법",
+      "url": "https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=3388",
+      "section": "식품교환표 · 자유롭게 먹을 수 있는 식품과 주의 식품",
+      "fact": "식품별 실제 분량과 식사 전체 구성을 고려. 일부 채소는 당질 때문에 별도 주의.",
+      "checked_at": "2026-10-27",
+      "use": "사실 요약·출처만 제공; 교환량 자동 처방 없음"
+    },
+    "amc-bp": {
+      "publisher": "서울아산병원 영양팀",
+      "title": "고혈압식 / 폐성 고혈압식",
+      "url": "https://www.amc.seoul.kr/asan/healthinfo/mealtherapy/mealTherapyDetail.do?mtId=29",
+      "section": "식사요법의 실제",
+      "fact": "현미·보리의 혼식과 싱겁게 조리하는 방법을 설명.",
+      "checked_at": "2026-10-27",
+      "use": "사실 요약·출처만 제공; 기관 제휴·추천 승인 아님"
+    },
+    "amc-lipid": {
+      "publisher": "서울아산병원 영양팀",
+      "title": "고지혈증식",
+      "url": "https://www.amc.seoul.kr/asan/healthinfo/mealtherapy/mealTherapyDetail.do?mtId=27",
+      "section": "식사요법의 실제 · 권장 식품",
+      "fact": "현미·보리 혼식, 채소 및 두부 등의 식품 선택 방향을 설명.",
+      "checked_at": "2026-10-27",
+      "use": "사실 요약·출처만 제공"
+    },
+    "amc-weight": {
+      "publisher": "서울아산병원 영양팀",
+      "title": "열량조절식",
+      "url": "https://www.amc.seoul.kr/asan/healthinfo/mealtherapy/mealTherapyDetail.do?mtId=80",
+      "section": "권장 식품 · 그 외 주의사항",
+      "fact": "채소 등의 식품 선택 방향과 개인에 맞는 식사량 관리를 설명.",
+      "checked_at": "2026-10-27",
+      "use": "사실 요약·출처만 제공; 원문 전체/이미지 없음"
+    },
+    "kda-meat-exchange": {
+      "publisher": "대한당뇨병학회",
+      "title": "식품교환표 · 어육류군",
+      "url": "https://www.diabetes.or.kr/general/dietary/dietary_03.php?con=3&sub=2",
+      "section": "어육류군 설명 · 1교환단위 기준 영양소",
+      "fact": "지방 함량에 따라 교환군을 구분하며 중량은 교환량 기준. 추출 텍스트의 이미지 나열만으로 품목별 지방군을 확정할 수 없음.",
+      "checked_at": "2026-10-26",
+      "use": "정의 참고만; 개별 코드 추천 규칙에는 사용하지 않음"
+    },
+    "kdca-carb": {
+      "publisher": "질병관리청",
+      "title": "건강하게 탄수화물 먹는 방법!",
+      "url": "https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=1342",
+      "section": "요약문 · 탄수화물과 당뇨병 · 실천 방법-비만·당뇨병",
+      "fact": "양질의 탄수화물 선택과 전체 식사량 관리의 필요성을 설명. 잡곡밥도 과량 섭취에 주의.",
+      "checked_at": "2026-10-27"
+    },
+    "kdca-heart-menu": {
+      "publisher": "질병관리청",
+      "title": "심장과 뇌 건강을 위한 운동과 식사요법, 어떻게 하나요?",
+      "url": "https://health.kdca.go.kr/healthinfo/biz/health/ntcnInfo/healthSourc/thtimtCntnts/thtimtCntntsView.do?thtimt_cntnts_sn=55",
+      "section": "심뇌혈관질환 예방에 좋은 한 끼 식단의 예시",
+      "fact": "현미밥·느타리버섯볶음 등이 포함된 식단 예시를 제시. 일반 음식 DB와 조리 배합이 같다는 뜻은 아님.",
+      "checked_at": "2026-10-27"
+    }
+  },
+  "conditions": {
+    "bp": {
+      "label": "혈압 관리",
+      "reason": "공식 장보기 자료에 제시된 식품 중 양념·소금이 추가되지 않은 원재료를 골랐습니다. 싱겁게 조리하는 방법과 함께 활용하세요.",
+      "required_nutrients": [
+        "energy",
+        "sodium"
+      ],
+      "note": "혈압 감소량이나 개인별 소금 허용량을 계산한 결과는 아닙니다."
+    },
+    "lipid": {
+      "label": "혈중 지질 관리",
+      "reason": "공식 자료의 식품 선택 방향을 기준으로 식이섬유가 있는 원재료와 현미·보리, 두부를 연결했습니다.",
+      "required_nutrients": [
+        "energy",
+        "fiber",
+        "saturated_fat"
+      ],
+      "note": "LDL·중성지방별 치료식이나 하루 지방 허용량을 산정하지 않습니다."
+    },
+    "diabetes": {
+      "label": "혈당 관리",
+      "reason": "공식 자료의 식품군·탄수화물·분량 확인 방향을 원본 식품정보와 연결했습니다. 개인별 교환단위나 섭취량 판정은 아닙니다.",
+      "required_nutrients": [
+        "energy",
+        "carbohydrate",
+        "fiber"
+      ],
+      "note": "교환단위·개인 분량은 미산정이며 저혈당 대처식으로 사용하지 않습니다."
+    },
+    "weight": {
+      "label": "다이어트",
+      "reason": "공식 자료의 채소 및 양질의 탄수화물 선택 방향을 원본 식품정보와 연결했습니다. 전체 식사량과 실제 조리·섭취 분량을 함께 확인하세요.",
+      "required_nutrients": [
+        "energy",
+        "fiber"
+      ],
+      "note": "감량 열량·권장 분량·예상 체중 변화는 계산하지 않습니다."
+    }
+  },
+  "food_rules": [
+    {
+      "id": "veg-시금치",
+      "primary": "시금치",
+      "group": "채소류",
+      "category": "채소",
+      "conditions": {
+        "bp": [
+          "kdca-bp-shopping"
+        ],
+        "lipid": [
+          "kdca-lipid",
+          "kdca-bp-shopping"
+        ],
+        "weight": [
+          "amc-weight",
+          "kdca-bp-shopping"
+        ],
+        "diabetes": [
+          "kdca-diabetes"
+        ]
+      }
+    },
+    {
+      "id": "veg-브로콜리",
+      "primary": "브로콜리",
+      "group": "채소류",
+      "category": "채소",
+      "conditions": {
+        "bp": [
+          "kdca-bp-shopping"
+        ],
+        "lipid": [
+          "kdca-lipid",
+          "kdca-bp-shopping"
+        ],
+        "weight": [
+          "amc-weight",
+          "kdca-bp-shopping"
+        ]
+      }
+    },
+    {
+      "id": "veg-당근",
+      "primary": "당근",
+      "group": "채소류",
+      "category": "채소",
+      "conditions": {
+        "bp": [
+          "kdca-bp-shopping"
+        ],
+        "lipid": [
+          "kdca-lipid",
+          "kdca-bp-shopping"
+        ],
+        "weight": [
+          "amc-weight",
+          "kdca-bp-shopping"
+        ]
+      }
+    },
+    {
+      "id": "veg-양파",
+      "primary": "양파",
+      "group": "채소류",
+      "category": "채소",
+      "conditions": {
+        "bp": [
+          "kdca-bp-shopping"
+        ],
+        "lipid": [
+          "kdca-lipid",
+          "kdca-bp-shopping"
+        ],
+        "weight": [
+          "amc-weight",
+          "kdca-bp-shopping"
+        ]
+      }
+    },
+    {
+      "id": "veg-마늘",
+      "primary": "마늘",
+      "group": "채소류",
+      "category": "채소",
+      "conditions": {
+        "bp": [
+          "kdca-bp-shopping"
+        ],
+        "lipid": [
+          "kdca-lipid",
+          "kdca-bp-shopping"
+        ],
+        "weight": [
+          "amc-weight",
+          "kdca-bp-shopping"
+        ]
+      }
+    },
+    {
+      "id": "veg-토마토",
+      "primary": "토마토",
+      "group": "채소류",
+      "category": "채소",
+      "conditions": {
+        "bp": [
+          "kdca-bp-shopping"
+        ],
+        "lipid": [
+          "kdca-lipid",
+          "kdca-bp-shopping"
+        ],
+        "weight": [
+          "amc-weight",
+          "kdca-bp-shopping"
+        ]
+      }
+    },
+    {
+      "id": "veg-오이",
+      "primary": "오이",
+      "group": "채소류",
+      "category": "채소",
+      "conditions": {
+        "bp": [
+          "kdca-bp-shopping"
+        ],
+        "lipid": [
+          "kdca-lipid",
+          "kdca-bp-shopping"
+        ],
+        "weight": [
+          "amc-weight",
+          "kdca-bp-shopping"
+        ],
+        "diabetes": [
+          "kdca-diabetes"
+        ]
+      }
+    },
+    {
+      "id": "veg-양배추",
+      "primary": "양배추",
+      "group": "채소류",
+      "category": "채소",
+      "conditions": {
+        "bp": [
+          "kdca-bp-shopping"
+        ],
+        "lipid": [
+          "kdca-lipid",
+          "kdca-bp-shopping"
+        ],
+        "weight": [
+          "amc-weight",
+          "kdca-bp-shopping"
+        ]
+      }
+    },
+    {
+      "id": "mushroom-양송이",
+      "primary": "양송이버섯",
+      "group": "버섯류",
+      "category": "버섯",
+      "conditions": {
+        "diabetes": [
+          "kdca-diabetes"
+        ]
+      }
+    },
+    {
+      "id": "fruit-사과",
+      "primary": "사과",
+      "group": "과일류",
+      "category": "과일",
+      "conditions": {
+        "bp": [
+          "kdca-bp-shopping"
+        ]
+      }
+    },
+    {
+      "id": "fruit-바나나",
+      "primary": "바나나",
+      "group": "과일류",
+      "category": "과일",
+      "conditions": {
+        "bp": [
+          "kdca-bp-shopping"
+        ]
+      }
+    },
+    {
+      "id": "grain-보리",
+      "primary": "보리",
+      "group": "곡류 및 그 제품",
+      "category": "곡류",
+      "conditions": {
+        "bp": [
+          "kdca-bp-shopping"
+        ],
+        "lipid": [
+          "amc-lipid"
+        ]
+      }
+    },
+    {
+      "id": "grain-귀리",
+      "primary": "귀리",
+      "group": "곡류 및 그 제품",
+      "category": "곡류",
+      "conditions": {
+        "bp": [
+          "kdca-bp-shopping"
+        ]
+      }
+    },
+    {
+      "id": "grain-현미",
+      "primary": "멥쌀",
+      "contains": ", 현미,",
+      "group": "곡류 및 그 제품",
+      "category": "곡류",
+      "conditions": {
+        "bp": [
+          "kdca-bp-shopping"
+        ],
+        "lipid": [
+          "amc-lipid"
+        ]
+      }
+    },
+    {
+      "id": "fish-고등어",
+      "primary": "고등어",
+      "group": "어패류 및 그 제품",
+      "category": "생선·해산물",
+      "conditions": {
+        "bp": [
+          "kdca-bp-shopping"
+        ]
+      }
+    },
+    {
+      "id": "fish-삼치",
+      "primary": "삼치",
+      "group": "어패류 및 그 제품",
+      "category": "생선·해산물",
+      "conditions": {
+        "bp": [
+          "kdca-bp-shopping"
+        ]
+      }
+    },
+    {
+      "id": "fish-연어",
+      "primary": "연어",
+      "group": "어패류 및 그 제품",
+      "category": "생선·해산물",
+      "conditions": {
+        "bp": [
+          "kdca-bp-shopping"
+        ]
+      }
+    },
+    {
+      "id": "fish-새우",
+      "primary": "새우",
+      "group": "어패류 및 그 제품",
+      "category": "생선·해산물",
+      "conditions": {
+        "bp": [
+          "kdca-bp-shopping"
+        ]
+      }
+    },
+    {
+      "id": "tofu-plain",
+      "primary": "두부",
+      "exact_name": "두부",
+      "raw_only": false,
+      "group": "두류",
+      "category": "콩·두부",
+      "conditions": {
+        "bp": [
+          "kdca-bp-shopping"
+        ],
+        "lipid": [
+          "kdca-lipid",
+          "amc-lipid"
+        ]
+      }
+    }
+  ],
+  "limits": [
+    "일반 성인의 식품 선택 참고 범위",
+    "신장질환·기타 만성질환·별도 기준·개인 제한은 자동 추천 보류",
+    "복수 조건은 각 조건에서 검토한 식품의 교집합만 표시",
+    "알레르기 입력 시 기존 원재료 검사 적용; 미입력은 제외 미적용 안내 후 진행",
+    "일반 이름을 임의의 대표 코드로 대체하지 않고 조건에 맞는 모든 원본 코드 보존",
+    "생것은 성분 분석 상태이며 날것 섭취 권유가 아님",
+    "저지방 어육류/흰살생선/살코기/무가당차는 별도 정의 확보 전 자동 연결하지 않음",
+    "음식은 원문에 근거가 있는 이름/조리형태만 원본100g 자료와 연결; 레시피는 별도 참고이며 동일배합/영양값으로 합치지 않음",
+    "재료활용 레시피 후보는 제목과재료원문의연결이며음식전체적합성/영양적합성판정아님; 영양값미제공"
+  ],
+  "dish_rules": [
+    {
+      "id": "dish-brown-rice",
+      "name": "현미밥",
+      "conditions": {
+        "bp": [
+          "kdca-bp-shopping",
+          "kdca-heart-menu"
+        ],
+        "lipid": [
+          "amc-lipid"
+        ],
+        "diabetes": [
+          "kdca-carb"
+        ],
+        "weight": [
+          "kdca-carb"
+        ]
+      },
+      "note": "통곡물을 활용한 주식 선택 참고입니다. 밥의 실제 섭취량과 함께 먹는 반찬을 고려하세요."
+    },
+    {
+      "id": "dish-mixed-rice",
+      "name": "잡곡밥",
+      "conditions": {
+        "bp": [
+          "kdca-bp-shopping"
+        ],
+        "lipid": [
+          "amc-lipid"
+        ],
+        "diabetes": [
+          "kdca-carb"
+        ],
+        "weight": [
+          "kdca-carb"
+        ]
+      },
+      "note": "원문의 잡곡 혼식 방향과 이름이 일치하는 일반 음식 자료입니다. 제품별 곡물 배합과 분량은 다를 수 있습니다."
+    },
+    {
+      "id": "dish-barley-rice",
+      "name": "보리밥",
+      "conditions": {
+        "bp": [
+          "amc-bp"
+        ],
+        "lipid": [
+          "amc-lipid"
+        ],
+        "weight": [
+          "kdca-carb"
+        ]
+      },
+      "note": "원문의 보리를 섞어 먹는 방법과 연결한 주식 예시입니다. 개인별 보리 비율이나 양을 정한 결과는 아닙니다."
+    },
+    {
+      "id": "dish-oat-rice",
+      "name": "귀리밥",
+      "conditions": {
+        "bp": [
+          "kdca-bp-shopping"
+        ],
+        "weight": [
+          "kdca-carb"
+        ]
+      },
+      "note": "장보기 자료의 귀리를 밥으로 활용하는 선택 예시입니다. 전체 식사량에 포함하여 확인하세요."
+    },
+    {
+      "id": "dish-oyster-mushroom",
+      "name": "느타리버섯볶음",
+      "conditions": {
+        "bp": [
+          "kdca-heart-menu"
+        ],
+        "lipid": [
+          "kdca-heart-menu"
+        ]
+      },
+      "note": "공식 식단 예시에 이름이 등장하는 반찬입니다. 음식 DB가 그 식단과 동일 조리법이라는 뜻은 아니며 기름·소금·소스를 별도로 확인하세요.",
+      "related_recipe_id": "3364"
+    }
+  ],
+  "condition_guidance": {
+    "bp": {
+      "purpose": "원재료와 양념·가공 상태를 함께 확인하는 식품 선택 안내",
+      "source_ids": [
+        "kdca-bp-shopping",
+        "amc-bp"
+      ],
+      "nutrients": [
+        "sodium",
+        "energy"
+      ],
+      "checks": [
+        "영양표시의 기준량",
+        "소금·소스·국물과 가공 상태"
+      ],
+      "limit": "나트륨 값의 크기로 자동 순위를 매기거나 개인 허용량을 정하지 않습니다."
+    },
+    "lipid": {
+      "purpose": "지방 종류와 식이섬유를 살펴보는 식품 선택 안내",
+      "source_ids": [
+        "kdca-lipid",
+        "amc-lipid"
+      ],
+      "nutrients": [
+        "saturated_fat",
+        "fiber",
+        "energy"
+      ],
+      "checks": [
+        "실제 기름·양념과 조리 방법",
+        "표시 기준량 및 전체 식사량"
+      ],
+      "limit": "LDL·중성지방 검사값별 치료식으로 판정하지 않습니다."
+    },
+    "diabetes": {
+      "purpose": "탄수화물과 식품군·분량을 함께 확인하는 식품 선택 안내",
+      "source_ids": [
+        "kdca-diabetes",
+        "kdca-carb"
+      ],
+      "nutrients": [
+        "carbohydrate",
+        "fiber",
+        "energy"
+      ],
+      "checks": [
+        "밥·반찬·간식의 실제 섭취량",
+        "첨가당과 원재료·조리 상태"
+      ],
+      "limit": "교환단위·개인 분량·혈당 개선량을 계산하지 않습니다."
+    },
+    "weight": {
+      "purpose": "식품 선택과 전체 섭취량을 함께 살펴보는 다이어트 안내",
+      "source_ids": [
+        "amc-weight",
+        "kdca-carb"
+      ],
+      "nutrients": [
+        "energy",
+        "fiber"
+      ],
+      "checks": [
+        "소스·기름·첨가당과 실제 분량",
+        "주식·간식을 합친 전체 식사량"
+      ],
+      "limit": "개인 목표열량이나 예상 감량 효과를 산정하지 않습니다."
+    }
+  }
+}

@@ -78,3 +78,122 @@
 .business-workspace .business-price:last-child{background:#e2f2e7;border:2px solid #146d51}
 .business-workspace .business-task-price{display:block;color:#115d43;font-size:1.25rem;margin-block:.7rem;font-variant-numeric:tabular-nums}
 @media(max-width:520px){.business-workspace .business-prices{grid-template-columns:minmax(0,1fr)}}
+
+.business-workspace .business-task .business-actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));align-items:stretch;gap:.65rem}
+.business-workspace .business-task .business-actions button{width:100%;min-height:46px;line-height:1.5;text-wrap:balance}
+.business-workspace button:focus-visible,.business-workspace a:focus-visible{outline:3px solid #2675b6;outline-offset:3px}
+.business-workspace .workflow-summary{white-space:pre-wrap;overflow-wrap:anywhere;max-height:24rem;overflow:auto;background:#f3f7f3;border-radius:8px;padding:1rem;font:inherit}
+.business-workspace .workflow-nav{display:flex;gap:.7rem;flex-wrap:wrap;margin-bottom:1rem}
+.business-workspace .workflow-nav a{padding:.5rem .7rem;border:1px solid #bdd4c5;border-radius:6px}
+.business-workspace .meal-row{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:.6rem;margin-block:.6rem;align-items:end}
+@media(max-width:600px){.business-workspace .meal-row{grid-template-columns:1fr 1fr}.business-workspace .business-task .business-actions{grid-template-columns:1fr}}
+@media print{body *{visibility:hidden}#barcode-output,#barcode-output *{visibility:visible}#barcode-output{position:absolute;inset:0;width:100%;background:white}#barcode-output img{max-width:90mm}}
+/* Document verification: readable evidence, approval and durable job progress. */
+.business-workspace .document-warning{grid-column:1/-1;background:#fff7e8;color:#78501c;padding:.65rem;border-radius:6px;font-size:.86rem;margin:0}
+.business-workspace .document-candidates{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:.5rem}
+.business-workspace #source{font-family:inherit;max-height:35rem;padding:.5rem}
+.business-workspace .document-source-line{display:grid;grid-template-columns:3ch minmax(0,1fr);gap:.6rem;padding:.3rem .5rem;white-space:pre-wrap;scroll-margin-top:140px}
+.business-workspace .document-source-line.source-selected{background:#fff1ae;border-left:4px solid #b77b06}
+.business-workspace .document-line-number{color:#65756c;font-variant-numeric:tabular-nums;user-select:none}
+.business-workspace #lines fieldset{background:#fff;scroll-margin-top:130px}
+.business-workspace #lines button{align-self:end}
+.business-workspace #delivery-lines{max-height:20rem;overflow:auto;overflow-wrap:anywhere}
+.business-workspace #delivery-lines p{padding:.5rem;border-bottom:1px solid #e2ebe5;font-size:.86rem}
+.business-workspace #document-history pre{white-space:pre-wrap;overflow-wrap:anywhere}
+.business-workspace #review,.business-workspace #delivery{scroll-margin-top:140px}
+@media(min-width:1100px){.business-workspace .business-doc-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}.business-workspace .document-source-panel{position:sticky;top:130px;align-self:start}}
+
+
+/* Integrated business workspace: readable stages, stable controls and responsive layouts. */
+.business-workspace{padding-bottom:7rem;--business-header-offset:140px}
+.business-workspace .ui-sidebar,.business-workspace .document-source-panel{top:var(--business-header-offset)}
+.business-workspace section[id],.business-workspace form[id],.business-workspace fieldset{scroll-margin-top:calc(var(--business-header-offset) + 12px)}
+.business-workspace .document-progress-bar{display:flex;gap:.6rem 1.2rem;flex-wrap:wrap;align-items:center;padding:.9rem 1rem;background:#e6f3eb;border:1px solid #b5d5c2;border-radius:10px;margin-block:1rem}
+.business-workspace .document-progress-bar strong{font-size:1.1rem;color:#115d43}
+.business-workspace .document-progress-bar span{font-size:.9rem;line-height:1.6}
+.business-workspace .document-approval-bar{position:sticky;bottom:10px;z-index:15;box-shadow:0 -4px 20px #163f2914;background:#fff}
+.business-workspace .document-approval-bar .business-actions{margin-bottom:0}
+.business-workspace .business-status[data-level=error]{border-color:#b74938;background:#fff1ed;color:#823428}
+.business-workspace .business-check{align-items:flex-start;line-height:1.7;gap:.6rem;margin-block:.9rem}
+.business-workspace .business-check input{flex:0 0 20px;margin-top:.15rem}
+.business-workspace .business-heading h2,.business-workspace .business-heading h3{margin:0}
+.business-workspace .document-candidates p{flex-basis:100%;margin:.2rem 0}
+.business-workspace #lines fieldset label input[data-key=total],.business-workspace #lines fieldset label input[data-key=unitPrice]{font-weight:700;font-variant-numeric:tabular-nums;color:#115d43;background:#f2f8f3;font-size:1.05rem}
+.business-workspace #cart-result>strong{display:block;font-size:1.5rem;color:#115d43;margin-block:1rem}
+.business-workspace .business-scroll{overscroll-behavior-inline:contain}
+.business-workspace .workflow-nav{position:relative;gap:.5rem}
+.business-workspace .workflow-nav a{background:#fff;min-height:42px;display:flex;align-items:center}
+.business-workspace .business-task button{white-space:normal;text-wrap:balance}
+body:has(.business-workspace){min-height:100svh;display:flex;flex-direction:column}
+body:has(.business-workspace) main{flex:1}
+body:has(.business-workspace) .site-footer{position:static!important;inset:auto!important}
+@media(max-width:850px){.business-workspace .document-approval-bar{position:static}.business-workspace .ui-sidebar{top:auto}.business-workspace .ui-area-hero{padding-block:1.2rem}.business-workspace .ui-area-hero h1{font-size:1.5rem}}
+@media(max-width:600px){.business-workspace .business-toolbar{display:grid;grid-template-columns:minmax(0,1fr)}.business-workspace .business-toolbar>label{min-width:0}.business-workspace .business-actions>a{flex:1}.business-workspace .document-progress-bar{display:grid}.business-workspace .document-source-panel{position:static}}
+
+/* 285: visible pack labels and aligned document controls. The site chat launcher keeps its default position. */
+.business-workspace .business-actions{align-items:flex-end}
+.business-workspace .business-actions>button,.business-workspace .business-actions>.business-button{min-height:44px;box-sizing:border-box;align-self:flex-end}
+.business-workspace .document-upload-actions{align-items:flex-end;gap:1rem;justify-content:space-between}
+.business-workspace .document-upload-actions>#submit{flex:0 1 auto;min-height:44px}
+.business-workspace .document-sample-actions{display:grid;grid-template-columns:minmax(150px,1fr) minmax(180px,auto);align-items:end;gap:.65rem;max-width:100%}
+.business-workspace .document-sample-actions button{min-height:44px;line-height:1.5}
+.business-workspace .document-map-help{padding:.65rem .8rem;background:#f2f7f3;border-radius:7px;line-height:1.7}
+.business-workspace .document-approval-bar{position:static;box-shadow:none}
+.business-workspace #lines .document-evidence-action{grid-column:1/-1;justify-self:start}
+.business-workspace .cart-row{grid-template-columns:minmax(0,2fr) minmax(130px,1fr) auto;align-items:end}
+.business-workspace .cart-row>button{min-height:44px;margin-bottom:0}
+.business-workspace .cart-quantity-help{grid-column:1/-1;margin:0 0 .5rem;font-variant-numeric:tabular-nums}
+@media(max-width:650px){
+ .business-workspace .document-upload-actions{display:grid;grid-template-columns:minmax(0,1fr)}
+ .business-workspace .document-sample-actions{grid-template-columns:minmax(0,1fr)}
+ .business-workspace .document-upload-actions button,.business-workspace .document-sample-actions button{width:100%}
+ .business-workspace .cart-row{grid-template-columns:minmax(0,1fr) minmax(100px,.6fr)}
+ .business-workspace .cart-row>button{grid-column:1/-1;justify-self:end}
+}
+
+/* 287: ordinary review, source image and aligned secondary controls. */
+.business-workspace .document-advanced summary,.business-workspace .document-row-advanced summary,.business-workspace .document-sample-actions summary{cursor:pointer;color:#176d55;padding:.5rem 0}
+.business-workspace #lines .document-row-advanced{grid-column:1/-1;width:100%}
+.business-workspace #lines .document-row-advanced[open]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}
+.business-workspace #lines .document-row-advanced summary{grid-column:1/-1}
+.business-workspace .document-preview-scroll{max-height:65vh;overflow:auto;border:1px solid #cfe1d8;background:#eef4f0;border-radius:8px}
+.business-workspace #preview-image{display:block;width:100%;max-width:none;height:auto}
+.business-workspace #autosave-status{color:#176d55;min-height:1.5em}
+.business-workspace #review-status{color:#9c4319;white-space:pre-wrap}
+.business-workspace .document-approval-bar .business-actions{align-items:center;gap:1rem}
+.business-workspace .document-sample-actions{display:block}
+.business-workspace .document-sample-actions[open]{display:grid;grid-template-columns:minmax(150px,1fr) minmax(180px,auto)}
+.business-workspace .document-sample-actions summary{grid-column:1/-1}
+@media(max-width:600px){.business-workspace #lines .document-row-advanced[open],.business-workspace .document-sample-actions[open]{grid-template-columns:1fr}}
+
+/* 289 original-media evidence and whole-document money review. */
+.business-workspace .document-preview-sheet{position:relative;width:fit-content;min-width:100%}
+.business-workspace #preview-highlight{position:absolute;border:3px solid #df9e24;background:#ffeab633;pointer-events:none;box-sizing:border-box}
+.business-workspace .document-money-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}
+.business-workspace #document-money p{overflow-wrap:anywhere}
+@media(max-width:600px){.business-workspace .document-money-fields{grid-template-columns:1fr}}
+
+/* 291: keep source annotations in the full-width text cell. */
+.business-workspace .document-source-text{min-width:0;overflow-wrap:anywhere}
+.business-workspace .document-source-origin{display:block;margin-top:.25rem;font-size:.8rem;color:#526b61;white-space:normal}
+
+/* 292: precise missing-field navigation beside final review. */
+.business-workspace .document-required-issues{margin:.8rem 0;padding:.8rem;border:1px solid #e3c6a5;border-radius:8px;background:#fff9ef}
+.business-workspace .document-required-issues button{display:block;max-width:100%;margin:.4rem 0;text-align:left;white-space:normal;overflow-wrap:anywhere}
+
+/* 293: core catalog fields first; unreported disclosures are optional. */
+.business-workspace .business-catalog-extra{grid-column:1/-1;min-width:0;border-top:1px solid #d5e5dd;padding-top:.5rem}
+.business-workspace .business-catalog-extra summary{cursor:pointer;color:#176d55;padding:.6rem 0}
+.business-workspace .business-catalog-extra[open]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}
+.business-workspace .business-catalog-extra summary,.business-workspace .business-catalog-extra>p{grid-column:1/-1}
+@media(max-width:600px){.business-workspace .business-catalog-extra[open]{grid-template-columns:1fr}}
+
+/* 295: visible task shortcuts and inventory setup without losing the draft. */
+.business-workspace .business-shortcuts{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 1rem}
+.business-workspace .business-shortcuts a{display:flex;align-items:center;justify-content:center;padding:.65rem .8rem;min-height:44px;border:1px solid #a6c4b7;border-radius:7px;color:#146d51;background:white;font-size:.9rem;overflow-wrap:anywhere}
+.business-workspace .business-shortcuts a:hover{background:#e8f2ec}
+.business-workspace .business-stock-guide{grid-column:1/-1;border-top:1px solid var(--business-border);padding-top:.7rem}
+.business-workspace .business-stock-guide p{margin:0 0 .6rem}
+.business-workspace #trade-form,.business-workspace #mail,.business-workspace #checkout-terms,.business-workspace #checkout-order-section,.business-workspace #checkout-payment-section,.business-workspace #checkout-history-section,.business-workspace #checkout-alert-section{scroll-margin-top:110px}
+.business-workspace .business-button.secondary{background:white;color:#146d51;border-color:#a6c4b7}
+@media(max-width:600px){.business-workspace .business-shortcuts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.business-workspace .business-shortcuts a{min-width:0;text-align:center}.business-workspace .workflow-nav a{white-space:normal}}

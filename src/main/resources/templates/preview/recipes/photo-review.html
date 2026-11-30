@@ -14,7 +14,7 @@
 <main id="main" class="ui-workspace">
   <div class="container" data-photo-review-page>
     <p id="photo-review-message" role="status" style="min-height:24px"></p>
-    <a class="ui-link" th:href="@{/preview/recipes}">← AI 레시피·식단으로 돌아가기</a>
+    <a class="ui-link" th:href="@{/admin/recipes}">← 통합 관리자 · 레시피 관리</a>
     <h1>레시피 참고 사진 검토</h1>
     <p>원본 페이지에서 음식 이름과 사진이 일치하는지, 출처·라이선스 정보가 유효한지 확인한 뒤 승인하세요.</p>
     <section class="ui-card">
@@ -25,7 +25,7 @@
       <p>원문 검색에서 못 찾으면 로컬 LLM으로 대표 음식명을 제안받습니다. 제안 검증에 실패하면 기본 검색어를 사용합니다.</p>
       <p>설정됨은 연결 성공을 뜻하지 않습니다. 실제 검색 결과와 오류는 아래 음식별 기록에서 확인하세요.</p>
     </section>
-    <p th:if="${#lists.isEmpty(candidates)}">검토할 사진이 없습니다.</p>
+    <p th:if="${#lists.isEmpty(candidates)}">현재 승인이나 제외 결정을 기다리는 후보 사진이 없습니다. 검색 대기와 미발견 음식은 아래에서 확인하세요.</p>
     <article class="ui-card" th:each="candidate : ${candidates}" th:attr="data-photo-row=${candidate.key()}">
       <h2 th:text="${candidate.name()}"></h2>
       <p th:if="${candidate.term() != null}" th:text="|검색어 · ${candidate.term()}|"></p>

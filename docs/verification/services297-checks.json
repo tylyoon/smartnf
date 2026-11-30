@@ -1,0 +1,69 @@
+{
+  "release": 297,
+  "base": 296,
+  "javaMainCompile": "PASS",
+  "javaTests": {
+    "passed": 13,
+    "failed": 0,
+    "skipped": 0,
+    "actualSecurityConfig": true,
+    "realThymeleafRendering": true
+  },
+  "domTests": {
+    "passed": 15,
+    "failed": 0,
+    "skipped": 0
+  },
+  "browserTests": {
+    "status": "BLOCKED_BEFORE_BROWSER_START",
+    "reason": "Unix socket creation denied",
+    "providedCases": 9
+  },
+  "legacyStudioHarness": {
+    "baseline": "createSingleMealRecommender undefined",
+    "current": "same pre-existing harness failure",
+    "replacementCoverage": "new DOM tests for both transfer protocols"
+  },
+  "liveGemini": "NOT_CALLED",
+  "userPc": "NOT_VERIFIED",
+  "mysql": "NOT_VERIFIED",
+  "schemaChanges": false,
+  "productionDataWrites": false,
+  "unchangedBundles": {
+    "src/main/resources/static/js/personal-mypage.js": true,
+    "src/main/resources/static/js/chat-widget.js": true
+  },
+  "files": [
+    "docs/SMARTNF_SERVICES_297_APPLY.md",
+    "docs/SMARTNF_SERVICES_297_REPORT.md",
+    "docs/SMARTNF_SERVICE_FLOW_AND_MYPAGE_PLAN.md",
+    "docs/SmartNF_IMPROVEMENTS.md",
+    "docs/verification/services297-checks.json",
+    "src/main/java/com/onrender/smartnf/web/MyRecipeContentController.java",
+    "src/main/java/com/onrender/smartnf/web/SmartAdminController.java",
+    "src/main/java/com/onrender/smartnf/web/SmartAssistantClient.java",
+    "src/main/java/com/onrender/smartnf/web/SmartAssistantController.java",
+    "src/main/java/com/onrender/smartnf/web/SmartNavigation.java",
+    "src/main/java/com/onrender/smartnf/web/SmartNavigationAdvice.java",
+    "src/main/resources/static/css/smart-assistant.css",
+    "src/main/resources/static/css/smart-services.css",
+    "src/main/resources/static/js/assistant-loader.js",
+    "src/main/resources/static/js/meal-studio.js",
+    "src/main/resources/static/js/my-recipe-flow.js",
+    "src/main/resources/static/js/smart-assistant.js",
+    "src/main/resources/static/js/smart-navigation.js",
+    "src/main/resources/static/js/studio-draft.js",
+    "src/main/resources/templates/admin/hub.html",
+    "src/main/resources/templates/fragments/layout.html",
+    "src/main/resources/templates/fragments/mypage-nav.html",
+    "src/main/resources/templates/health/my-recipes.html",
+    "src/main/resources/templates/health/personal-mypage.html",
+    "src/main/resources/templates/preview/recipes/simulator.html",
+    "src/test/java/com/onrender/smartnf/config/SmartServicesSecurityTests.java",
+    "src/test/java/com/onrender/smartnf/web/MyRecipeFlowTests.java",
+    "src/test/java/com/onrender/smartnf/web/SmartServicesTemplateTests.java",
+    "src/test/java/com/onrender/smartnf/web/SmartServicesTests.java",
+    "tests/service-integration297.test.cjs",
+    "tests/services297-dom.test.cjs"
+  ]
+}

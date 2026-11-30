@@ -15,6 +15,7 @@ from contextlib import contextmanager
 from pathlib import Path
 from datetime import date
 from trade_common import code, field, first, num, require, rows, move
+import trade_store
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS pg_payment(
@@ -67,14 +68,12 @@ class Gateway:
 
 @contextmanager
 def transaction(path):
-    from trade import SCHEMA as CORE_SCHEMA
     import trade_operations as operations
     import trade_quotes
     path.parent.mkdir(parents=True,exist_ok=True)
-    db=sqlite3.connect(path,timeout=10)
-    db.row_factory=sqlite3.Row
+    db=trade_store.connect(path)
     try:
-        db.executescript(CORE_SCHEMA+operations.SCHEMA+trade_quotes.SCHEMA+SCHEMA)
+        db.executescript(trade_store.definitions())
         db.execute('BEGIN IMMEDIATE')
         operations.migrate(db);trade_quotes.migrate(db)
         yield db
@@ -98,6 +97,11 @@ def authorize(db,member,order,org=None,write=True):
 
 
 def guard(db,oid,action):
+    import trade_checkout
+    grouped=trade_checkout.guard(db,oid,action)
+    if grouped:return True
+    import trade_workflows
+    require(not trade_workflows.blocked(db,oid),'진행 중인 분쟁 협의를 먼저 완료하세요.')
     payment=latest(db,oid)
     if not payment or payment['state'] in ('RELEASED','FAILED'):
         return False
@@ -151,10 +155,14 @@ def prepare(path,member,d):
     with transaction(path) as db:
         order=first(db,'SELECT * FROM orders WHERE id=?',(field(d,'id'),))
         authorize(db,member,order,field(d,'org'))
+        import trade_checkout
+        require(not db.execute('SELECT 1 FROM payment_plan WHERE ord=?',(order['id'],)).fetchone() and trade_checkout.summary(db,order['id']) is None and not db.execute('SELECT 1 FROM checkout_lock WHERE ord=?',(order['id'],)).fetchone(),'분할·통합 결제 화면을 이용하세요.')
         existing=latest(db,order['id'])
         if existing and existing['state'] in ('PREPARED','CONFIRMING','PAID','REFUNDING','REVIEW'):
             return {**safe_view(db,existing),**config()}
         require(order['state']=='APPROVED','승인 완료된 발주를 선택하세요.')
+        import trade_workflows
+        require(not trade_workflows.blocked(db,order['id']),'진행 중인 분쟁 협의를 먼저 완료하세요.')
         require(not db.execute("SELECT 1 FROM claim WHERE ord=? AND state='OPEN'",(order['id'],)).fetchone(),'진행 중인 요청을 먼저 처리하세요.')
         terms=first(db,'SELECT * FROM order_terms WHERE id=?',(order['id'],))
         require(not terms['due_day'] or terms['due_day']>=date.today().isoformat(),'희망 납기가 지났습니다.')
@@ -219,6 +227,8 @@ def apply_remote(db,payment,remote):
 
 def process(path,member,action,d,gateway=None):
     require(isinstance(d,dict),'요청 형식을 확인하세요.')
+    import trade_checkout
+    if action in trade_checkout.ACTIONS:return trade_checkout.process(path,member,action,d,gateway=gateway)
     if action=='config':return config()
     if action=='prepare':return prepare(path,member,d)
     webhook=action=='webhook'
@@ -232,6 +242,11 @@ def process(path,member,action,d,gateway=None):
     else:
         require(action in ('status','confirm','sync','cancel','refund','release'),'지원하지 않는 결제 작업입니다.')
         pg_order=d.get('orderId')
+    if webhook:
+        with transaction(path) as db:
+            grouped=db.execute('SELECT * FROM checkout WHERE pg_order=? OR payment_key=?',(pg_order,event.get('paymentKey'))).fetchone()
+            grouped=dict(grouped) if grouped else None
+        if grouped:return trade_checkout.process(path,grouped['member'],'checkoutSync',{'orderId':grouped['pg_order'],'org':grouped['buyer'],'paymentKey':event.get('paymentKey')},gateway=gateway)
     lease_token=time.time()+60
     with transaction(path) as db:
         if pg_order:

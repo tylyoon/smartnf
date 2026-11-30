@@ -1,0 +1,22 @@
+{
+  "java21MainSources": 152,
+  "targetJUnitPassed": 10,
+  "businessTemplatesRendered": 11,
+  "fullGradle": {
+    "completed": false,
+    "reason": "Gradle distribution download failed: network unreachable"
+  },
+  "browserVisual": {
+    "completed": false,
+    "reason": "Chromium process singleton socket denied by environment"
+  },
+  "dockerBuild": {
+    "completed": false,
+    "reason": "Docker engine not available in execution environment"
+  },
+  "actualMySQL": {
+    "completed": false,
+    "reason": "No test MySQL server configured"
+  },
+  "realExternalMailErpPayment": false
+}

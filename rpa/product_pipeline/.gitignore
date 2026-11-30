@@ -1,0 +1,7 @@
+*.local.json
+*.local.html
+*.local.txt
+*.local.png
+*.local.jpg
+output/
+__pycache__/

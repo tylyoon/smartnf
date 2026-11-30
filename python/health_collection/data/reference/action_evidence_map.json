@@ -1,0 +1,125 @@
+{
+  "schema_version": "0.1",
+  "scope": "기존 화면 행동 ID와 근거를 연결하는 연구용 초안. DB 스키마 아님",
+  "actions": [
+    {
+      "action_id": "salt",
+      "title": "짜게 먹는 습관 줄이기",
+      "source_ids": [
+        "kdca-bp-6765",
+        "kdca-diet-6855"
+      ],
+      "missing_inputs": [
+        "현재 식습관/분량",
+        "개인 식이 제한",
+        "소금/나트륨 구분"
+      ],
+      "record_design": "식사별 실천·메모",
+      "followup_metrics": [
+        "수축기/이완기 mmHg",
+        "측정일시",
+        "측정 환경"
+      ],
+      "status": "needs_review",
+      "runtime_enabled": false
+    },
+    {
+      "action_id": "balanced",
+      "title": "균형 잡힌 식사",
+      "source_ids": [
+        "kdca-diet-6855"
+      ],
+      "missing_inputs": [
+        "식품군/분량",
+        "신장질환 등 제한"
+      ],
+      "record_design": "식사 구성·실천",
+      "followup_metrics": [
+        "수축기/이완기 mmHg",
+        "측정일시",
+        "측정 환경"
+      ],
+      "status": "needs_review",
+      "runtime_enabled": false
+    },
+    {
+      "action_id": "movement",
+      "title": "걷기 등 신체활동",
+      "source_ids": [
+        "kdca-bp-6765"
+      ],
+      "missing_inputs": [
+        "활동 수준",
+        "운동 제한/증상",
+        "의료진 허용 범위"
+      ],
+      "record_design": "활동·시간·불편",
+      "followup_metrics": [
+        "수축기/이완기 mmHg",
+        "측정일시",
+        "측정 환경"
+      ],
+      "status": "needs_review",
+      "runtime_enabled": false
+    },
+    {
+      "action_id": "weightcare",
+      "title": "적정 체중 관리",
+      "source_ids": [
+        "kdca-bp-6765",
+        "kdca-older-6698"
+      ],
+      "missing_inputs": [
+        "체중 방향",
+        "저체중/고령/임신 등 조건",
+        "의료진 목표"
+      ],
+      "record_design": "실천·체중/허리둘레",
+      "followup_metrics": [
+        "수축기/이완기 mmHg",
+        "측정일시",
+        "측정 환경"
+      ],
+      "status": "needs_review",
+      "runtime_enabled": false
+    },
+    {
+      "action_id": "alcohol",
+      "title": "음주 줄이기·피하기",
+      "source_ids": [
+        "kdca-bp-6765"
+      ],
+      "missing_inputs": [
+        "음주 여부/양",
+        "질환/복약"
+      ],
+      "record_design": "음주·실천",
+      "followup_metrics": [
+        "수축기/이완기 mmHg",
+        "측정일시",
+        "측정 환경"
+      ],
+      "status": "needs_review",
+      "runtime_enabled": false
+    },
+    {
+      "action_id": "smoking",
+      "title": "금연 실천",
+      "source_ids": [
+        "kdca-bp-6765"
+      ],
+      "missing_inputs": [
+        "흡연 여부",
+        "금연 지원 필요"
+      ],
+      "record_design": "금연 실천·지원",
+      "followup_metrics": [
+        "수축기/이완기 mmHg",
+        "측정일시",
+        "측정 환경"
+      ],
+      "status": "needs_review",
+      "runtime_enabled": false
+    }
+  ]
+}

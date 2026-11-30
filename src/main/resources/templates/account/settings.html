@@ -1,8 +1,22 @@
 <!DOCTYPE html>
-<html lang="ko" xmlns:th="http://www.thymeleaf.org"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>회원정보·계정 설정 | SmartNF</title><link rel="stylesheet" href="/css/site.css"><link rel="stylesheet" href="/css/account-settings.css?v=20261102-1"></head>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>회원정보·계정 설정 | SmartNF</title><link rel="stylesheet" href="/css/site.css"><link rel="stylesheet" href="/css/account-settings.css?v=307"></head>
 <body><header th:replace="~{fragments/layout :: header}"></header><main id="main" class="account-settings"><p class="eyebrow">MY SMARTNF · ACCOUNT</p><h1>회원정보·계정 설정</h1><nav aria-label="회원 설정 메뉴"><a href="/mypage">내 MyPage</a><a href="/mypage/examples">일자별 관리 예시</a><a href="/mypage/consent">건강정보 저장 동의·철회</a></nav>
 <p th:if="${accountMessage}" th:text="${accountMessage}" role="status"></p>
 <section><h2>회원정보</h2><dl><dt>표시 이름</dt><dd th:text="${account.name}"></dd><dt>SmartNF 로그인 이메일</dt><dd th:text="${account.email != null ? account.email : 'SNS 전용 계정 · 별도의 로그인 이메일 없음'}"></dd></dl><p>이메일·비밀번호 변경 또는 탈퇴 후 기존 로그인은 종료됩니다. 다른 탭·기기의 로그인도 다음 요청부터 사용할 수 없습니다.</p></section>
+<section th:if="${account.email != null}">
+<h2>로그인 이메일 확인</h2>
+<p th:if="${account.emailVerified}">확인 완료 · 이 이메일로 비밀번호를 복구할 수 있습니다.</p>
+<p th:unless="${account.emailVerified}">비밀번호 복구에 사용할 이메일을 미리 확인해 주세요.</p>
+<p th:if="${!account.emailVerified and !account.mailReady}">메일 발송 설정 후에 확인할 수 있습니다.</p>
+<th:block th:if="${!account.emailVerified and account.mailReady}">
+<form method="post" th:action="@{/mypage/account/verify/request}"><label>현재 비밀번호<input name="currentPassword" type="password" autocomplete="current-password" maxlength="64" required></label><button type="submit">확인 코드 요청</button></form>
+<form method="post" th:action="@{/mypage/account/verify/confirm}"><label>이메일 확인 코드<input name="code" autocomplete="one-time-code" minlength="22" maxlength="22" spellcheck="false" required></label><button type="submit">이메일 확인</button></form>
+</th:block></section>
+<section>
+<h2>최근 계정 보안 활동</h2>
+<p th:if="${#lists.isEmpty(securityEvents)}">새 보안 이력이 없습니다.</p>
+<ul><li th:each="event : ${securityEvents}" th:text="|${#temporals.format(event.at().plusHours(9), 'yyyy-MM-dd HH:mm')} (한국시간) · ${event.label()}|"></li></ul>
+</section>
 <section><h2>SNS 연결 상태</h2><p th:if="${#lists.isEmpty(account.providers)}">이 계정에 연결된 SNS가 없습니다.</p><ul><li th:each="provider : ${account.providers}" th:text="${provider == 'kakao' ? '카카오 · 연결됨' : (provider == 'naver' ? '네이버 · 연결됨' : (provider == 'google' ? '구글 · 연결됨' : '기타 · 연결됨'))}"></li></ul><p>현재 회원에 저장된 연결 상태입니다. SNS 추가 연결·해제나 별도로 가입한 계정 병합은 아직 제공하지 않습니다. SNS 제공자 측 앱 접근 권한 해제는 해당 서비스에서 별도로 관리합니다. SNS의 이메일·비밀번호는 해당 서비스에서 관리하세요.</p></section>
 <section><h2>로그인 이메일 변경</h2><p>현재 비밀번호와 기존·새 이메일의 확인 코드가 모두 필요합니다. 코드는 10분간 유효하며 최대 5회 확인할 수 있습니다. 확인 전에는 로그인 이메일이 바뀌지 않습니다.</p>
 <p th:if="${account.email == null}">SNS 전용 계정에는 변경할 SmartNF 로그인 이메일이 없습니다.</p><p th:if="${account.email != null and !account.mailReady}">메일 발송 설정 전입니다. 설정이 완료되면 이 화면에서 이메일 변경을 이용할 수 있습니다.</p>

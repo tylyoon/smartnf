@@ -1,0 +1,2684 @@
+{
+  "schema_version": "0.1",
+  "source": "KDCA approved request list",
+  "expected_count": 688,
+  "observed_count": 668,
+  "complete": false,
+  "pages_read": 84,
+  "stop_reason": "REPEATED_PAGE",
+  "exported_at": "2026-10-22T06:29:18.596Z",
+  "records": [
+    {
+      "content_id": "1362",
+      "title": "안외상(각막찰과상)"
+    },
+    {
+      "content_id": "6756",
+      "title": "급성 바이러스 위장관염"
+    },
+    {
+      "content_id": "5721",
+      "title": "소아 청소년의 혈변 및 흑혈변"
+    },
+    {
+      "content_id": "6893",
+      "title": "간의 양성종양(국소결절증식증)"
+    },
+    {
+      "content_id": "6892",
+      "title": "간의 양성종양(담관낭선종)"
+    },
+    {
+      "content_id": "6896",
+      "title": "간의 양성종양(간혈관종)"
+    },
+    {
+      "content_id": "6964",
+      "title": "간의 양성종양(간낭종)"
+    },
+    {
+      "content_id": "6894",
+      "title": "간의 양성종양(간선종)"
+    },
+    {
+      "content_id": "5280",
+      "title": "급성 세균성 장염"
+    },
+    {
+      "content_id": "5410",
+      "title": "산전 기형아 검사"
+    },
+    {
+      "content_id": "6618",
+      "title": "정상 월경의 이해"
+    },
+    {
+      "content_id": "6270",
+      "title": "귀의 형태 이상"
+    },
+    {
+      "content_id": "5697",
+      "title": "난소 양성 종양"
+    },
+    {
+      "content_id": "6744",
+      "title": "무릎 관절 손상"
+    },
+    {
+      "content_id": "6530",
+      "title": "생활 속의 라돈"
+    },
+    {
+      "content_id": "6264",
+      "title": "생활 속의 소음"
+    },
+    {
+      "content_id": "6771",
+      "title": "심장 판막 질환"
+    },
+    {
+      "content_id": "6951",
+      "title": "소아 발열 대처법"
+    },
+    {
+      "content_id": "5854",
+      "title": "심부 정맥 혈전증"
+    },
+    {
+      "content_id": "6280",
+      "title": "생활 속의 연소가스"
+    },
+    {
+      "content_id": "6573",
+      "title": "생활 속의 다중화학물질과민증"
+    },
+    {
+      "content_id": "6574",
+      "title": "생활 속의 환경호르몬(내분비교란 물질)"
+    },
+    {
+      "content_id": "6745",
+      "title": "무릎 관절 주위의 골절"
+    },
+    {
+      "content_id": "6746",
+      "title": "무릎 연골 손상"
+    },
+    {
+      "content_id": "6747",
+      "title": "무릎 인대 손상"
+    },
+    {
+      "content_id": "5531",
+      "title": "임상 화학 검사"
+    },
+    {
+      "content_id": "6272",
+      "title": "배뇨 관련 증상 또는 이상"
+    },
+    {
+      "content_id": "5351",
+      "title": "담배 끊는 방법! 알려드리겠습니다!"
+    },
+    {
+      "content_id": "6478",
+      "title": "귀의 형태 이상(돌출귀)"
+    },
+    {
+      "content_id": "6271",
+      "title": "귀의 형태 이상(소이증)"
+    },
+    {
+      "content_id": "6479",
+      "title": "귀의 형태 이상(기타)"
+    },
+    {
+      "content_id": "5708",
+      "title": "귀의 통증 및 분비물"
+    },
+    {
+      "content_id": "5504",
+      "title": "복부 수술 후 장유착"
+    },
+    {
+      "content_id": "6585",
+      "title": "독성 간 손상"
+    },
+    {
+      "content_id": "5481",
+      "title": "가정 내 아동안전"
+    },
+    {
+      "content_id": "3433",
+      "title": "대변 및 잠혈검사"
+    },
+    {
+      "content_id": "6953",
+      "title": "임신 중 예방접종"
+    },
+    {
+      "content_id": "3434",
+      "title": "대변 및 잠혈검사(기생충 검사)"
+    },
+    {
+      "content_id": "3436",
+      "title": "대변 및 잠혈검사(백혈구 검사)"
+    },
+    {
+      "content_id": "3435",
+      "title": "대변 및 잠혈검사(분변 잠혈검사)"
+    },
+    {
+      "content_id": "5483",
+      "title": "동물 및 곤충에 의한 응급상황"
+    },
+    {
+      "content_id": "5503",
+      "title": "장루 및 장루 관리"
+    },
+    {
+      "content_id": "6322",
+      "title": "치통 및 만성 통증"
+    },
+    {
+      "content_id": "6718",
+      "title": "토양 및 수질 오염"
+    },
+    {
+      "content_id": "6321",
+      "title": "치통 및 만성 통증(구강안면부의 만성 통증)"
+    },
+    {
+      "content_id": "6320",
+      "title": "치통 및 만성 통증(치통)"
+    },
+    {
+      "content_id": "5434",
+      "title": "혈변 및 흑변(성인)"
+    },
+    {
+      "content_id": "3768",
+      "title": "코피(비출혈)"
+    },
+    {
+      "content_id": "5840",
+      "title": "평발(편평족)"
+    },
+    {
+      "content_id": "6253",
+      "title": "기침(성인)"
+    },
+    {
+      "content_id": "6279",
+      "title": "약시(소아)"
+    },
+    {
+      "content_id": "6488",
+      "title": "탈장(성인)"
+    },
+    {
+      "content_id": "5468",
+      "title": "탈장(소아)"
+    },
+    {
+      "content_id": "6256",
+      "title": "토혈(성인)"
+    },
+    {
+      "content_id": "5249",
+      "title": "폐렴(성인)"
+    },
+    {
+      "content_id": "5474",
+      "title": "폐렴(소아)"
+    },
+    {
+      "content_id": "5692",
+      "title": "모반(점)"
+    },
+    {
+      "content_id": "6722",
+      "title": "근 손실"
+    },
+    {
+      "content_id": "5846",
+      "title": "눈 충혈"
+    },
+    {
+      "content_id": "6540",
+      "title": "폐 색전증"
+    },
+    {
+      "content_id": "5439",
+      "title": "이 사면발이 감염증"
+    },
+    {
+      "content_id": "5693",
+      "title": "발 백선(무좀)"
+    },
+    {
+      "content_id": "6677",
+      "title": "코로나바이러스감염증-19"
+    },
+    {
+      "content_id": "5307",
+      "title": "A형간염"
+    },
+    {
+      "content_id": "6672",
+      "title": "B형간염"
+    },
+    {
+      "content_id": "5309",
+      "title": "C형간염"
+    },
+    {
+      "content_id": "6851",
+      "title": "갑상선 검사(컴퓨터단층촬영(CT)과 자기공명영상(MRI))"
+    },
+    {
+      "content_id": "5530",
+      "title": "태아 DNA 선별검사 (NIPT 검사)"
+    },
+    {
+      "content_id": "5837",
+      "title": "생활 속의 수은(Hg)"
+    },
+    {
+      "content_id": "5834",
+      "title": "생활 속의 중금속: 납(Pb)"
+    },
+    {
+      "content_id": "6850",
+      "title": "갑상선 검사(양전자방출단층촬영(PET))"
+    },
+    {
+      "content_id": "5233",
+      "title": "중증열성혈소판감소증후군(SFTS)"
+    },
+    {
+      "content_id": "5515",
+      "title": "삼중 또는 사중 표지자 검사(Triple 또는 Quad test)와 통합선별검사 (Integrated test)"
+    },
+    {
+      "content_id": "2847",
+      "title": "사무용품에 의한 오존,휘발성유기화합물(VOCs), 중금속"
+    },
+    {
+      "content_id": "5423",
+      "title": "감기"
+    },
+    {
+      "content_id": "6543",
+      "title": "객혈"
+    },
+    {
+      "content_id": "1344",
+      "title": "건선"
+    },
+    {
+      "content_id": "6561",
+      "title": "결핵"
+    },
+    {
+      "content_id": "5463",
+      "title": "골절"
+    },
+    {
+      "content_id": "5841",
+      "title": "구취"
+    },
+    {
+      "content_id": "5493",
+      "title": "기흉"
+    },
+    {
+      "content_id": "1743",
+      "title": "낙상"
+    },
+    {
+      "content_id": "5226",
+      "title": "노안"
+    },
+    {
+      "content_id": "6670",
+      "title": "동상"
+    },
+    {
+      "content_id": "5830",
+      "title": "두통"
+    },
+    {
+      "content_id": "5705",
+      "title": "목쉼"
+    },
+    {
+      "content_id": "6702",
+      "title": "발치"
+    },
+    {
+      "content_id": "5827",
+      "title": "변비"
+    },
+    {
+      "content_id": "1081",
+      "title": "복통"
+    },
+    {
+      "content_id": "6544",
+      "title": "부종"
+    },
+    {
+      "content_id": "6694",
+      "title": "비만"
+    },
+    {
+      "content_id": "1104",
+      "title": "빈혈"
+    },
+    {
+      "content_id": "6772",
+      "title": "사시"
+    },
+    {
+      "content_id": "1667",
+      "title": "설사"
+    },
+    {
+      "content_id": "6882",
+      "title": "수혈"
+    },
+    {
+      "content_id": "5694",
+      "title": "습진"
+    },
+    {
+      "content_id": "5853",
+      "title": "실신"
+    },
+    {
+      "content_id": "5679",
+      "title": "열상"
+    },
+    {
+      "content_id": "5441",
+      "title": "염좌"
+    },
+    {
+      "content_id": "3796",
+      "title": "요통"
+    },
+    {
+      "content_id": "6587",
+      "title": "욕창"
+    },
+    {
+      "content_id": "5293",
+      "title": "운동"
+    },
+    {
+      "content_id": "6777",
+      "title": "위염"
+    },
+    {
+      "content_id": "5297",
+      "title": "음주"
+    },
+    {
+      "content_id": "5706",
+      "title": "이명"
+    },
+    {
+      "content_id": "5430",
+      "title": "입덧"
+    },
+    {
+      "content_id": "6583",
+      "title": "조산"
+    },
+    {
+      "content_id": "5960",
+      "title": "질염"
+    },
+    {
+      "content_id": "6784",
+      "title": "천식"
+    },
+    {
+      "content_id": "6891",
+      "title": "충치"
+    },
+    {
+      "content_id": "5818",
+      "title": "치핵"
+    },
+    {
+      "content_id": "6551",
+      "title": "탈수"
+    },
+    {
+      "content_id": "6732",
+      "title": "통풍"
+    },
+    {
+      "content_id": "6538",
+      "title": "피임"
+    },
+    {
+      "content_id": "6584",
+      "title": "화상"
+    },
+    {
+      "content_id": "5462",
+      "title": "황달"
+    },
+    {
+      "content_id": "5337",
+      "title": "흉통"
+    },
+    {
+      "content_id": "6764",
+      "title": "흡연"
+    },
+    {
+      "content_id": "1241",
+      "title": "간농양"
+    },
+    {
+      "content_id": "2367",
+      "title": "건막염"
+    },
+    {
+      "content_id": "5304",
+      "title": "고혈당"
+    },
+    {
+      "content_id": "6765",
+      "title": "고혈압"
+    },
+    {
+      "content_id": "5290",
+      "title": "골수염"
+    },
+    {
+      "content_id": "6786",
+      "title": "구개열"
+    },
+    {
+      "content_id": "5485",
+      "title": "구내염"
+    },
+    {
+      "content_id": "6690",
+      "title": "녹내장"
+    },
+    {
+      "content_id": "2087",
+      "title": "농가진"
+    },
+    {
+      "content_id": "5961",
+      "title": "뇌전증"
+    },
+    {
+      "content_id": "5495",
+      "title": "뇌졸중"
+    },
+    {
+      "content_id": "5860",
+      "title": "다한증"
+    },
+    {
+      "content_id": "5821",
+      "title": "담관염"
+    },
+    {
+      "content_id": "5820",
+      "title": "담낭염"
+    },
+    {
+      "content_id": "6735",
+      "title": "담석증"
+    },
+    {
+      "content_id": "5305",
+      "title": "당뇨병"
+    },
+    {
+      "content_id": "6252",
+      "title": "딸꾹질"
+    },
+    {
+      "content_id": "6303",
+      "title": "라임병"
+    },
+    {
+      "content_id": "6696",
+      "title": "말더듬"
+    },
+    {
+      "content_id": "5357",
+      "title": "모소낭"
+    },
+    {
+      "content_id": "6685",
+      "title": "무월경"
+    },
+    {
+      "content_id": "6304",
+      "title": "미숙아"
+    },
+    {
+      "content_id": "5968",
+      "title": "방광염"
+    },
+    {
+      "content_id": "6689",
+      "title": "백내장"
+    },
+    {
+      "content_id": "6699",
+      "title": "백반증"
+    },
+    {
+      "content_id": "5688",
+      "title": "백선증"
+    },
+    {
+      "content_id": "6676",
+      "title": "백일해"
+    },
+    {
+      "content_id": "6749",
+      "title": "변실금"
+    },
+    {
+      "content_id": "1102",
+      "title": "부정맥"
+    },
+    {
+      "content_id": "5285",
+      "title": "불명열"
+    },
+    {
+      "content_id": "5429",
+      "title": "불임증"
+    },
+    {
+      "content_id": "6881",
+      "title": "뼈스캔"
+    },
+    {
+      "content_id": "5714",
+      "title": "사랑니"
+    },
+    {
+      "content_id": "6537",
+      "title": "사마귀"
+    },
+    {
+      "content_id": "5698",
+      "title": "생리통"
+    },
+    {
+      "content_id": "6259",
+      "title": "성폭력"
+    },
+    {
+      "content_id": "5317",
+      "title": "성홍열"
+    },
+    {
+      "content_id": "6545",
+      "title": "손씻기"
+    },
+    {
+      "content_id": "5239",
+      "title": "식중독"
+    },
+    {
+      "content_id": "5859",
+      "title": "실어증"
+    },
+    {
+      "content_id": "2967",
+      "title": "심낭염"
+    },
+    {
+      "content_id": "3828",
+      "title": "심부전"
+    },
+    {
+      "content_id": "6307",
+      "title": "심잡음"
+    },
+    {
+      "content_id": "1141",
+      "title": "액취증"
+    },
+    {
+      "content_id": "6313",
+      "title": "야토병"
+    },
+    {
+      "content_id": "6550",
+      "title": "어지럼"
+    },
+    {
+      "content_id": "3947",
+      "title": "여드름"
+    },
+    {
+      "content_id": "6762",
+      "title": "영양제"
+    },
+    {
+      "content_id": "5822",
+      "title": "요실금"
+    },
+    {
+      "content_id": "5347",
+      "title": "요충증"
+    },
+    {
+      "content_id": "6788",
+      "title": "우울감"
+    },
+    {
+      "content_id": "6888",
+      "title": "위용종"
+    },
+    {
+      "content_id": "5811",
+      "title": "유루증"
+    },
+    {
+      "content_id": "5683",
+      "title": "유방통"
+    },
+    {
+      "content_id": "6302",
+      "title": "유비저"
+    },
+    {
+      "content_id": "5680",
+      "title": "유선염"
+    },
+    {
+      "content_id": "6315",
+      "title": "이갈이"
+    },
+    {
+      "content_id": "6154",
+      "title": "입냄새"
+    },
+    {
+      "content_id": "5341",
+      "title": "장결핵"
+    },
+    {
+      "content_id": "5224",
+      "title": "저시력"
+    },
+    {
+      "content_id": "5415",
+      "title": "저신장"
+    },
+    {
+      "content_id": "5259",
+      "title": "저혈압"
+    },
+    {
+      "content_id": "5480",
+      "title": "조루증"
+    },
+    {
+      "content_id": "3568",
+      "title": "중이염"
+    },
+    {
+      "content_id": "6890",
+      "title": "직장염"
+    },
+    {
+      "content_id": "5248",
+      "title": "췌장염"
+    },
+    {
+      "content_id": "5362",
+      "title": "코골이"
+    },
+    {
+      "content_id": "6776",
+      "title": "파상풍"
+    },
+    {
+      "content_id": "6755",
+      "title": "패혈증"
+    },
+    {
+      "content_id": "6314",
+      "title": "페스트"
+    },
+    {
+      "content_id": "5707",
+      "title": "편도염"
+    },
+    {
+      "content_id": "6557",
+      "title": "편두통"
+    },
+    {
+      "content_id": "5350",
+      "title": "편충증"
+    },
+    {
+      "content_id": "6687",
+      "title": "폐경기"
+    },
+    {
+      "content_id": "3167",
+      "title": "폐부종"
+    },
+    {
+      "content_id": "5529",
+      "title": "포충증"
+    },
+    {
+      "content_id": "6246",
+      "title": "폴리오"
+    },
+    {
+      "content_id": "6848",
+      "title": "항생제"
+    },
+    {
+      "content_id": "6317",
+      "title": "혈관종"
+    },
+    {
+      "content_id": "6566",
+      "title": "협심증"
+    },
+    {
+      "content_id": "5338",
+      "title": "회충증"
+    },
+    {
+      "content_id": "5695",
+      "title": "가려움증"
+    },
+    {
+      "content_id": "6456",
+      "title": "각막이식"
+    },
+    {
+      "content_id": "6560",
+      "title": "간경변증"
+    },
+    {
+      "content_id": "1281",
+      "title": "간접흡연"
+    },
+    {
+      "content_id": "6294",
+      "title": "간흡충증"
+    },
+    {
+      "content_id": "1322",
+      "title": "갑상선염"
+    },
+    {
+      "content_id": "6752",
+      "title": "건강노화"
+    },
+    {
+      "content_id": "1738",
+      "title": "골감소증"
+    },
+    {
+      "content_id": "1988",
+      "title": "골관절염"
+    },
+    {
+      "content_id": "5833",
+      "title": "골다공증"
+    },
+    {
+      "content_id": "6300",
+      "title": "골수검사"
+    },
+    {
+      "content_id": "6542",
+      "title": "근관치료"
+    },
+    {
+      "content_id": "5963",
+      "title": "뇌동맥류"
+    },
+    {
+      "content_id": "6569",
+      "title": "뇌성마비"
+    },
+    {
+      "content_id": "5284",
+      "title": "뇌수막염"
+    },
+    {
+      "content_id": "6579",
+      "title": "다태임신"
+    },
+    {
+      "content_id": "1746",
+      "title": "대동맥류"
+    },
+    {
+      "content_id": "6531",
+      "title": "대장용종"
+    },
+    {
+      "content_id": "5220",
+      "title": "덧눈꺼풀"
+    },
+    {
+      "content_id": "6",
+      "title": "두근거림"
+    },
+    {
+      "content_id": "6581",
+      "title": "두드러기"
+    },
+    {
+      "content_id": "5703",
+      "title": "만성비염"
+    },
+    {
+      "content_id": "5245",
+      "title": "말라리아"
+    },
+    {
+      "content_id": "6319",
+      "title": "망막박리"
+    },
+    {
+      "content_id": "5824",
+      "title": "발기부전"
+    },
+    {
+      "content_id": "6707",
+      "title": "복막투석"
+    },
+    {
+      "content_id": "5445",
+      "title": "복수검사"
+    },
+    {
+      "content_id": "5543",
+      "title": "부위마취"
+    },
+    {
+      "content_id": "6572",
+      "title": "불소도포"
+    },
+    {
+      "content_id": "5528",
+      "title": "사상충증"
+    },
+    {
+      "content_id": "5525",
+      "title": "샤가스병"
+    },
+    {
+      "content_id": "1729",
+      "title": "성대결절"
+    },
+    {
+      "content_id": "1807",
+      "title": "성조숙증"
+    },
+    {
+      "content_id": "6293",
+      "title": "세포검사"
+    },
+    {
+      "content_id": "5807",
+      "title": "소변검사"
+    },
+    {
+      "content_id": "5729",
+      "title": "소아발진"
+    },
+    {
+      "content_id": "6887",
+      "title": "소화불량"
+    },
+    {
+      "content_id": "5838",
+      "title": "수질오염"
+    },
+    {
+      "content_id": "6769",
+      "title": "시신경염"
+    },
+    {
+      "content_id": "6693",
+      "title": "식이영양"
+    },
+    {
+      "content_id": "6861",
+      "title": "신장결석"
+    },
+    {
+      "content_id": "6533",
+      "title": "아동학대"
+    },
+    {
+      "content_id": "5527",
+      "title": "악구충증"
+    },
+    {
+      "content_id": "5857",
+      "title": "안면홍조"
+    },
+    {
+      "content_id": "5806",
+      "title": "알레르기"
+    },
+    {
+      "content_id": "6875",
+      "title": "언어장애"
+    },
+    {
+      "content_id": "1201",
+      "title": "얼굴마비"
+    },
+    {
+      "content_id": "5311",
+      "title": "연성하감"
+    },
+    {
+      "content_id": "6873",
+      "title": "외이도염"
+    },
+    {
+      "content_id": "6674",
+      "title": "요로감염"
+    },
+    {
+      "content_id": "6700",
+      "title": "원형탈모"
+    },
+    {
+      "content_id": "5258",
+      "title": "위내시경"
+    },
+    {
+      "content_id": "5685",
+      "title": "유두분비"
+    },
+    {
+      "content_id": "5686",
+      "title": "유방종괴"
+    },
+    {
+      "content_id": "6757",
+      "title": "음낭수종"
+    },
+    {
+      "content_id": "6267",
+      "title": "응고검사"
+    },
+    {
+      "content_id": "5500",
+      "title": "일광화상"
+    },
+    {
+      "content_id": "6247",
+      "title": "일본뇌염"
+    },
+    {
+      "content_id": "6190",
+      "title": "자궁근종"
+    },
+    {
+      "content_id": "6686",
+      "title": "자연유산"
+    },
+    {
+      "content_id": "5364",
+      "title": "잠복고환"
+    },
+    {
+      "content_id": "5343",
+      "title": "장흡충증"
+    },
+    {
+      "content_id": "3690",
+      "title": "저체온증"
+    },
+    {
+      "content_id": "6565",
+      "title": "전신마취"
+    },
+    {
+      "content_id": "6454",
+      "title": "정관수술"
+    },
+    {
+      "content_id": "5701",
+      "title": "질분비물"
+    },
+    {
+      "content_id": "6705",
+      "title": "치석제거"
+    },
+    {
+      "content_id": "3749",
+      "title": "켈로이드"
+    },
+    {
+      "content_id": "5809",
+      "title": "파킨슨병"
+    },
+    {
+      "content_id": "5339",
+      "title": "폐흡충증"
+    },
+    {
+      "content_id": "6468",
+      "title": "포경수술"
+    },
+    {
+      "content_id": "6773",
+      "title": "포도막염"
+    },
+    {
+      "content_id": "6465",
+      "title": "혈액투석"
+    },
+    {
+      "content_id": "5447",
+      "title": "혈청검사"
+    },
+    {
+      "content_id": "6703",
+      "title": "홈메우기"
+    },
+    {
+      "content_id": "5269",
+      "title": "황반변성"
+    },
+    {
+      "content_id": "5492",
+      "title": "흉수검사"
+    },
+    {
+      "content_id": "5444",
+      "title": "간기능검사"
+    },
+    {
+      "content_id": "6437",
+      "title": "간이식수술"
+    },
+    {
+      "content_id": "6857",
+      "title": "갈색세포종"
+    },
+    {
+      "content_id": "6277",
+      "title": "갑상선스캔"
+    },
+    {
+      "content_id": "6555",
+      "title": "강직척추염"
+    },
+    {
+      "content_id": "5242",
+      "title": "고칼슘혈증"
+    },
+    {
+      "content_id": "5704",
+      "title": "구강건조증"
+    },
+    {
+      "content_id": "1741",
+      "title": "급성고환염"
+    },
+    {
+      "content_id": "6472",
+      "title": "기관절개술"
+    },
+    {
+      "content_id": "6754",
+      "title": "남성갱년기"
+    },
+    {
+      "content_id": "6535",
+      "title": "다운증후군"
+    },
+    {
+      "content_id": "6781",
+      "title": "대사증후군"
+    },
+    {
+      "content_id": "3447",
+      "title": "대장게실증"
+    },
+    {
+      "content_id": "5291",
+      "title": "디프테리아"
+    },
+    {
+      "content_id": "5457",
+      "title": "만성콩팥병"
+    },
+    {
+      "content_id": "5964",
+      "title": "메니에르병"
+    },
+    {
+      "content_id": "1750",
+      "title": "발진티푸스"
+    },
+    {
+      "content_id": "6564",
+      "title": "방사선치료"
+    },
+    {
+      "content_id": "5257",
+      "title": "부신부전증"
+    },
+    {
+      "content_id": "1101",
+      "title": "비부비동염"
+    },
+    {
+      "content_id": "6541",
+      "title": "사구체질환"
+    },
+    {
+      "content_id": "5826",
+      "title": "섬유근육통"
+    },
+    {
+      "content_id": "6736",
+      "title": "세기관지염"
+    },
+    {
+      "content_id": "2552",
+      "title": "식도정맥류"
+    },
+    {
+      "content_id": "3827",
+      "title": "심전도검사"
+    },
+    {
+      "content_id": "6226",
+      "title": "심폐소생술"
+    },
+    {
+      "content_id": "6306",
+      "title": "안구건조증"
+    },
+    {
+      "content_id": "3012",
+      "title": "여성형유방"
+    },
+    {
+      "content_id": "6575",
+      "title": "완전도재관"
+    },
+    {
+      "content_id": "6228",
+      "title": "요로전환술"
+    },
+    {
+      "content_id": "5726",
+      "title": "인두편도염"
+    },
+    {
+      "content_id": "5232",
+      "title": "인플루엔자"
+    },
+    {
+      "content_id": "6691",
+      "title": "임신당뇨병"
+    },
+    {
+      "content_id": "6283",
+      "title": "자궁내막증"
+    },
+    {
+      "content_id": "6386",
+      "title": "자궁샘근증"
+    },
+    {
+      "content_id": "5479",
+      "title": "정계정맥류"
+    },
+    {
+      "content_id": "6244",
+      "title": "제왕절개술"
+    },
+    {
+      "content_id": "5975",
+      "title": "족저근막염"
+    },
+    {
+      "content_id": "3512",
+      "title": "좌골신경통"
+    },
+    {
+      "content_id": "5524",
+      "title": "주혈흡충증"
+    },
+    {
+      "content_id": "6774",
+      "title": "죽상경화증"
+    },
+    {
+      "content_id": "5684",
+      "title": "직장탈출증"
+    },
+    {
+      "content_id": "5720",
+      "title": "창자겹침증"
+    },
+    {
+      "content_id": "5446",
+      "title": "총혈구검사"
+    },
+    {
+      "content_id": "6455",
+      "title": "치과진정법"
+    },
+    {
+      "content_id": "6458",
+      "title": "콘택트렌즈"
+    },
+    {
+      "content_id": "5844",
+      "title": "파라티푸스"
+    },
+    {
+      "content_id": "6258",
+      "title": "폐기능검사"
+    },
+    {
+      "content_id": "5687",
+      "title": "하지정맥류"
+    },
+    {
+      "content_id": "6558",
+      "title": "항응고요법"
+    },
+    {
+      "content_id": "6559",
+      "title": "혈관조영술"
+    },
+    {
+      "content_id": "5236",
+      "title": "감염단핵구증"
+    },
+    {
+      "content_id": "5237",
+      "title": "감염심내막염"
+    },
+    {
+      "content_id": "6548",
+      "title": "건강기능식품"
+    },
+    {
+      "content_id": "6457",
+      "title": "근시교정수술"
+    },
+    {
+      "content_id": "2055",
+      "title": "급성부고환염"
+    },
+    {
+      "content_id": "6554",
+      "title": "기관지확장증"
+    },
+    {
+      "content_id": "6480",
+      "title": "기저귀피부염"
+    },
+    {
+      "content_id": "6726",
+      "title": "노인기능평가"
+    },
+    {
+      "content_id": "5221",
+      "title": "당뇨망막병증"
+    },
+    {
+      "content_id": "5281",
+      "title": "레지오넬라증"
+    },
+    {
+      "content_id": "6675",
+      "title": "렙토스피라증"
+    },
+    {
+      "content_id": "3547",
+      "title": "만성기관지염"
+    },
+    {
+      "content_id": "5513",
+      "title": "면역병리검사"
+    },
+    {
+      "content_id": "1041",
+      "title": "병리조직검사"
+    },
+    {
+      "content_id": "5514",
+      "title": "분자병리검사"
+    },
+    {
+      "content_id": "6678",
+      "title": "성매개감염병"
+    },
+    {
+      "content_id": "6308",
+      "title": "수면무호흡증"
+    },
+    {
+      "content_id": "3432",
+      "title": "심초음파검사"
+    },
+    {
+      "content_id": "6684",
+      "title": "아나필락시스"
+    },
+    {
+      "content_id": "6582",
+      "title": "아토피피부염"
+    },
+    {
+      "content_id": "6266",
+      "title": "웨스트나일열"
+    },
+    {
+      "content_id": "5270",
+      "title": "유행각결막염"
+    },
+    {
+      "content_id": "6715",
+      "title": "이상지질혈증"
+    },
+    {
+      "content_id": "5711",
+      "title": "자가치아이식"
+    },
+    {
+      "content_id": "6534",
+      "title": "자연분만과정"
+    },
+    {
+      "content_id": "3193",
+      "title": "전립선비대증"
+    },
+    {
+      "content_id": "5413",
+      "title": "조기난소부전"
+    },
+    {
+      "content_id": "5261",
+      "title": "쯔쯔가무시증"
+    },
+    {
+      "content_id": "6577",
+      "title": "치아맹출장애"
+    },
+    {
+      "content_id": "5540",
+      "title": "퇴행슬관절염"
+    },
+    {
+      "content_id": "5432",
+      "title": "특수병리검사"
+    },
+    {
+      "content_id": "5302",
+      "title": "고혈압심장질환"
+    },
+    {
+      "content_id": "5250",
+      "title": "과민성장증후군"
+    },
+    {
+      "content_id": "5526",
+      "title": "광동주혈선충증"
+    },
+    {
+      "content_id": "5254",
+      "title": "대장내시경검사"
+    },
+    {
+      "content_id": "6556",
+      "title": "류마티스관절염"
+    },
+    {
+      "content_id": "5521",
+      "title": "리슈만편모충증"
+    },
+    {
+      "content_id": "6549",
+      "title": "만성피로증후군"
+    },
+    {
+      "content_id": "5222",
+      "title": "미숙아망막병증"
+    },
+    {
+      "content_id": "5522",
+      "title": "바베스열원충증"
+    },
+    {
+      "content_id": "5842",
+      "title": "보툴리눔독소증"
+    },
+    {
+      "content_id": "1061",
+      "title": "복부초음파검사"
+    },
+    {
+      "content_id": "5535",
+      "title": "심방중격결손증"
+    },
+    {
+      "content_id": "3430",
+      "title": "심실중격결손증"
+    },
+    {
+      "content_id": "6713",
+      "title": "심장박동조율기"
+    },
+    {
+      "content_id": "5523",
+      "title": "아프리카수면병"
+    },
+    {
+      "content_id": "5266",
+      "title": "알레르기결막염"
+    },
+    {
+      "content_id": "2057",
+      "title": "위식도역류질환"
+    },
+    {
+      "content_id": "5689",
+      "title": "자극접촉피부염"
+    },
+    {
+      "content_id": "6442",
+      "title": "조혈모세포이식"
+    },
+    {
+      "content_id": "6250",
+      "title": "태변흡입증후군"
+    },
+    {
+      "content_id": "6688",
+      "title": "호르몬대체요법"
+    },
+    {
+      "content_id": "5810",
+      "title": "갑상선기능저하증"
+    },
+    {
+      "content_id": "1831",
+      "title": "갑상선기능항진증"
+    },
+    {
+      "content_id": "6783",
+      "title": "경동맥화학색전술"
+    },
+    {
+      "content_id": "6443",
+      "title": "경정맥신우조영술"
+    },
+    {
+      "content_id": "6681",
+      "title": "다제내성균감염증"
+    },
+    {
+      "content_id": "6536",
+      "title": "만성폐쇄성폐질환"
+    },
+    {
+      "content_id": "6248",
+      "title": "바이러스성출혈열"
+    },
+    {
+      "content_id": "6728",
+      "title": "사전연명의료결정"
+    },
+    {
+      "content_id": "6701",
+      "title": "선천갑상샘저하증"
+    },
+    {
+      "content_id": "5467",
+      "title": "영아돌연사증후군"
+    },
+    {
+      "content_id": "5803",
+      "title": "급성호흡곤란증후군"
+    },
+    {
+      "content_id": "6673",
+      "title": "대사이상지방간질환"
+    },
+    {
+      "content_id": "6486",
+      "title": "소아청소년기고혈압"
+    },
+    {
+      "content_id": "6723",
+      "title": "인지기능저하예방법"
+    },
+    {
+      "content_id": "6759",
+      "title": "사람면역결핍바이러스"
+    },
+    {
+      "content_id": "5460",
+      "title": "양전자방출단층촬영술"
+    },
+    {
+      "content_id": "6775",
+      "title": "폐색성죽상동맥경화증"
+    },
+    {
+      "content_id": "5420",
+      "title": "해외유입기생충감염증"
+    },
+    {
+      "content_id": "6680",
+      "title": "급성호흡기바이러스감염증"
+    },
+    {
+      "content_id": "6751",
+      "title": "장기요양등급결정과 이용"
+    },
+    {
+      "content_id": "6570",
+      "title": "다중이용시설에서의 건강문제(실내공기오염)"
+    },
+    {
+      "content_id": "5498",
+      "title": "뇌하수체기능저하증(소아)"
+    },
+    {
+      "content_id": "3134",
+      "title": "항문직장농양과 치루"
+    },
+    {
+      "content_id": "5264",
+      "title": "눈꺼풀속말림과 겉말림"
+    },
+    {
+      "content_id": "5843",
+      "title": "엔테로바이러스 감염증"
+    },
+    {
+      "content_id": "3135",
+      "title": "항문직장농양과 치루(항문직장농양)"
+    },
+    {
+      "content_id": "3136",
+      "title": "항문직장농양과 치루(치루)"
+    },
+    {
+      "content_id": "5279",
+      "title": "신증후군출혈열(한타바이러스감염증)"
+    },
+    {
+      "content_id": "5286",
+      "title": "헤르페스감염증(단순포진)"
+    },
+    {
+      "content_id": "6282",
+      "title": "기관지내시경 검사"
+    },
+    {
+      "content_id": "6714",
+      "title": "이상지질혈증 식사요법"
+    },
+    {
+      "content_id": "3329",
+      "title": "임신고혈압과 전자간증(임신중독증)"
+    },
+    {
+      "content_id": "5416",
+      "title": "정상청소년의 성장과 발달"
+    },
+    {
+      "content_id": "5545",
+      "title": "항암화학요법(항암제치료)"
+    },
+    {
+      "content_id": "6301",
+      "title": "정상임신관리(임신의 진단과 관리)"
+    },
+    {
+      "content_id": "5470",
+      "title": "이유기보충식(이유식)"
+    },
+    {
+      "content_id": "3348",
+      "title": "추간판탈출증(디스크)"
+    },
+    {
+      "content_id": "5715",
+      "title": "치과국소마취(치과 부분마취)"
+    },
+    {
+      "content_id": "6388",
+      "title": "정상임신관리(임신 전 관리)"
+    },
+    {
+      "content_id": "1751",
+      "title": "방광요관역류(소아)"
+    },
+    {
+      "content_id": "6571",
+      "title": "라미네이트 치료"
+    },
+    {
+      "content_id": "6553",
+      "title": "바이러스성 간염"
+    },
+    {
+      "content_id": "5471",
+      "title": "상부위장관 촬영"
+    },
+    {
+      "content_id": "5779",
+      "title": "연조직염과 종기"
+    },
+    {
+      "content_id": "6708",
+      "title": "위십이지장 궤양"
+    },
+    {
+      "content_id": "3987",
+      "title": "자궁경부암 백신"
+    },
+    {
+      "content_id": "6725",
+      "title": "정상노화의 이해"
+    },
+    {
+      "content_id": "6483",
+      "title": "정상소아의 성장"
+    },
+    {
+      "content_id": "5473",
+      "title": "하부위장관 촬영"
+    },
+    {
+      "content_id": "6532",
+      "title": "전자제품과 전자파"
+    },
+    {
+      "content_id": "3388",
+      "title": "당뇨환자의 식이요법"
+    },
+    {
+      "content_id": "6471",
+      "title": "당뇨환자의 약물요법"
+    },
+    {
+      "content_id": "3390",
+      "title": "당뇨환자의 운동요법"
+    },
+    {
+      "content_id": "5696",
+      "title": "상처관리와 흉터예방"
+    },
+    {
+      "content_id": "5718",
+      "title": "전신질환과 치주치료"
+    },
+    {
+      "content_id": "6860",
+      "title": "투석환자의 식이요법"
+    },
+    {
+      "content_id": "5490",
+      "title": "거부반응과 면역억제제"
+    },
+    {
+      "content_id": "5533",
+      "title": "감염질환의 혈청검사"
+    },
+    {
+      "content_id": "5862",
+      "title": "감마나이프 방사선 수술"
+    },
+    {
+      "content_id": "6621",
+      "title": "드림렌즈의 효과와 부작용"
+    },
+    {
+      "content_id": "6858",
+      "title": "치매환자의 가족을 위한 정보"
+    },
+    {
+      "content_id": "5532",
+      "title": "종양표지자 검사"
+    },
+    {
+      "content_id": "3848",
+      "title": "기후변화에 의한 폭염"
+    },
+    {
+      "content_id": "6494",
+      "title": "연조직염과 종기(연조직염)"
+    },
+    {
+      "content_id": "6493",
+      "title": "연조직염과 종기(종기)"
+    },
+    {
+      "content_id": "6485",
+      "title": "정상소아의 성장(발달)"
+    },
+    {
+      "content_id": "6484",
+      "title": "정상소아의 성장(성장)"
+    },
+    {
+      "content_id": "5800",
+      "title": "궤양대장염(궤양결장염)"
+    },
+    {
+      "content_id": "6240",
+      "title": "요로전환술(방광창냄술)"
+    },
+    {
+      "content_id": "6243",
+      "title": "요로전환술(콩팥창냄술)"
+    },
+    {
+      "content_id": "6241",
+      "title": "요로전환술(회장도관술)"
+    },
+    {
+      "content_id": "6227",
+      "title": "심폐소생술(이물질에 의한 기도폐쇄의 처치)"
+    },
+    {
+      "content_id": "5845",
+      "title": "눈꺼풀처짐(안검하수)"
+    },
+    {
+      "content_id": "6242",
+      "title": "요로전환술(정위성 인공방광 대치술)"
+    },
+    {
+      "content_id": "6482",
+      "title": "급성신손상(소아)"
+    },
+    {
+      "content_id": "5969",
+      "title": "무릎관절염, 올바로 운동하기"
+    },
+    {
+      "content_id": "5804",
+      "title": "구역질과 구토"
+    },
+    {
+      "content_id": "5691",
+      "title": "굳은살과 티눈"
+    },
+    {
+      "content_id": "1103",
+      "title": "비뇨기계 외상"
+    },
+    {
+      "content_id": "6706",
+      "title": "중환자실 치료"
+    },
+    {
+      "content_id": "6260",
+      "title": "흉막염과 농흉"
+    },
+    {
+      "content_id": "6697",
+      "title": "고혈압성 콩팥병"
+    },
+    {
+      "content_id": "5372",
+      "title": "비브리오 패혈증"
+    },
+    {
+      "content_id": "5265",
+      "title": "다래끼와 콩다래끼"
+    },
+    {
+      "content_id": "6692",
+      "title": "당뇨병성 족부병증"
+    },
+    {
+      "content_id": "2028",
+      "title": "디젤엔진 배출물질"
+    },
+    {
+      "content_id": "6567",
+      "title": "호스피스 완화의료"
+    },
+    {
+      "content_id": "6578",
+      "title": "늘어지는 영아증후군"
+    },
+    {
+      "content_id": "6613",
+      "title": "불규칙한 월경주기와 월경전증후군"
+    },
+    {
+      "content_id": "6620",
+      "title": "청소년과 다이어트 보조제"
+    },
+    {
+      "content_id": "1342",
+      "title": "건강하게 탄수화물 먹는 방법! 알려드리겠습니다!"
+    },
+    {
+      "content_id": "3607",
+      "title": "처방전과 약설명서 읽는 방법! 알려드리겠습니다!"
+    },
+    {
+      "content_id": "6720",
+      "title": "내분비계 장애물질(환경 호르몬)"
+    },
+    {
+      "content_id": "3467",
+      "title": "대퇴골두 무혈성 괴사"
+    },
+    {
+      "content_id": "6624",
+      "title": "청소년의 디지털 과의존"
+    },
+    {
+      "content_id": "5251",
+      "title": "내시경적 역행성 담췌관조영술"
+    },
+    {
+      "content_id": "5817",
+      "title": "초음파를 이용한 세포조직검사"
+    },
+    {
+      "content_id": "6622",
+      "title": "청소년의 안전한 화장품 사용"
+    },
+    {
+      "content_id": "6615",
+      "title": "청소년의 카페인 음료 섭취"
+    },
+    {
+      "content_id": "6586",
+      "title": "성공적인 모유 수유"
+    },
+    {
+      "content_id": "5335",
+      "title": "건강하게 염분 섭취하는 방법! 알려드리겠습니다!"
+    },
+    {
+      "content_id": "6623",
+      "title": "청소년의 제로 음료 섭취"
+    },
+    {
+      "content_id": "6763",
+      "title": "영양표시 읽는 법! 알려드리겠습니다!"
+    },
+    {
+      "content_id": "6295",
+      "title": "각막혼탁 및 반흔"
+    },
+    {
+      "content_id": "6257",
+      "title": "해외여행 시 주의해야 할 감염병! 알려드리겠습니다!"
+    },
+    {
+      "content_id": "6254",
+      "title": "고혈압과 눈(고혈압망막병증)"
+    },
+    {
+      "content_id": "6251",
+      "title": "신체활동! 알려드리겠습니다!"
+    },
+    {
+      "content_id": "5355",
+      "title": "위험음주! 알려드리겠습니다!"
+    },
+    {
+      "content_id": "6671",
+      "title": "건강검진(국가건강검진)"
+    },
+    {
+      "content_id": "6269",
+      "title": "응고검사(출혈질환의 검사)"
+    },
+    {
+      "content_id": "6268",
+      "title": "응고검사(혈전질환의 검사)"
+    },
+    {
+      "content_id": "6872",
+      "title": "외이도염(알레르기 외이도염)"
+    },
+    {
+      "content_id": "6877",
+      "title": "내성발톱(감입발톱)"
+    },
+    {
+      "content_id": "6768",
+      "title": "수족구병(손발입병)"
+    },
+    {
+      "content_id": "6481",
+      "title": "얼굴떨림(얼굴연축)"
+    },
+    {
+      "content_id": "5238",
+      "title": "연조직염(봉와직염)"
+    },
+    {
+      "content_id": "6704",
+      "title": "치아외상(치아손상)"
+    },
+    {
+      "content_id": "5494",
+      "title": "흉곽기형(오목가슴, 함몰흉, 누두흉)"
+    },
+    {
+      "content_id": "6275",
+      "title": "얼굴떨림(얼굴연축_눈꺼풀연축)"
+    },
+    {
+      "content_id": "6276",
+      "title": "얼굴떨림(얼굴연축_반얼굴연축)"
+    },
+    {
+      "content_id": "3790",
+      "title": "얼굴마비(말초성 마비)"
+    },
+    {
+      "content_id": "3789",
+      "title": "얼굴마비(중추성 마비)"
+    },
+    {
+      "content_id": "6711",
+      "title": "소변이상(단백뇨)"
+    },
+    {
+      "content_id": "5212",
+      "title": "식이영양(영유아)"
+    },
+    {
+      "content_id": "5214",
+      "title": "식이영양(임산부)"
+    },
+    {
+      "content_id": "6874",
+      "title": "언어장애(아동 언어장애의 진단과 치료)"
+    },
+    {
+      "content_id": "5710",
+      "title": "레진치료(치아 레진치료)"
+    },
+    {
+      "content_id": "6871",
+      "title": "외이도염(악성 외이도염)"
+    },
+    {
+      "content_id": "6963",
+      "title": "언어장애(성인 언어 및 말장애의 진단과 치료)"
+    },
+    {
+      "content_id": "6787",
+      "title": "교통사고(일반)"
+    },
+    {
+      "content_id": "1469",
+      "title": "색각이상(색맹)"
+    },
+    {
+      "content_id": "6710",
+      "title": "소변이상(농뇨)"
+    },
+    {
+      "content_id": "6721",
+      "title": "소변이상(당뇨)"
+    },
+    {
+      "content_id": "6712",
+      "title": "소변이상(혈뇨)"
+    },
+    {
+      "content_id": "5407",
+      "title": "왜소음경(소아)"
+    },
+    {
+      "content_id": "5408",
+      "title": "요도하열(소아)"
+    },
+    {
+      "content_id": "5217",
+      "title": "굴절이상(근시, 원시, 난시)"
+    },
+    {
+      "content_id": "5213",
+      "title": "식이영양(소아/청소년)"
+    },
+    {
+      "content_id": "5296",
+      "title": "건강검진(암 검진)"
+    },
+    {
+      "content_id": "6753",
+      "title": "재택의료/방문진료"
+    },
+    {
+      "content_id": "6510",
+      "title": "가철성 보철"
+    },
+    {
+      "content_id": "6853",
+      "title": "갑상선 검사"
+    },
+    {
+      "content_id": "6683",
+      "title": "갑상선 결절"
+    },
+    {
+      "content_id": "6879",
+      "title": "남성형 탈모"
+    },
+    {
+      "content_id": "5489",
+      "title": "노인성 난청"
+    },
+    {
+      "content_id": "6761",
+      "title": "노인의 영양"
+    },
+    {
+      "content_id": "5856",
+      "title": "대동맥 박리"
+    },
+    {
+      "content_id": "6316",
+      "title": "독극물 섭취"
+    },
+    {
+      "content_id": "5865",
+      "title": "림프절 종대"
+    },
+    {
+      "content_id": "6255",
+      "title": "방광경 검사"
+    },
+    {
+      "content_id": "5723",
+      "title": "신생아 황달"
+    },
+    {
+      "content_id": "5486",
+      "title": "유소아 난청"
+    },
+    {
+      "content_id": "2727",
+      "title": "자궁외 임신"
+    },
+    {
+      "content_id": "3727",
+      "title": "전해질 검사"
+    },
+    {
+      "content_id": "6782",
+      "title": "전해질 이상"
+    },
+    {
+      "content_id": "3338",
+      "title": "턱관절 장애"
+    },
+    {
+      "content_id": "6719",
+      "title": "환경과 건강"
+    },
+    {
+      "content_id": "6785",
+      "title": "고위험 임산부"
+    },
+    {
+      "content_id": "6580",
+      "title": "동맥관 개존증"
+    },
+    {
+      "content_id": "5310",
+      "title": "알코올 간질환"
+    },
+    {
+      "content_id": "5864",
+      "title": "외상성 뇌손상"
+    },
+    {
+      "content_id": "4047",
+      "title": "척추관 협착증"
+    },
+    {
+      "content_id": "6562",
+      "title": "고관절 전치환술"
+    },
+    {
+      "content_id": "6568",
+      "title": "뇌사자 장기기증"
+    },
+    {
+      "content_id": "2587",
+      "title": "비정상 자궁출혈"
+    },
+    {
+      "content_id": "6318",
+      "title": "석면과 건강장해"
+    },
+    {
+      "content_id": "6679",
+      "title": "수두와 대상포진"
+    },
+    {
+      "content_id": "6445",
+      "title": "슬관절 전치환술"
+    },
+    {
+      "content_id": "6619",
+      "title": "액상형 전자담배"
+    },
+    {
+      "content_id": "5850",
+      "title": "외상성 척수손상"
+    },
+    {
+      "content_id": "5849",
+      "title": "외상성 척추손상"
+    },
+    {
+      "content_id": "5482",
+      "title": "황사와 미세먼지"
+    },
+    {
+      "content_id": "6529",
+      "title": "직업성 호흡기질환"
+    },
+    {
+      "content_id": "6539",
+      "title": "근전도 신경전도검사"
+    },
+    {
+      "content_id": "6616",
+      "title": "특발성 저신장에서 성장호르몬 효과와 주의사항"
+    },
+    {
+      "content_id": "6547",
+      "title": "건강한 체중조절을 위한 식사"
+    },
+    {
+      "content_id": "5499",
+      "title": "모호한 외부생식기 및 성 발달 이상"
+    },
+    {
+      "content_id": "6526",
+      "title": "직업성 호흡기질환(직업성 만성폐쇄성폐질환)"
+    },
+    {
+      "content_id": "6525",
+      "title": "직업성 호흡기질환(직업성 감염성폐질환)"
+    },
+    {
+      "content_id": "6527",
+      "title": "직업성 호흡기질환(직업성 천식)"
+    },
+    {
+      "content_id": "6524",
+      "title": "직업성 호흡기질환(직업성 폐암, 악성중피종)"
+    },
+    {
+      "content_id": "6528",
+      "title": "직업성 호흡기질환(진폐증)"
+    },
+    {
+      "content_id": "2047",
+      "title": "겨울철 대설대비 건강수칙"
+    },
+    {
+      "content_id": "2049",
+      "title": "겨울철 저체온증 예방요령"
+    },
+    {
+      "content_id": "2048",
+      "title": "겨울철 한파대비 건강수칙"
+    },
+    {
+      "content_id": "6474",
+      "title": "뇌졸중 환자의 재활"
+    },
+    {
+      "content_id": "6748",
+      "title": "반월상 연골판 손상"
+    },
+    {
+      "content_id": "6309",
+      "title": "스포츠 손상과 안전"
+    },
+    {
+      "content_id": "6959",
+      "title": "임신과 갑상선 질환"
+    },
+    {
+      "content_id": "2107",
+      "title": "소아의 대소변 가리기"
+    },
+    {
+      "content_id": "6855",
+      "title": "고혈압 환자의 식이요법"
+    },
+    {
+      "content_id": "5303",
+      "title": "고혈압 환자의 운동요법"
+    },
+    {
+      "content_id": "6290",
+      "title": "폐기물 소각과 다이옥신"
+    },
+    {
+      "content_id": "6563",
+      "title": "발달성 고관절 이형성증 및 탈구"
+    },
+    {
+      "content_id": "6451",
+      "title": "턱교정 수술과 교정 치료"
+    },
+    {
+      "content_id": "6311",
+      "title": "스포츠 손상과 안전(견관절(어깨 관절) 손상)"
+    },
+    {
+      "content_id": "6310",
+      "title": "스포츠 손상과 안전(슬관절(무릎 관절) 손상)"
+    },
+    {
+      "content_id": "6312",
+      "title": "스포츠 손상과 안전(족관절(발목 관절) 손상)"
+    },
+    {
+      "content_id": "6902",
+      "title": "당뇨병 합병증(급성 합병증)"
+    },
+    {
+      "content_id": "6899",
+      "title": "당뇨병 합병증(만성 합병증)"
+    },
+    {
+      "content_id": "6901",
+      "title": "당뇨병 합병증(급성 합병증_당뇨병케토산증, 고혈당고삼투질상태)"
+    },
+    {
+      "content_id": "6900",
+      "title": "당뇨병 합병증(급성 합병증_저혈당)"
+    },
+    {
+      "content_id": "5241",
+      "title": "갑상선 양성 종양"
+    },
+    {
+      "content_id": "6954",
+      "title": "건강한 산후 관리"
+    },
+    {
+      "content_id": "6952",
+      "title": "시험관 아기 시술"
+    },
+    {
+      "content_id": "5487",
+      "title": "외상성 고막 천공"
+    },
+    {
+      "content_id": "5518",
+      "title": "융모막 융모 검사"
+    },
+    {
+      "content_id": "2607",
+      "title": "일과성 허혈 발작"
+    },
+    {
+      "content_id": "3627",
+      "title": "척추의 형태 이상"
+    },
+    {
+      "content_id": "5971",
+      "title": "다낭성 난소 증후군"
+    },
+    {
+      "content_id": "2052",
+      "title": "겨울철 대표 질환별 응급조치 요령"
+    },
+    {
+      "content_id": "5516",
+      "title": "초음파 태아 목덜미 투명대 측정"
+    },
+    {
+      "content_id": "6249",
+      "title": "신생아 대사 이상 검사"
+    },
+    {
+      "content_id": "3628",
+      "title": "척추의 형태 이상(척추측만증)"
+    },
+    {
+      "content_id": "3629",
+      "title": "척추의 형태 이상(척추후만증)"
+    },
+    {
+      "content_id": "6884",
+      "title": "구강병 예방 및 관리방법! 알려드리겠습니다!"
+    },
+    {
+      "content_id": "2050",
+      "title": "겨울철 동상 및 동창 예방요령"
+    },
+    {
+      "content_id": "6807",
+      "title": "전해질 이상(저칼륨혈증)"
+    },
+    {
+      "content_id": "6962",
+      "title": "갑상선 검사(혈액검사 및 요검사)"
+    },
+    {
+      "content_id": "6849",
+      "title": "갑상선 검사(갑상선 세포검사 및 조직검사)"
+    },
+    {
+      "content_id": "6961",
+      "title": "갑상선 검사(방사성 요오드 섭취율)"
+    },
+    {
+      "content_id": "3728",
+      "title": "전해질 검사(산염기 균형)"
+    },
+    {
+      "content_id": "6852",
+      "title": "갑상선 검사(초음파)"
+    },
+    {
+      "content_id": "6391",
+      "title": "아말감 및 인레이(치아색 인레이)"
+    },
+    {
+      "content_id": "6389",
+      "title": "아말감 및 인레이(아말감)"
+    },
+    {
+      "content_id": "6470",
+      "title": "아말감 및 인레이(금 인레이)"
+    },
+    {
+      "content_id": "5709",
+      "title": "시린이(치아지각과민)"
+    },
+    {
+      "content_id": "2970",
+      "title": "심낭염(심장눌림증)"
+    },
+    {
+      "content_id": "6490",
+      "title": "건막염(류마치스 건막염)"
+    },
+    {
+      "content_id": "5223",
+      "title": "비문증(날파리증)"
+    },
+    {
+      "content_id": "1404",
+      "title": "안외상(각막이물)"
+    },
+    {
+      "content_id": "1381",
+      "title": "안외상(각막화상)"
+    },
+    {
+      "content_id": "1382",
+      "title": "안외상(안와골절)"
+    },
+    {
+      "content_id": "1361",
+      "title": "안외상(전방출혈)"
+    },
+    {
+      "content_id": "5716",
+      "title": "잇몸병(치주질환)"
+    },
+    {
+      "content_id": "1402",
+      "title": "안외상(외상성 망막박리)"
+    },
+    {
+      "content_id": "1403",
+      "title": "안외상(외상성 백내장 및 수정체 이탈)"
+    },
+    {
+      "content_id": "6491",
+      "title": "건막염(감염성 건막염)"
+    },
+    {
+      "content_id": "6489",
+      "title": "건막염(통풍성 건막염)"
+    },
+    {
+      "content_id": "6492",
+      "title": "건막염(특발성 건막염)"
+    },
+    {
+      "content_id": "6760",
+      "title": "공수병(광견병)"
+    },
+    {
+      "content_id": "6487",
+      "title": "손떨림(수전증)"
+    },
+    {
+      "content_id": "5727",
+      "title": "크루프(후두염)"
+    },
+    {
+      "content_id": "5972",
+      "title": "일자목(거북목)증후군"
+    },
+    {
+      "content_id": "6292",
+      "title": "수근굴(수근관) 증후군"
+    },
+    {
+      "content_id": "1567",
+      "title": "오십견(동결견, 유착관절낭염)"
+    },
+    {
+      "content_id": "2969",
+      "title": "심낭염(만성 심낭삼출)"
+    },
+    {
+      "content_id": "2971",
+      "title": "심낭염(교착 심낭염)"
+    },
+    {
+      "content_id": "2968",
+      "title": "심낭염(급성 심낭염)"
+    },
+    {
+      "content_id": "1401",
+      "title": "안외상(천공 외상)"
+    },
+    {
+      "content_id": "6305",
+      "title": "수두증(소아)"
+    },
+    {
+      "content_id": "5719",
+      "title": "야뇨증(소아)"
+    },
+    {
+      "content_id": "5230",
+      "title": "뎅기열, 치쿤구니야열"
+    },
+    {
+      "content_id": "5681",
+      "title": "경부 종괴"
+    },
+    {
+      "content_id": "6716",
+      "title": "공기 오염"
+    },
+    {
+      "content_id": "2447",
+      "title": "노인 변비"
+    },
+    {
+      "content_id": "6262",
+      "title": "노인 부종"
+    },
+    {
+      "content_id": "6758",
+      "title": "노인 운동"
+    },
+    {
+      "content_id": "6298",
+      "title": "담낭 용종"
+    },
+    {
+      "content_id": "5722",
+      "title": "대변 이상"
+    },
+    {
+      "content_id": "5682",
+      "title": "메켈 게실"
+    },
+    {
+      "content_id": "1747",
+      "title": "물에 빠짐"
+    },
+    {
+      "content_id": "5848",
+      "title": "바렛 식도"
+    },
+    {
+      "content_id": "5858",
+      "title": "복부 팽만"
+    },
+    {
+      "content_id": "6767",
+      "title": "성장 장애"
+    },
+    {
+      "content_id": "6886",
+      "title": "소아 비만"
+    },
+    {
+      "content_id": "5472",
+      "title": "소장 촬영"
+    },
+    {
+      "content_id": "6717",
+      "title": "식품 오염"
+    },
+    {
+      "content_id": "6449",
+      "title": "신장 이식"
+    },
+    {
+      "content_id": "5517",
+      "title": "양수 검사"
+    },
+    {
+      "content_id": "6709",
+      "title": "지질 검사"
+    },
+    {
+      "content_id": "6546",
+      "title": "체중 감소"
+    },
+    {
+      "content_id": "5488",
+      "title": "코뼈 골절"
+    },
+    {
+      "content_id": "5782",
+      "title": "급성 간부전"
+    },
+    {
+      "content_id": "5318",
+      "title": "급성 충수염"
+    },
+    {
+      "content_id": "6698",
+      "title": "노인 고혈압"
+    },
+    {
+      "content_id": "5306",
+      "title": "노인 당뇨병"
+    },
+    {
+      "content_id": "5783",
+      "title": "노인 요실금"
+    },
+    {
+      "content_id": "6880",
+      "title": "지루 피부염"
+    },
+    {
+      "content_id": "6897",
+      "title": "간의 양성종양"
+    },
+    {
+      "content_id": "6695",
+      "title": "노인 보행장애"
+    },
+    {
+      "content_id": "5314",
+      "title": "노인 삼킴장애"
+    },
+    {
+      "content_id": "5428",
+      "title": "노인 약물복용"
+    },
+    {
+      "content_id": "6766",
+      "title": "노인 어지럼증"
+    },
+    {
+      "content_id": "5253",
+      "title": "노인 호흡곤란"
+    },
+    {
+      "content_id": "6576",
+      "title": "치과 임플란트"
+    },
+    {
+      "content_id": "6552",
+      "title": "항문 가려움증"
+    },
+    {
+      "content_id": "6770",
+      "title": "급성 심근경색증"
+    },
+    {
+      "content_id": "5334",
+      "title": "사람 브루셀라증"
+    }
+  ]
+}

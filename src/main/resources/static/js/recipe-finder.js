@@ -116,9 +116,13 @@
         const credit = entry.part("recipe-photo-credit");
         const image = figure.querySelector("img");
         const name = entry.recipe.name;
+        const status = entry.part("recipe-photo-status");
+        const show = message => { if (status) { status.textContent = message; status.hidden = false; } };
+        image.addEventListener("error", () => { figure.hidden = true; credit.hidden = true; show("참고 사진 로드 실패"); }, { once: true });
         image.alt = `${name} 참고 사진`;
         image.addEventListener("load", () => {
             figure.hidden = false;
+            if (status) status.hidden = true;
             credit.hidden = !credit.querySelector("a[href]");
         }, { once: true });
         const key = name.normalize("NFKC").replace(/\s+/g, "").replace(/[.!。]+$/, "");
@@ -129,7 +133,9 @@
         }
         try {
             const response = await request("/api/recipes/commons-photo", { name, discover: true }, { signal });
-            if (!response.ok || response.status === 204 || response.redirected) return;
+            if (signal.aborted) return;
+            if (response.status === 204) { show(window.SmartNFPhotoStatus?.(response) || "승인된 참고 사진 없음"); return; }
+            if (!response.ok || response.redirected) { show("참고 사진 조회 실패"); return; }
             const photo = await response.json();
             if (signal.aborted) return;
             const source = entry.part("recipe-photo-source");
@@ -140,7 +146,7 @@
             license.textContent = photo.license;
             image.src = photo.image;
         } catch {
-            // The recipe remains usable while a reference photo is unavailable.
+            if (!signal.aborted) show("참고 사진 조회 실패");
         }
     }
 
@@ -397,10 +403,16 @@
             consent.focus();
             return;
         }
-        let tastePreferences;
+        let tastePreferences, foodConditions = {};
         try {
             if (document.getElementById("recipe-use-preferences")?.checked && !window.smartnfRecipePreferences) throw new Error("취향 기능을 불러오지 못했습니다. 화면을 새로고침해 주세요.");
             tastePreferences = window.smartnfRecipePreferences?.payload() || { usePreferences: false, manualTasteEnabled: false };
+            const personal = document.getElementById("smartnf-use-food-conditions");
+            if (personal?.checked) {
+                if (!window.SmartNFFoodConditions) throw Error("개인조건 기능을 불러오지 못했습니다. 화면을 다시 열어 주세요.");
+                foodConditions = await window.SmartNFFoodConditions.forRecipe();
+                if (!consent.checked) throw Error("변경된 개인조건을 확인하고 Gemini 전송을 다시 선택해 주세요.");
+            }
         }
         catch (error) { feedback.textContent = error.message; return; }
         const data = {
@@ -417,7 +429,7 @@
         // Keep consent for retrying the same conditions; edits revoke it.
         feedback.textContent = "레시피 5개를 찾고 있습니다. 부족하면 한 번 더 요청하므로 시간이 더 걸릴 수 있습니다.";
         try {
-            const response = await request("/api/recipes/generate-candidates", { ...data, ...tastePreferences, consent: true, ...(reroll?{excludedRecipeNames}:{}) }, { signal });
+            const response = await request("/api/recipes/generate-candidates", { ...data, ...tastePreferences, ...foodConditions, consent: true, ...(reroll?{excludedRecipeNames}:{}) }, { signal });
             if (signal.aborted) return;
             if (response.redirected || response.status === 401 || response.status === 403) {
                 feedback.textContent = "로그인 상태를 확인하고 페이지를 다시 열어 주세요.";

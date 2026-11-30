@@ -86,7 +86,7 @@ public class RecipePhotoController {
 
     @PostMapping(value = "/api/recipes/commons-photo", consumes = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<Photo> lookup(@RequestBody Lookup request) {
-        String name = request.name() == null ? "" : Normalizer.normalize(request.name(), Normalizer.Form.NFKC).strip();
+        String name = request == null || request.name() == null ? "" : Normalizer.normalize(request.name(), Normalizer.Form.NFKC).strip();
         if (!name.matches("[\\p{L}\\p{N} ()·,.!。-]{1,100}")) {
             return ResponseEntity.noContent().build();
         }
@@ -102,7 +102,7 @@ public class RecipePhotoController {
                     """, key, name, Timestamp.from(Instant.now()), name);
         }
         return photo.map(value -> ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(value))
-                .orElseGet(() -> ResponseEntity.noContent().build());
+                .orElseGet(() -> unavailable(key));
     }
 
     @PostMapping("/api/foods/photo")
@@ -127,7 +127,25 @@ public class RecipePhotoController {
                     """, key, name, Timestamp.from(Instant.now()), name);
         }
         return photo.map(value -> ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(value))
-                .orElseGet(() -> ResponseEntity.noContent().build());
+                .orElseGet(() -> unavailable(key));
+    }
+
+    private ResponseEntity<Photo> unavailable(String key) {
+        String state = jdbc.query("""
+            SELECT search_status, image_url, rejected FROM recipe_photo_candidates WHERE dish_key=?
+            """, (row, index) -> {
+            String status = row.getString(1);
+            if ("EXCLUDED".equals(status)) return "EXCLUDED";
+            if (row.getString(2) != null && !row.getBoolean(3)) return "REVIEW";
+            if (status == null) return "NOT_REGISTERED";
+            return switch (status) {
+                case "READY", "SEARCHING", "NO_RESULTS", "NO_CC0", "INVALID_METADATA",
+                     "DAILY_LIMIT", "NOT_CONFIGURED", "ERROR" -> status;
+                default -> "NOT_REGISTERED";
+            };
+        }, key).stream().findFirst().orElse("NOT_REGISTERED");
+        return ResponseEntity.noContent().cacheControl(CacheControl.noStore())
+            .header("X-SmartNF-Photo-State", state).build();
     }
 
     private static String foodKey(String name) {
@@ -283,7 +301,7 @@ public class RecipePhotoController {
     private Optional<Photo> approvedPhoto(String key) {
         return jdbc.query("""
                 SELECT image_url, source_url, author, photo_license, photo_license_url, photo_provider, photo_title FROM recipe_photo_candidates
-                WHERE dish_key = ? AND approved = TRUE AND image_url IS NOT NULL
+                WHERE dish_key = ? AND approved = TRUE AND rejected = FALSE AND image_url IS NOT NULL
                 """, (row, index) -> new Photo(row.getString(1), row.getString(2), row.getString(3), row.getString(4), row.getString(5), row.getString(6), row.getString(7)), key)
                 .stream().findFirst();
     }

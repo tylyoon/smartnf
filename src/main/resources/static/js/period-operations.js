@@ -22,9 +22,22 @@ export function mergePeriodPlans(existing,additions,meals,planInput){
  if(result.length>20)throw Error('이 날짜의 기존 계획과 합쳐 20개를 초과합니다. MyPage에서 기존 계획을 정리한 뒤 다시 저장해 주세요.');
  return result;
 }
-const signature=input=>JSON.stringify({meal:input.meal,dishes:input.dishes.map(d=>({name:d.name,servings:Number(d.servings),ingredients:d.ingredients.map(i=>({foodId:i.foodId,grams:Number(i.grams),...(i.quantities?.length?{quantities:i.quantities.map(q=>({...q,amount:Number(q.amount)})).sort((a,b)=>a.unit.localeCompare(b.unit))}:{})}))}))});
+function criteriaSignature(criteria) {
+ if (!criteria) return null;
+ return {
+  version: criteria.version, saveNotice: criteria.saveNotice, general: criteria.general, special: criteria.special,
+  lowerSodium: criteria.lowerSodium, fiber: criteria.fiber,
+  energy: criteria.energy == null ? null : Number(criteria.energy),
+  sodium: criteria.sodium == null ? null : Number(criteria.sodium),
+  targetSource: criteria.targetSource, ageBand: criteria.ageBand, sex: criteria.sex,
+  excluded: [...new Set(criteria.excluded.map(name => name.trim()))],
+  personal: Object.entries(criteria.personal).sort(([a],[b]) => a.localeCompare(b))
+      .map(([key,value]) => [key, Number(value)])
+ };
+}
+const signature=input=>JSON.stringify({meal:input.meal,criteria:criteriaSignature(input.criteria),dishes:input.dishes.map(d=>({name:d.name,servings:Number(d.servings),ingredients:d.ingredients.map(i=>({foodId:i.foodId,grams:Number(i.grams),...(i.quantities?.length?{quantities:i.quantities.map(q=>({...q,amount:Number(q.amount)})).sort((a,b)=>a.unit.localeCompare(b.unit))}:{})}))}))});
 export function verifySavedDay(day,body){
  if(!day||day.date!==body.date||!Array.isArray(day.plans)||day.plans.length!==body.plans.length)throw Error(body.date+' 저장 후 조회 결과가 일치하지 않습니다. 같은 저장 버튼으로 결과를 다시 확인해 주세요.');
  const actual=day.plans.filter(p=>p.simulation).map(p=>signature(p.simulation.input));
- for(const p of body.plans.filter(p=>p.simulation))if(!actual.includes(signature(p.simulation)))throw Error(body.date+' 저장한 음식·분량을 확인하지 못했습니다. 같은 저장 버튼으로 다시 확인해 주세요.');
+ for(const p of body.plans.filter(p=>p.simulation)){const index=actual.indexOf(signature(p.simulation));if(index<0)throw Error(body.date+' 저장한 음식·분량·기준을 확인하지 못했습니다. 같은 저장 버튼으로 다시 확인해 주세요.');actual.splice(index,1);}
 }

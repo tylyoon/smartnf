@@ -1,0 +1,269 @@
+[
+  {
+    "id": "rda_10_4:A013000A039a",
+    "name": "멥쌀, 백미, 밥",
+    "version": "v-d82f6ce4b51512872246",
+    "source": "농촌진흥청 국가표준식품성분표 10.4",
+    "nutrients": {
+      "energy": 152.0,
+      "protein": 2.61,
+      "fat": 0.38,
+      "carbohydrate": 32.86,
+      "sugars": 0.01,
+      "fiber": 0.2,
+      "sodium": 1.0,
+      "saturated_fat": 0.13
+    }
+  },
+  {
+    "id": "rda_10_4:J0030000009b",
+    "name": "달걀, 삶은것",
+    "version": "v-d82f6ce4b51512872246",
+    "source": "농촌진흥청 국가표준식품성분표 10.4",
+    "nutrients": {
+      "energy": 145.0,
+      "protein": 13.49,
+      "fat": 8.69,
+      "carbohydrate": 1.37,
+      "sugars": 0.13,
+      "fiber": 0.0,
+      "sodium": 128.0,
+      "saturated_fat": 2.78
+    }
+  },
+  {
+    "id": "rda_10_4:M0090000009a",
+    "name": "우유",
+    "version": "v-d82f6ce4b51512872246",
+    "source": "농촌진흥청 국가표준식품성분표 10.4",
+    "nutrients": {
+      "energy": 67.0,
+      "protein": 3.09,
+      "fat": 3.85,
+      "carbohydrate": 4.86,
+      "sugars": 4.81,
+      "fiber": 0.0,
+      "sodium": 40.0,
+      "saturated_fat": 2.17
+    }
+  },
+  {
+    "id": "rda_10_4:H0500020000a",
+    "name": "사과, 부사, 생것",
+    "version": "v-d82f6ce4b51512872246",
+    "source": "농촌진흥청 국가표준식품성분표 10.4",
+    "nutrients": {
+      "energy": 53.0,
+      "protein": 0.2,
+      "fat": 0.07,
+      "carbohydrate": 14.28,
+      "sugars": 11.13,
+      "fiber": 1.7,
+      "sodium": 0.0,
+      "saturated_fat": 0.01
+    }
+  },
+  {
+    "id": "rda_10_4:D0150000009a",
+    "name": "두부",
+    "version": "v-d82f6ce4b51512872246",
+    "source": "농촌진흥청 국가표준식품성분표 10.4",
+    "nutrients": {
+      "energy": 97.0,
+      "protein": 9.62,
+      "fat": 4.63,
+      "carbohydrate": 3.75,
+      "sugars": 0.0,
+      "fiber": 2.9,
+      "sodium": 1.0,
+      "saturated_fat": 0.7
+    }
+  },
+  {
+    "id": "rda_10_4:F1150000009c",
+    "name": "시금치, 데친것",
+    "version": "v-d82f6ce4b51512872246",
+    "source": "농촌진흥청 국가표준식품성분표 10.4",
+    "nutrients": {
+      "energy": 34.0,
+      "protein": 4.02,
+      "fat": 0.61,
+      "carbohydrate": 5.26,
+      "sugars": 0.16,
+      "fiber": 3.5,
+      "sodium": 29.0,
+      "saturated_fat": 0.1
+    }
+  },
+  {
+    "id": "rda_10_4:F041000B099c",
+    "name": "당근, 뿌리, 데친것",
+    "version": "v-d82f6ce4b51512872246",
+    "source": "농촌진흥청 국가표준식품성분표 10.4",
+    "nutrients": {
+      "energy": 30.0,
+      "protein": 0.77,
+      "fat": 0.18,
+      "carbohydrate": 6.98,
+      "sugars": 3.87,
+      "fiber": 2.6,
+      "sodium": 19.0,
+      "saturated_fat": 0.03
+    }
+  },
+  {
+    "id": "rda_10_4:F1480010000a",
+    "name": "오이, 다다기, 생것",
+    "version": "v-d82f6ce4b51512872246",
+    "source": "농촌진흥청 국가표준식품성분표 10.4",
+    "nutrients": {
+      "energy": 13.0,
+      "protein": 1.06,
+      "fat": 0.05,
+      "carbohydrate": 2.79,
+      "sugars": 1.51,
+      "fiber": 0.6,
+      "sodium": 3.0,
+      "saturated_fat": 0.01
+    }
+  },
+  {
+    "id": "rda_10_4:F1290000000a",
+    "name": "양배추, 생것",
+    "version": "v-d82f6ce4b51512872246",
+    "source": "농촌진흥청 국가표준식품성분표 10.4",
+    "nutrients": {
+      "energy": 29.0,
+      "protein": 1.36,
+      "fat": 0.12,
+      "carbohydrate": 6.98,
+      "sugars": 4.4,
+      "fiber": 2.5,
+      "sodium": 9.0,
+      "saturated_fat": 0.03
+    }
+  },
+  {
+    "id": "rda_10_4:F1860000000a",
+    "name": "토마토, 생것",
+    "version": "v-d82f6ce4b51512872246",
+    "source": "농촌진흥청 국가표준식품성분표 10.4",
+    "nutrients": {
+      "energy": 19.0,
+      "protein": 0.77,
+      "fat": 0.19,
+      "carbohydrate": 4.27,
+      "sugars": 2.68,
+      "fiber": 1.0,
+      "sodium": 2.0,
+      "saturated_fat": 0.03
+    }
+  },
+  {
+    "id": "rda_10_4:I008000D029b",
+    "name": "닭고기, 가슴, 삶은것",
+    "version": "v-d82f6ce4b51512872246",
+    "source": "농촌진흥청 국가표준식품성분표 10.4",
+    "nutrients": {
+      "energy": 127.0,
+      "protein": 28.09,
+      "fat": 0.93,
+      "carbohydrate": 0.0,
+      "sugars": 0.0,
+      "fiber": 0.0,
+      "sodium": 40.0,
+      "saturated_fat": 0.37
+    }
+  },
+  {
+    "id": "rda_10_4:K0150000009f",
+    "name": "고등어, 구운것",
+    "version": "v-d82f6ce4b51512872246",
+    "source": "농촌진흥청 국가표준식품성분표 10.4",
+    "nutrients": {
+      "energy": 264.0,
+      "protein": 25.2,
+      "fat": 22.4,
+      "carbohydrate": 0.4,
+      "sodium": 120.0,
+      "saturated_fat": 5.87
+    }
+  },
+  {
+    "id": "rda_10_4:F2050070009a",
+    "name": "김치, 배추 김치",
+    "version": "v-d82f6ce4b51512872246",
+    "source": "농촌진흥청 국가표준식품성분표 10.4",
+    "nutrients": {
+      "energy": 38.0,
+      "protein": 1.98,
+      "fat": 0.43,
+      "carbohydrate": 6.49,
+      "sugars": 2.4,
+      "fiber": 2.5,
+      "sodium": 551.0,
+      "saturated_fat": 0.07
+    }
+  },
+  {
+    "id": "rda_10_4:A0210120009a",
+    "name": "빵, 식빵, 버터 첨가",
+    "version": "v-d82f6ce4b51512872246",
+    "source": "농촌진흥청 국가표준식품성분표 10.4",
+    "nutrients": {
+      "energy": 279.0,
+      "protein": 9.01,
+      "fat": 4.91,
+      "carbohydrate": 49.68,
+      "sugars": 4.12,
+      "fiber": 3.7,
+      "sodium": 516.0,
+      "saturated_fat": 2.87
+    }
+  },
+  {
+    "id": "rda_10_4:F1820000009b",
+    "name": "콩나물, 삶은것",
+    "version": "v-d82f6ce4b51512872246",
+    "source": "농촌진흥청 국가표준식품성분표 10.4",
+    "nutrients": {
+      "energy": 42.0,
+      "protein": 4.32,
+      "fat": 1.36,
+      "carbohydrate": 3.18,
+      "sugars": 0.38,
+      "fiber": 2.1,
+      "sodium": 3.0,
+      "saturated_fat": 0.23
+    }
+  },
+  {
+    "id": "rda_10_4:B0010060009b",
+    "name": "감자, 대지, 삶은것",
+    "version": "v-d82f6ce4b51512872246",
+    "source": "농촌진흥청 국가표준식품성분표 10.4",
+    "nutrients": {
+      "energy": 77.0,
+      "protein": 2.07,
+      "fat": 0.08,
+      "carbohydrate": 17.39,
+      "sugars": 0.0,
+      "fiber": 1.6,
+      "sodium": 1.0,
+      "saturated_fat": 0.03
+    }
+  },
+  {
+    "id": "rda_10_4:L0030090009f",
+    "name": "김, 참김, 구운것",
+    "version": "v-d82f6ce4b51512872246",
+    "source": "농촌진흥청 국가표준식품성분표 10.4",
+    "nutrients": {
+      "energy": 174.0,
+      "protein": 43.3,
+      "fat": 0.9,
+      "carbohydrate": 41.7,
+      "sodium": 491.0
+    }
+  }
+]

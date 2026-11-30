@@ -234,3 +234,15 @@ INSERT INTO consent_documents(consent_type,version,required,document_path,effect
 ALTER TABLE health_meal_ingredients ADD COLUMN basis_label VARCHAR(100) NOT NULL DEFAULT '100g edible portion';
 
 CREATE TABLE health_tracking_selection (member_id BIGINT PRIMARY KEY REFERENCES members(id), revision BIGINT NOT NULL, tracking_keys VARCHAR(500) NOT NULL);
+
+ALTER TABLE health_profile_versions ADD COLUMN protected_fields LONGTEXT NULL;
+
+CREATE TABLE member_privacy_events (
+    id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    member_id BIGINT NOT NULL,
+    event_type VARCHAR(32) NOT NULL,
+    recorded_at DATETIME(6) NOT NULL,
+    CONSTRAINT fk_privacy_event_member FOREIGN KEY (member_id) REFERENCES members(id) ON DELETE CASCADE
+);
+
+CREATE INDEX ix_member_privacy_event ON member_privacy_events (member_id, id);

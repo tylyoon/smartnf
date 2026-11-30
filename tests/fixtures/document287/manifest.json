@@ -1,0 +1,337 @@
+[
+  {
+    "name": "wide.png",
+    "title": "넓은 표",
+    "gold": [
+      {
+        "supplier": "테스트 농장",
+        "item": "토마토 2kg",
+        "qty": "4",
+        "quantityUnit": "pack",
+        "unitPrice": "7000",
+        "tax": "0",
+        "total": "28000"
+      },
+      {
+        "supplier": "테스트 농장",
+        "item": "우유 500ml",
+        "qty": "2",
+        "quantityUnit": "pack",
+        "unitPrice": "2000",
+        "tax": "400",
+        "total": "4400"
+      },
+      {
+        "supplier": "테스트 농장",
+        "item": "쌀 10kg",
+        "qty": "1",
+        "quantityUnit": "pack",
+        "unitPrice": "32000",
+        "tax": "0",
+        "total": "32000"
+      }
+    ],
+    "group": "HOLDOUT_SYNTHETIC",
+    "wrapped": false
+  },
+  {
+    "name": "receipt.jpg",
+    "title": "좁은 영수증",
+    "gold": [
+      {
+        "supplier": "테스트 농장",
+        "item": "양송이 1kg",
+        "qty": "3",
+        "quantityUnit": "pack",
+        "unitPrice": "9000",
+        "tax": "0",
+        "total": "27000"
+      },
+      {
+        "supplier": "테스트 농장",
+        "item": "후추 100g 병",
+        "qty": "2",
+        "quantityUnit": "pack",
+        "unitPrice": "3000",
+        "tax": "600",
+        "total": "6600"
+      }
+    ],
+    "group": "HOLDOUT_SYNTHETIC",
+    "wrapped": true
+  },
+  {
+    "name": "low-contrast.png",
+    "title": "저대비 문서",
+    "gold": [
+      {
+        "supplier": "테스트 농장",
+        "item": "토마토 2kg",
+        "qty": "4",
+        "quantityUnit": "pack",
+        "unitPrice": "7000",
+        "tax": "0",
+        "total": "28000"
+      },
+      {
+        "supplier": "테스트 농장",
+        "item": "우유 500ml",
+        "qty": "2",
+        "quantityUnit": "pack",
+        "unitPrice": "2000",
+        "tax": "400",
+        "total": "4400"
+      },
+      {
+        "supplier": "테스트 농장",
+        "item": "쌀 10kg",
+        "qty": "1",
+        "quantityUnit": "pack",
+        "unitPrice": "32000",
+        "tax": "0",
+        "total": "32000"
+      }
+    ],
+    "group": "HOLDOUT_SYNTHETIC",
+    "wrapped": false
+  },
+  {
+    "name": "rotated.png",
+    "title": "1도 회전",
+    "gold": [
+      {
+        "supplier": "테스트 농장",
+        "item": "양송이 1kg",
+        "qty": "3",
+        "quantityUnit": "pack",
+        "unitPrice": "9000",
+        "tax": "0",
+        "total": "27000"
+      },
+      {
+        "supplier": "테스트 농장",
+        "item": "후추 100g 병",
+        "qty": "2",
+        "quantityUnit": "pack",
+        "unitPrice": "3000",
+        "tax": "600",
+        "total": "6600"
+      }
+    ],
+    "group": "HOLDOUT_SYNTHETIC",
+    "wrapped": false
+  },
+  {
+    "name": "multipage.pdf",
+    "title": "2페이지 스캔 PDF",
+    "gold": [
+      {
+        "supplier": "테스트 농장",
+        "item": "토마토 2kg",
+        "qty": "4",
+        "quantityUnit": "pack",
+        "unitPrice": "7000",
+        "tax": "0",
+        "total": "28000"
+      },
+      {
+        "supplier": "테스트 농장",
+        "item": "우유 500ml",
+        "qty": "2",
+        "quantityUnit": "pack",
+        "unitPrice": "2000",
+        "tax": "400",
+        "total": "4400"
+      },
+      {
+        "supplier": "테스트 농장",
+        "item": "쌀 10kg",
+        "qty": "1",
+        "quantityUnit": "pack",
+        "unitPrice": "32000",
+        "tax": "0",
+        "total": "32000"
+      },
+      {
+        "supplier": "테스트 농장",
+        "item": "토마토 2kg",
+        "qty": "4",
+        "quantityUnit": "pack",
+        "unitPrice": "7000",
+        "tax": "0",
+        "total": "28000"
+      },
+      {
+        "supplier": "테스트 농장",
+        "item": "우유 500ml",
+        "qty": "2",
+        "quantityUnit": "pack",
+        "unitPrice": "2000",
+        "tax": "400",
+        "total": "4400"
+      },
+      {
+        "supplier": "테스트 농장",
+        "item": "쌀 10kg",
+        "qty": "1",
+        "quantityUnit": "pack",
+        "unitPrice": "32000",
+        "tax": "0",
+        "total": "32000"
+      }
+    ],
+    "group": "HOLDOUT_SYNTHETIC"
+  },
+  {
+    "name": "table.txt",
+    "title": "탭 구분 표",
+    "gold": [
+      {
+        "supplier": "테스트 농장",
+        "item": "토마토 2kg",
+        "qty": "4",
+        "quantityUnit": "pack",
+        "unitPrice": "7000",
+        "tax": "0",
+        "total": "28000"
+      },
+      {
+        "supplier": "테스트 농장",
+        "item": "우유 500ml",
+        "qty": "2",
+        "quantityUnit": "pack",
+        "unitPrice": "2000",
+        "tax": "400",
+        "total": "4400"
+      },
+      {
+        "supplier": "테스트 농장",
+        "item": "쌀 10kg",
+        "qty": "1",
+        "quantityUnit": "pack",
+        "unitPrice": "32000",
+        "tax": "0",
+        "total": "32000"
+      }
+    ],
+    "group": "STRUCTURED_CONTROL"
+  },
+  {
+    "name": "mail.eml",
+    "title": "EML 본문",
+    "gold": [
+      {
+        "supplier": "테스트 농장",
+        "item": "토마토 2kg",
+        "qty": "4",
+        "quantityUnit": "pack",
+        "unitPrice": "7000",
+        "tax": "0",
+        "total": "28000"
+      },
+      {
+        "supplier": "테스트 농장",
+        "item": "우유 500ml",
+        "qty": "2",
+        "quantityUnit": "pack",
+        "unitPrice": "2000",
+        "tax": "400",
+        "total": "4400"
+      },
+      {
+        "supplier": "테스트 농장",
+        "item": "쌀 10kg",
+        "qty": "1",
+        "quantityUnit": "pack",
+        "unitPrice": "32000",
+        "tax": "0",
+        "total": "32000"
+      }
+    ],
+    "group": "STRUCTURED_CONTROL"
+  },
+  {
+    "name": "table.xlsx",
+    "title": "XLSX 표",
+    "gold": [
+      {
+        "supplier": "테스트 농장",
+        "item": "토마토 2kg",
+        "qty": "4",
+        "quantityUnit": "pack",
+        "unitPrice": "7000",
+        "tax": "0",
+        "total": "28000"
+      },
+      {
+        "supplier": "테스트 농장",
+        "item": "우유 500ml",
+        "qty": "2",
+        "quantityUnit": "pack",
+        "unitPrice": "2000",
+        "tax": "400",
+        "total": "4400"
+      },
+      {
+        "supplier": "테스트 농장",
+        "item": "쌀 10kg",
+        "qty": "1",
+        "quantityUnit": "pack",
+        "unitPrice": "32000",
+        "tax": "0",
+        "total": "32000"
+      }
+    ],
+    "group": "STRUCTURED_CONTROL"
+  },
+  {
+    "name": "virtual.png",
+    "title": "문제 재현 virtual.png",
+    "gold": [
+      {
+        "supplier": "테스트 농장",
+        "item": "양송이 1kg",
+        "qty": "3",
+        "quantityUnit": "pack",
+        "unitPrice": "9000",
+        "tax": "0",
+        "total": "27000"
+      },
+      {
+        "supplier": "테스트 농장",
+        "item": "후추 100g 병",
+        "qty": "2",
+        "quantityUnit": "pack",
+        "unitPrice": "3000",
+        "tax": "600",
+        "total": "6600"
+      }
+    ],
+    "group": "TUNING_SYNTHETIC"
+  },
+  {
+    "name": "virtual.pdf",
+    "title": "문제 재현 virtual.pdf",
+    "gold": [
+      {
+        "supplier": "테스트 농장",
+        "item": "양송이 1kg",
+        "qty": "3",
+        "quantityUnit": "pack",
+        "unitPrice": "9000",
+        "tax": "0",
+        "total": "27000"
+      },
+      {
+        "supplier": "테스트 농장",
+        "item": "후추 100g 병",
+        "qty": "2",
+        "quantityUnit": "pack",
+        "unitPrice": "3000",
+        "tax": "600",
+        "total": "6600"
+      }
+    ],
+    "group": "TUNING_SYNTHETIC"
+  }
+]

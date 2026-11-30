@@ -29,7 +29,7 @@
    if(!values.length)values.push(p.mode==='none'?'본인 확인: 알레르기 없음':'알레르기 정보 확인 필요');
    values.forEach(value=>{const chip=document.createElement('span');chip.textContent=value;chips.append(chip);});
    const description=document.createElement('p');description.textContent=A.summary(p);
-   const note=document.createElement('p');note.className='fa-note';note.textContent='관리항목과 함께 식품 선택에 반영합니다. 같은 탭의 임시 조건이며 MyPage 계정 저장은 후속 단계입니다.';
+   const note=document.createElement('p');note.className='fa-note';note.textContent=document.getElementById('food-conditions')?'관리항목과 함께 식품 선택에 반영합니다. 계정 저장 여부는 위의 내 식사 개인조건에서 확인하고 저장하세요.':'관리항목과 함께 식품 선택에 반영합니다. 같은 탭의 임시 조건이며 MyPage 계정 저장은 후속 단계입니다.';
    card.append(title,chips,description,note);placeCare();
   }
   function placeCare(){

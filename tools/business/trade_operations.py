@@ -6,7 +6,7 @@ import base64
 import trade_quotes
 import trade_payments
 from datetime import date, datetime, timezone, timedelta
-from trade_common import code, require, num, field, day, first, rows, move
+from trade_common import code, require, num, field, day, first, rows, move, disclosure, nutrient
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS business_schema(version INTEGER PRIMARY KEY);
@@ -69,12 +69,18 @@ def order_sku(db, order):
 
 
 def orders(db, org):
-    return rows(db,'''SELECT o.*,t.name,t.origin,t.unit,t.pack,t.shipping,t.region,t.due_day,t.tax_note,t.created,t.updated,t.receipt_closed,t.min_packs,t.lead_days,
+    result=rows(db,'''SELECT o.*,t.name,t.origin,t.unit,t.pack,t.shipping,t.region,t.due_day,t.tax_note,t.created,t.updated,t.receipt_closed,t.min_packs,t.lead_days,
         (SELECT p.state FROM pg_payment p WHERE p.ord=o.id ORDER BY p.created DESC LIMIT 1) pg_state,
         (SELECT p.refunded FROM pg_payment p WHERE p.ord=o.id ORDER BY p.created DESC LIMIT 1) pg_refunded,
+        (SELECT COALESCE(sum(x.qty),0) FROM shipment x WHERE x.ord=o.id) shipped,
         b.name buyerName,v.name sellerName,EXISTS(SELECT 1 FROM erp e WHERE e.record=o.id) erp_verified FROM orders o JOIN order_terms t ON t.id=o.id
         JOIN org b ON b.id=o.buyer JOIN org v ON v.id=o.seller
         WHERE o.buyer=? OR o.seller=? ORDER BY t.created DESC''',(org,org))
+    import trade_checkout
+    for order in result:
+        order['checkout_funding']=trade_checkout.summary(db,order['id'])
+        order['installment']=bool(db.execute('SELECT 1 FROM payment_plan WHERE ord=?',(order['id'],)).fetchone())
+    return result
 
 
 def notifications(db, member, org):
@@ -102,7 +108,11 @@ def dashboard(db, member, org):
         '보험':rows(db,'SELECT * FROM policy WHERE org=?',(org,)),
         '거래처':rows(db,'SELECT p.*,o.name FROM partner p JOIN org o ON o.id=p.partner WHERE owner=?',(org,)),
         '견적요청':rows(db,'SELECT * FROM rfq WHERE buyer=? OR seller=? ORDER BY created DESC',(org,org)),
-        '변경요청':rows(db,'SELECT c.* FROM claim c JOIN orders o ON o.id=c.ord WHERE o.buyer=? OR o.seller=? ORDER BY c.created DESC',(org,org)),
+        '변경요청':rows(db,'''SELECT c.*,d.due_day AS resolution_due,x.completed_at
+            FROM claim c JOIN orders o ON o.id=c.ord
+            LEFT JOIN claim_deadline d ON d.claim_id=c.id
+            LEFT JOIN claim_completion x ON x.claim_id=c.id
+            WHERE o.buyer=? OR o.seller=? ORDER BY c.created DESC''',(org,org)),
         **notifications(db,member,org)}
 
 
@@ -152,7 +162,7 @@ def operation(db, member, org, role, op, d, create_order):
         s=first(db,'SELECT * FROM sku WHERE id=? AND seller=?',(sid,org))
         require(field(d,'unit')==s['unit'] and num(d,'pack')==s['pack'],'포장 규격 변경은 새 SKU로 등록하세요. 기존 재고 단위가 연결돼 있습니다.')
         db.execute('UPDATE sku SET name=?,origin=?,price=?,barcode=?,allergens=?,protein=?,sodium=? WHERE id=?',
-            (field(d,'name'),field(d,'origin'),num(d,'price'),optional(d,'barcode',200),field(d,'allergens'),num(d,'protein',0),num(d,'sodium',0),sid))
+            (field(d,'name'),disclosure(d,'origin'),num(d,'price'),optional(d,'barcode',200),disclosure(d,'allergens'),nutrient(d,'protein'),nutrient(d,'sodium'),sid))
         set_catalog_terms(db,sid,d)
     elif op=='rfq':
         allow('BUY');seller=field(d,'seller')
@@ -186,20 +196,26 @@ def operation(db, member, org, role, op, d, create_order):
         db.execute('UPDATE orders SET qty=? WHERE id=?',(packs*s['pack'],o['id']))
         notify(db,o['seller'],o['id'],'승인 대기 발주 수량이 변경됐습니다.')
     elif op=='requestChange':
+        require(not db.execute("SELECT 1 FROM payout p JOIN settlement_statement s ON s.id=p.statement WHERE s.ord=? AND p.state IN ('QUEUED','DISPATCHING','REVIEW','CHECKING','REQUESTED','IN_PROGRESS')", (field(d,'id'),)).fetchone(), '지급대행 처리 결과를 먼저 대조한 뒤 거래를 조정하세요.')
         allow('BUY')
-        o=first(db,"SELECT * FROM orders WHERE id=? AND buyer=? AND state NOT IN ('SETTLED','CANCELLED')",(field(d,'id'),org))
+        o=first(db,"SELECT * FROM orders WHERE id=? AND buyer=? AND state<>'CANCELLED'",(field(d,'id'),org))
         trade_payments.guard(db,o['id'],'requestChange')
         kind=field(d,'kind');require(kind in ('CHANGE','CANCEL','SHORTAGE','DAMAGE','RETURN'),'요청 종류를 확인하세요.')
         require(not db.execute("SELECT 1 FROM claim WHERE ord=? AND state='OPEN'",(o['id'],)).fetchone(),'기존 요청을 먼저 처리하세요.')
         qty=num(d,'qty',0) if d.get('qty') else 0
         packs=num(d,'packs',0) if d.get('packs') else 0
         if kind=='CHANGE':require(o['state']=='APPROVED' and packs>0,'결제 전 승인 발주만 수량 변경을 요청할 수 있습니다.')
-        if kind=='CANCEL':require(o['state'] in ('REQUESTED','APPROVED','PAID'),'출고 후에는 반품을 요청하세요.')
-        if kind=='SHORTAGE':require(o['state']=='PARTIAL' and qty==o['qty']-o['received'],'미입고 수량을 정확히 입력하세요.')
-        if kind in ('RETURN','DAMAGE'):require(o['state'] in ('PARTIAL','RECEIVED') and 0<qty<=o['received'],'검수한 수량 이내로 입력하세요.')
+        if kind=='CANCEL':require(o['state'] in ('REQUESTED','APPROVED','DEPOSIT_PAID','PAID'),'출고 후에는 반품을 요청하세요.')
+        if kind=='SHORTAGE':require(o['state'] in ('PARTIAL','PARTIAL_SHIPPED') and qty==o['qty']-o['received'],'미입고 수량을 정확히 입력하세요.')
+        if kind in ('RETURN','DAMAGE'):require(o['state'] in ('PARTIAL','PARTIAL_SHIPPED','RECEIVED','SETTLED') and 0<qty<=o['received'],'검수한 수량 이내로 입력하세요.')
         key=code('CLM')
         db.execute('INSERT INTO claim(id,ord,requester,kind,qty,packs,reason,state,created) VALUES(?,?,?,?,?,?,?,\'OPEN\',?)',
             (key,o['id'],org,kind,qty,packs,field(d,'reason'),now()))
+        if d.get('resolutionDue'):
+            deadline=day(d,'resolutionDue')
+            require(kind in ('SHORTAGE','RETURN','DAMAGE') and deadline>=now()[:10],
+                    '부족·반품·파손 요청의 처리 기한을 확인하세요.')
+            db.execute('INSERT INTO claim_deadline VALUES(?,?)',(key,deadline))
         notify(db,o['seller'],o['id'],'구매자가 변경·취소 또는 검수 문제 처리를 요청했습니다.')
         return {'id':key}
     elif op=='resolveClaim':
@@ -210,7 +226,7 @@ def operation(db, member, org, role, op, d, create_order):
         resolution=field(d,'resolution')
         if decision=='ACCEPT':
             if c['kind']=='CANCEL':
-                require(o['state'] in ('REQUESTED','APPROVED','PAID'),'현재 주문 단계에서는 취소할 수 없습니다.')
+                require(o['state'] in ('REQUESTED','APPROVED','DEPOSIT_PAID','PAID'),'현재 주문 단계에서는 취소할 수 없습니다.')
                 is_pg=trade_payments.guard(db,o['id'],'resolveClaim')
                 if is_pg:
                     notify(db,o['buyer'],o['id'],'취소 합의가 완료됐습니다. PG 전액 취소를 진행하세요.')
@@ -225,6 +241,17 @@ def operation(db, member, org, role, op, d, create_order):
                 db.execute("UPDATE orders SET qty=?,state='APPROVED' WHERE id=?",(c['packs']*s['pack'],o['id']))
             elif c['kind']=='SHORTAGE':
                 require(c['qty']==o['qty']-o['received'],'미입고 수량이 변경됐습니다.')
+                remaining_by_lot={}
+                for r in rows(db,"SELECT * FROM movement WHERE ref=? AND reason='예약'",(o['id'],)):
+                    if r['lot'] not in remaining_by_lot:
+                        reserved=-first(db,"SELECT COALESCE(sum(qty),0) FROM movement WHERE ref=? AND lot=? AND reason IN ('예약','통합 PG 예약 해제')",(o['id'],r['lot']))[0]
+                        shipped=first(db,'SELECT COALESCE(sum(qty),0) FROM shipment WHERE ord=? AND lot=?',(o['id'],r['lot']))[0]
+                        released=first(db,"SELECT COALESCE(sum(qty),0) FROM movement WHERE ref=? AND lot=? AND reason='미출고 예약 해제'",(o['id'],r['lot']))[0]
+                        remaining_by_lot[r['lot']]=max(0,reserved-shipped-released)
+                    remaining=min(-r['qty'],remaining_by_lot[r['lot']])
+                    if remaining>0:
+                        move(db,o['seller'],r['place'],r['lot'],remaining,'미출고 예약 해제',o['id'])
+                        remaining_by_lot[r['lot']]-=remaining
                 db.execute('UPDATE order_terms SET receipt_closed=1 WHERE id=?',(o['id'],))
             else:
                 require(c['qty']<=o['received'],'반품 수량을 확인하세요.')
@@ -246,6 +273,8 @@ def operation(db, member, org, role, op, d, create_order):
                 db.execute("UPDATE orders SET received=?,billed=?,doc=NULL,state='PARTIAL' WHERE id=?",(accepted,0 if accepted==0 else None,o['id']))
                 db.execute('UPDATE order_terms SET receipt_closed=1 WHERE id=?',(o['id'],))
         db.execute('UPDATE claim SET state=?,resolution=? WHERE id=?',(decision,resolution,c['id']))
+        if decision=='ACCEPT' and c['kind'] in ('SHORTAGE','RETURN','DAMAGE'):
+            db.execute('INSERT INTO claim_completion VALUES(?,?)',(c['id'],now()))
         notify(db,o['buyer'],o['id'],'변경·검수 문제 요청의 처리 결과가 등록됐습니다.')
     elif op=='budget':
         allow('BUY','FINANCE');start,end=day(d,'start'),day(d,'end');require(start<=end,'기간을 확인하세요.')
@@ -259,6 +288,7 @@ def operation(db, member, org, role, op, d, create_order):
         except ImportError:
             raise ValueError('엑셀 내보내기 준비가 필요합니다. 서버의 tools/business/requirements.txt를 설치하세요.') from None
         workbook=Workbook()
+        from business_excel import decorate
         for index,(title,records) in enumerate((('기간 합계',result['집계']),('거래처 상품별',result['거래처·상품별']),('거래 상세',result['내역']),('기간 예산',[result['예산']]))):
             sheet=workbook.active if index==0 else workbook.create_sheet()
             sheet.title=title
@@ -266,16 +296,7 @@ def operation(db, member, org, role, op, d, create_order):
             sheet.append(columns)
             for row in records:
                 sheet.append([row.get(k) for k in columns])
-            for cell in sheet[1]:
-                cell.font=Font(bold=True,color='FFFFFF');cell.fill=PatternFill('solid',fgColor='146D51')
-            for row in sheet.iter_rows(min_row=2):
-                for cell in row:
-                    if isinstance(cell.value,str):cell.data_type='s'
-                    elif isinstance(cell.value,(int,float)):cell.number_format='#,##0'
-            sheet.freeze_panes='A2';sheet.auto_filter.ref=sheet.dimensions
-            for column in sheet.columns:
-                letter=column[0].column_letter
-                sheet.column_dimensions[letter].width=min(45,max(14,max(len(str(c.value or '')) for c in column)*1.6))
+            decorate(sheet)
         output=io.BytesIO();workbook.save(output)
         return {'content':base64.b64encode(output.getvalue()).decode(),'filename':'SmartNF_거래실적_'+d['start']+'_'+d['end']+'.xlsx'}
     else:
@@ -298,19 +319,26 @@ def report(db,org,d):
         gross=o['qty']*o['price']//o['pack']+o['shipping']
         checked=(o['received']*o['price']+o['pack']//2)//o['pack']+(o['shipping'] if o['received'] else 0)
         ledger=rows(db,'SELECT kind,amount FROM ledger WHERE ord=?',(o['id'],))
-        settled=sum(r['amount'] for r in ledger if r['kind'] in ('모의 지급','중개 수수료'))
+        settled=sum(r['amount'] for r in ledger if r['kind'] in ('모의 지급','중개 수수료','정산 비용'))
+        net_paid=sum(r['amount'] for r in ledger if r['kind'] in ('모의 결제','모의 환불','부족분 모의 환불','PG 테스트 결제','PG 테스트 환불'))
+        latest=db.execute('SELECT payable,gross FROM settlement_statement WHERE ord=? ORDER BY revision DESC LIMIT 1',(o['id'],)).fetchone()
+        if latest:settled=latest['gross']
+        real_pg=any(r['kind']=='PG 테스트 결제' for r in ledger)
+        paid_out=first(db,"SELECT COALESCE(sum(p.amount),0) FROM payout p JOIN settlement_statement s ON s.id=p.statement WHERE s.ord=? AND p.state='COMPLETED'",(o['id'],))[0]
         items.append({'주문번호':o['id'],'구분':'구매' if direction=='BUY' else '판매','등록일':o['created'][:10],
             '거래처':o['sellerName'] if direction=='BUY' else o['buyerName'],'상품':o['name'],'거래처번호':partner,'상품번호':o['sku'],
             '주문수량':o['qty'],'검수수량':o['received'],'단위':o['unit'],'상태':o['state'],
             '주문금액':0 if cancelled else gross,'검수금액':0 if cancelled else checked,'정산금액':settled,
             'PG정산예정금액':sum(r['amount'] for r in ledger if r['kind']=='PG 정산 예정'),
             '수수료':sum(r['amount'] for r in ledger if r['kind'] in ('중개 수수료','PG 테스트 수수료')),
-            '순결제금액':sum(r['amount'] for r in ledger if r['kind'] in ('모의 결제','모의 환불','부족분 모의 환불','PG 테스트 결제','PG 테스트 환불'))})
+            '순결제금액':net_paid,'주문미결제금액':0 if cancelled else max(0,(latest['gross'] if latest else gross)-net_paid),
+            '공급자지급완료금액':paid_out,'공급자미지급예정금액':max(0,latest[0]-paid_out) if latest and real_pg else 0,
+            '지급회수협의금액':max(0,paid_out-latest[0]) if latest else 0})
     summaries=[]
     for label in ('구매','판매'):
         subset=[i for i in items if i['구분']==label]
         summaries.append({'구분':label,'주문건수':len(subset),'취소건수':sum(i['상태']=='CANCELLED' for i in subset),
-            **{k:sum(i[k] for i in subset) for k in ('주문금액','검수금액','정산금액','PG정산예정금액','수수료','순결제금액')}})
+            **{k:sum(i[k] for i in subset) for k in ('주문금액','검수금액','정산금액','PG정산예정금액','수수료','순결제금액','주문미결제금액','공급자지급완료금액','공급자미지급예정금액','지급회수협의금액')}})
     period_spent=sum((o['received']*o['price']+o['pack']//2)//o['pack']+(o['shipping'] if o['received'] else 0)
         for o in orders(db,org) if o['buyer']==org and start<=o['created'][:10]<=end and o['state']!='CANCELLED')
     b=db.execute('SELECT amount FROM budget WHERE org=? AND start=? AND end=?',(org,start,end)).fetchone()
@@ -330,4 +358,4 @@ def report(db,org,d):
     for item in items:
         writer.writerow(["'"+str(item[k]) if isinstance(item[k],str) and item[k].lstrip().startswith(('=','+','-','@')) else item[k] for k in headers])
     return {'집계':summaries,'거래처·상품별':list(grouped.values()),'예산':budget_result,'내역':items,'csv':'\ufeff'+output.getvalue(),
-        '기준':'주문 등록일 기준 기간 집계 · 가격·규격·배송비는 주문 당시 값 · PG는 테스트 결제이며 공급자 정산 예정액·회계 이익은 별도'}
+        '기준':'주문 등록일 기준 기간 집계 · 가격·규격·배송비는 주문 당시 값 · 정산금액은 최신 명세의 검수 인정금액, 지급완료는 별도 외부 지급 기록 · PG는 테스트 환경 · 회계 이익과 별도'}

@@ -4,7 +4,7 @@ import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 
-@ControllerAdvice(assignableTypes=HealthPageController.class)
+@ControllerAdvice(assignableTypes={HealthPageController.class,HealthPrivacyActivityController.class,PeriodFeedbackController.class})
 public class HealthPageErrors {
     @ExceptionHandler(HealthException.class) String health(HealthException error,Model model,HttpServletResponse response){
         response.setStatus(error.status());model.addAttribute("title","건강 기록 이용 안내");model.addAttribute("description",error.getMessage());return "information";

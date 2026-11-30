@@ -1,0 +1,19 @@
+{
+  "mode": "OFFLINE_REGRESSION",
+  "realExternalConnections": false,
+  "python": {
+    "tests": 327,
+    "failures": [],
+    "errors": [],
+    "skipped": 0
+  },
+  "node": {
+    "executed": true,
+    "returncode": 0,
+    "tests": 84
+  },
+  "gradle": {
+    "requested": false,
+    "executed": false
+  }
+}

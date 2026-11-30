@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>건강정보 이용 기록 | SmartNF</title>
+  <link rel="stylesheet" href="/css/site.css"><link rel="stylesheet" href="/css/smart-services.css?v=297">
+  <link rel="stylesheet" href="/css/record-feedback.css?v=308">
+</head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<main id="main" class="container record-feedback">
+  <section th:replace="~{fragments/mypage-nav :: navigation}"></section>
+  <h1>건강정보 이용 기록</h1>
+  <p>최근 30건까지 건강정보 조회·저장과 저장 동의·철회 시각을 확인할 수 있습니다.</p>
+  <p th:if="${#lists.isEmpty(privacyEvents)}">표시할 이용 기록이 없습니다.</p>
+  <ul th:unless="${#lists.isEmpty(privacyEvents)}" class="privacy-activity">
+    <li th:each="event : ${privacyEvents}">
+      <strong th:text="${event.label}"></strong>
+      <span th:text="|${#temporals.format(event.time, 'yyyy-MM-dd HH:mm')} (한국시간)|"></span>
+    </li>
+  </ul>
+  <a class="feedback-link" href="/mypage/consent">건강정보 저장 안내 열기</a>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

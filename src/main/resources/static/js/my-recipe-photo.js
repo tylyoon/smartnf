@@ -12,11 +12,11 @@
                 headers: { "Content-Type": "application/json", [header]: token },
                 body: JSON.stringify({ name, discover: false })
             });
-            if (response.ok && response.status !== 204 && !response.redirected) {
-                return await response.json();
-            }
+            if (response.status === 204) return { message: window.SmartNFPhotoStatus(response) };
+            if (response.ok && !response.redirected) return { photo: await response.json() };
+            return { message: "참고 사진 조회 실패" };
         } catch {
-            // A saved recipe remains readable without its photo.
+            return { message: "참고 사진 조회 실패" };
         }
     }
 
@@ -24,8 +24,10 @@
         const name = image.dataset.dishName;
         const key = name.normalize("NFKC").replace(/\s+/g, "").replace(/[.!。]+$/, "");
         if (!requests.has(key)) requests.set(key, loadPhoto(name));
-        const photo = await requests.get(key);
-        if (!photo) return;
+        const { photo, message } = await requests.get(key);
+        const status = image.closest(".recipe-saved").querySelector("[data-recipe-photo-status]");
+        const show = text => { status.textContent = text; status.hidden = false; };
+        if (!photo) { show(message); return; }
 
         const credit = image.closest(".recipe-saved").querySelector("[data-recipe-photo-credit]");
         const source = credit.querySelector("[data-recipe-photo-source]");
@@ -38,9 +40,14 @@
             image.hidden = false;
             credit.hidden = false;
         }, { once: true });
+        image.addEventListener("error", () => show("참고 사진 로드 실패"), { once: true });
         image.src = photo.image;
     }
 
+    if (!("IntersectionObserver" in window)) {
+        images.forEach(showPhoto);
+        return;
+    }
     const observer = new IntersectionObserver(entries => {
         for (const entry of entries) {
             if (!entry.isIntersecting) continue;

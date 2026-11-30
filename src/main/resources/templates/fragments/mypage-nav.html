@@ -1,0 +1,7 @@
+<!DOCTYPE html><html lang="ko" xmlns:th="http://www.thymeleaf.org"><body>
+<section class="smart-personal-nav" th:fragment="navigation" aria-label="MyPage 통합 메뉴">
+  <div class="smart-nav-heading"><a href="/mypage">나의 MyPage</a><span>건강·레시피·식단·기록을 이어가세요.</span></div>
+  <nav aria-label="개인 서비스 메뉴"><a th:each="item : ${smartMyPageLinks}" th:href="${item.href()}" th:text="${item.label()}" th:attr="data-smart-page=${item.id()}"></a></nav>
+  <p class="smart-nav-hint">레시피는 MyRecipe에 보관하고, 날짜별 식단은 식단 계획에서 확인하세요. <a href="/preview/recipes/simulator">식단 구성하기</a> · <a href="/preview/recipes/offers">재료·가격 비교</a></p>
+</section>
+</body></html>

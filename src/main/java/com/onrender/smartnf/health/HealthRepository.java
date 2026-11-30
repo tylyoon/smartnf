@@ -1,5 +1,9 @@
 package com.onrender.smartnf.health;
 
+import com.onrender.smartnf.privacy.PrivatePayloadCodec;
+import tools.jackson.core.type.TypeReference;
+import tools.jackson.databind.json.JsonMapper;
+import org.springframework.beans.factory.annotation.Autowired;
 import java.sql.*;
 import java.time.*;
 import java.math.BigDecimal;
@@ -12,11 +16,22 @@ import static com.onrender.smartnf.health.HealthModels.*;
 @Repository
 public class HealthRepository {
     private final JdbcTemplate jdbc;
-    public HealthRepository(JdbcTemplate jdbc){this.jdbc=jdbc;}
+    private final PrivatePayloadCodec protection;
+    private final JsonMapper json=JsonMapper.builder().build();
+    private static final TypeReference<LinkedHashMap<String,List<String>>> PROFILE_FIELDS = new TypeReference<>() {};
+
+    public HealthRepository(JdbcTemplate jdbc){this(jdbc,new PrivatePayloadCodec("",""));}
+    @Autowired
+    public HealthRepository(JdbcTemplate jdbc, PrivatePayloadCodec protection){this.jdbc=jdbc;this.protection=protection;}
+
+    private static String profileIdentity(long member,String request){return "health-profile:"+member+":"+request;}
+
     void lockMember(long member){
         var states=jdbc.queryForList("SELECT status FROM members WHERE id=? FOR UPDATE",String.class,member);
         if(states.size()!=1||!states.get(0).equals("ACTIVE"))throw new HealthException(403,"현재 회원 상태로는 이용할 수 없습니다.");
     }
+    void privacyEvent(long member,HealthPrivacyActivity.Kind kind){HealthPrivacyActivity.record(jdbc,member,kind);}
+    void clearPrivacyActivity(long member){jdbc.update("DELETE FROM member_privacy_events WHERE member_id=?",member);}
     long document(){
         var rows=jdbc.queryForList("SELECT id FROM consent_documents WHERE consent_type='HEALTH_DATA' AND version=? AND effective_at<=CURRENT_TIMESTAMP",Long.class,HealthService.DOCUMENT_VERSION);
         if(rows.size()!=1)throw new HealthException(503,"건강정보 저장 안내를 준비 중입니다.");return rows.get(0);
@@ -35,12 +50,20 @@ public class HealthRepository {
     Stored priorCare(long member,UUID request){return prior("member_care_sets",member,request);}
     private Stored prior(String table,long member,UUID request){return jdbc.query("SELECT id,body_hash FROM "+table+" WHERE member_id=? AND request_id=?",(rs,row)->new Stored(rs.getLong(1),rs.getString(2)),member,request.toString()).stream().findFirst().orElse(null);}
     List<HistoryRow> history(long member,int page){return jdbc.query("SELECT id,created_at FROM health_profile_versions WHERE member_id=? ORDER BY id DESC LIMIT 20 OFFSET ?",(rs,row)->new HistoryRow(rs.getLong(1),rs.getTimestamp(2).toLocalDateTime().toString()+"Z"),member,page*20);}
+    private record ProfileRow(Profile profile,boolean encrypted){}
     Profile profile(long member,long id){
         return jdbc.query("SELECT * FROM health_profile_versions WHERE member_id=? AND id=?",(rs,row)->{
+            String protectedFields=rs.getString("protected_fields");
+            if(protectedFields!=null){
+                var fields=json.readValue(protection.open(protectedFields,profileIdentity(member,rs.getString("request_id"))),PROFILE_FIELDS);
+                return new ProfileRow(new Profile(rs.getLong("id"),rs.getTimestamp("created_at").toLocalDateTime()+"Z",fields),true);
+            }
             var fields=new LinkedHashMap<String,List<String>>();
             for(String key:HealthFields.PROFILE){var d=HealthFields.ALL.get(key);String value=rs.getString(d.column());if(value!=null)fields.put(key,key.equals("goal")?decodeGoals(value):List.of(decode(d,value)));}
-            return new Profile(rs.getLong("id"),rs.getTimestamp("created_at").toLocalDateTime()+"Z",fields);
-        },member,id).stream().findFirst().map(profile->{
+            return new ProfileRow(new Profile(rs.getLong("id"),rs.getTimestamp("created_at").toLocalDateTime()+"Z",fields),false);
+        },member,id).stream().findFirst().map(stored->{
+            var profile=stored.profile();
+            if(stored.encrypted())return profile;
             var fields=profile.fields();
             jdbc.query("SELECT metric_code,metric_value FROM health_measurements WHERE profile_id=?",(org.springframework.jdbc.core.RowCallbackHandler)rs->fields.put(rs.getString(1),List.of(rs.getBigDecimal(2).stripTrailingZeros().toPlainString())),id);
             var selected=new ArrayList<String>();
@@ -57,6 +80,15 @@ public class HealthRepository {
     long insertProfile(long member,ProfileRequest request,Map<String,List<String>> fields,String hash){
         var columns=new ArrayList<>(List.of("member_id","schema_version","request_id","body_hash","consent_document_id","consent_event_id","created_at"));
         var values=new ArrayList<Object>(List.of(member,1,request.requestId().toString(),hash,document(),request.consentEventId(),now()));
+        if(protection.enabled()){
+            columns.add("protected_fields");
+            values.set(1,2);
+            values.add(protection.protect(json.writeValueAsString(fields),profileIdentity(member,request.requestId().toString())));
+            return insert("INSERT INTO health_profile_versions("+String.join(",",columns)+") VALUES ("+String.join(",",Collections.nCopies(values.size(),"?"))+")",values);
+        }
+        if(Boolean.TRUE.equals(jdbc.queryForObject("""
+            SELECT EXISTS(SELECT 1 FROM health_profile_versions WHERE member_id=? AND protected_fields IS NOT NULL)
+            """,Boolean.class,member)))throw PrivatePayloadCodec.unavailable();
         for(String key:HealthFields.PROFILE){var definition=HealthFields.ALL.get(key);columns.add(definition.column());values.add(key.equals("goal")?encodeGoals(fields.getOrDefault(key,List.of())):encode(definition,HealthValidation.value(fields,key)));}
         long id=insert("INSERT INTO health_profile_versions("+String.join(",",columns)+") VALUES ("+String.join(",",Collections.nCopies(values.size(),"?"))+")",values);
         for(String key:HealthFields.METRICS.keySet()){String value=HealthValidation.value(fields,key);if(!value.isEmpty())jdbc.update("INSERT INTO health_measurements(profile_id,metric_code,metric_value,unit_code) VALUES (?,?,?,?)",id,key,new BigDecimal(value),HealthFields.METRICS.get(key));}
@@ -89,6 +121,7 @@ public class HealthRepository {
         return id;
     }
     void erase(long member){
+        FoodConditionService.erase(jdbc,member);
         jdbc.update("DELETE FROM health_tracking_selection WHERE member_id=?",member);
         jdbc.update("DELETE FROM health_meal_ingredients WHERE day_id IN (SELECT id FROM health_meal_days WHERE member_id=?)",member);
         jdbc.update("DELETE FROM health_meal_items WHERE day_id IN (SELECT id FROM health_meal_days WHERE member_id=?)",member);

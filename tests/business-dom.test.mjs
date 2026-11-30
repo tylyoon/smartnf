@@ -49,7 +49,7 @@ const code=readFileSync(new URL('../src/main/resources/static/js/business-trade.
 const formatting=readFileSync(new URL('../src/main/resources/static/js/business-format.js',import.meta.url),'utf8').replace(/^export /gm,'');
 const settle=()=>new Promise(resolve=>setImmediate(resolve));
 
-async function boot({empty=false}={}) {
+async function boot({empty=false,search='',role='ADMIN'}={}) {
     const nodes={},timers=new Map(),sent=[];
     const get=(id,tag='div')=>nodes[id]??=new Node(tag);
     get('org','select');get('perspective','select').add(new Node('option','전체','ALL'));
@@ -60,7 +60,7 @@ async function boot({empty=false}={}) {
         if(n.tagName==='SELECT')n.add(new Node('option','전체',key==='side'?'ALL':''));
         report.append(n);
     }
-    const organizations=empty?[]:[{id:'SELLER',name:'농장',role:'ADMIN'}];
+    const organizations=empty?[]:[{id:'SELLER',name:'농장',role}];
     const state={organizations,dashboard:{
         업체:[{id:'SELLER',name:'농장'},{id:'BUYER',name:'급식소'}],
         상품:[{id:'SKU1',name:'양송이',seller:'SELLER',sellerName:'농장',unit:'g',pack:1000,price:9000,active:1,min_packs:1,shipping:0,tax_note:'세금 포함',origin:'국내',allergens:'미확인',protein:3,sodium:5}],
@@ -69,7 +69,7 @@ async function boot({empty=false}={}) {
     let seq=0;
     const ctx={
         console,Date,Intl,JSON,Map,Set,URL,URLSearchParams,Blob,accountKey:()=> 'fixture',sessionStorage:{getItem(){return null;},setItem(){}},
-        location:{pathname:'/preview/business'},crypto:{randomUUID:()=>String(++seq)},
+        location:{pathname:'/preview/business',search},crypto:{randomUUID:()=>String(++seq)},
         Option:class extends Node{constructor(title,value){super('option',title,String(value));}},
         FormData:class {constructor(form){this.items=form.querySelectorAll('[name]').filter(n=>!n.disabled).map(n=>[n.name,n.value]);} [Symbol.iterator](){return this.items[Symbol.iterator]();}values(){return this.items.map(i=>i[1]).values();}},
         document:{hidden:false,getElementById:get,createElement:tag=>new Node(tag),addEventListener(){}},
@@ -82,6 +82,10 @@ async function boot({empty=false}={}) {
             if(op==='dashboard')return structuredClone(state.dashboard);
             if(op==='list')return {documents:[]};
             if(state.fail){state.fail=false;throw Error('연결 실패');}
+            if(op==='warehouse'){
+                const item={id:'WH-NEW',org:payload.org,name:payload.name,zone:payload.zone};
+                state.dashboard.창고=[...(state.dashboard.창고||[]),item];return {id:item.id};
+            }
             return {처리:'완료'};
         }
     };
@@ -139,6 +143,61 @@ test('renamed consumption date and Korean quantity and state formatting are used
     assert.equal(h.run("value('shipping',0)"),'0원');
 });
 
+test('stock shortcut opens the form without submitting and hides purchase prices',async()=>{
+    const h=await boot({search:'?action=stock'});
+    assert.equal(h.nodes.action.value,'stock');h.input('sku','SKU1');h.input('qty','2000');
+    assert.equal(h.nodes['price-panel'].hidden,true);
+    assert.doesNotMatch(h.nodes['action-help'].textContent,/원|배송비|견적가/);
+    assert.match(h.nodes['action-help'].textContent,/1포장 = 1,000 g/);
+    assert.match(h.nodes.fields.textContent,/입고 수량 2,000 g · 2포장 분량/);
+    assert.match(h.nodes.fields.textContent,/등록된 창고가 없습니다/);
+    assert.equal(h.nodes.execute.disabled,true);
+    assert.equal(h.sent.some(r=>r.url.endsWith('/stock')||r.url.endsWith('/warehouse')),false);
+});
+
+test('creating a warehouse resumes the same stock draft and polling preserves it',async()=>{
+    const h=await boot();h.select('stock');h.input('sku','SKU1');h.input('producerLot','TEST-LOT');h.input('expires','2090-12-31');h.input('qty','2000');
+    h.nodes.fields.querySelector('[data-stock-guide]').querySelector('button').onclick();
+    assert.equal(h.nodes.action.value,'warehouse');assert.equal(h.nodes.execute.disabled,false);
+    h.input('name','새 창고');h.input('zone','냉장');
+    await h.nodes['trade-form'].onsubmit({preventDefault(){},currentTarget:h.nodes['trade-form']});
+    assert.equal(h.nodes.action.value,'stock');
+    for(const [key,value]of Object.entries({sku:'SKU1',producerLot:'TEST-LOT',expires:'2090-12-31',qty:'2000',place:'WH-NEW'}))assert.equal(h.nodes.fields.querySelector('[name='+key+']').value,value);
+    assert.equal(h.nodes.execute.disabled,false);assert.match(h.nodes.message.textContent,/창고를 등록했습니다/);
+    await h.poll();assert.equal(h.nodes.fields.querySelector('[name=qty]').value,'2000');assert.equal(h.nodes.fields.querySelector('[name=place]').value,'WH-NEW');
+    assert.equal(h.sent.filter(r=>r.url.endsWith('/warehouse')).length,1);assert.equal(h.sent.filter(r=>r.url.endsWith('/stock')).length,0);
+});
+
+test('warehouse failure preserves both drafts and reuses its request ID on retry',async()=>{
+    const h=await boot();h.select('stock');h.input('producerLot','KEEP');h.input('qty','1500');
+    h.nodes.fields.querySelector('[data-stock-guide]').querySelector('button').onclick();h.input('name','냉장고');h.input('zone','냉장');h.state.fail=true;
+    const event={preventDefault(){},currentTarget:h.nodes['trade-form']};await h.nodes['trade-form'].onsubmit(event);
+    assert.equal(h.nodes.action.value,'warehouse');assert.equal(h.nodes.fields.querySelector('[name=name]').value,'냉장고');
+    await h.nodes['trade-form'].onsubmit(event);assert.equal(h.nodes.action.value,'stock');assert.equal(h.nodes.fields.querySelector('[name=producerLot]').value,'KEEP');
+    const writes=h.sent.filter(r=>r.url.endsWith('/warehouse'));assert.equal(writes[0].payload.requestId,writes[1].payload.requestId);assert.equal(h.state.dashboard.창고.length,1);
+});
+
+test('cancelling warehouse setup restores the stock draft without a write',async()=>{
+    const h=await boot();h.select('stock');h.input('producerLot','KEEP');h.input('qty','300');
+    h.nodes.fields.querySelector('[data-stock-guide]').querySelector('button').onclick();h.input('name','취소할 이름');
+    h.run('busy=true');h.nodes.fields.querySelector('button').onclick();assert.equal(h.nodes.action.value,'warehouse');h.run('busy=false');
+    h.nodes.fields.querySelector('button').onclick();assert.equal(h.nodes.action.value,'stock');assert.equal(h.nodes.fields.querySelector('[name=qty]').value,'300');
+    assert.equal(h.nodes.execute.disabled,true);assert.equal(h.sent.some(r=>r.url.endsWith('/warehouse')),false);
+});
+
+test('changing organization clears the suspended stock draft',async()=>{
+    const h=await boot();h.state.organizations.push({id:'OTHER',name:'다른 업체',role:'ADMIN'});await h.poll();
+    h.select('stock');h.input('producerLot','PRIVATE-LOT');h.nodes.fields.querySelector('[data-stock-guide]').querySelector('button').onclick();
+    h.nodes.org.value='OTHER';await h.nodes.org.onchange();assert.equal(h.run('stockDraft'),null);
+    h.select('stock');assert.equal(h.nodes.fields.querySelector('[name=producerLot]').value,'');
+});
+
+test('stock shortcut respects roles and a URL cannot execute another action',async()=>{
+    const finance=await boot({role:'FINANCE',search:'?action=stock'});assert.notEqual(finance.nodes.action.value,'stock');
+    const other=await boot({search:'?action=deleteOrg'});assert.notEqual(other.nodes.action.value,'deleteOrg');
+    assert.equal(other.sent.some(r=>r.url.endsWith('/deleteOrg')),false);
+});
+
 test('mock-paid and received orders do not offer a new PG checkout',async()=>{
     const h=await boot();
     h.state.dashboard.거래=['PAID','PARTIAL','RECEIVED'].map((state,i)=>({id:'MOCK'+i,name:'모의 결제 상품',buyer:'SELLER',seller:'BUYER',buyerName:'농장',sellerName:'공급자',qty:2000,received:state==='PAID'?0:1000,pack:1000,unit:'g',price:9000,shipping:0,state,pg_state:null}));
@@ -174,6 +233,14 @@ test('released PG attempts allow retry or mock payment without a PG label',async
     assert.ok(!h.nodes.tasks.textContent.includes('PG 테스트 · 결제 완료'));
     h.state.dashboard.변경요청=[{id:'C1',ord:'RETRY',state:'OPEN'}];await h.poll();
     assert.equal(h.nodes.tasks.querySelectorAll('a').length,0);
+});
+
+test('released grouped checkout keeps its grouped route and removes the mock-payment bypass',async()=>{
+    const h=await boot();
+    h.run(`data['거래']=[{id:'GROUPED',name:'감자',buyer:'SELLER',seller:'BUYER',state:'APPROVED',qty:1000,pack:1000,unit:'g',price:9000,shipping:0,checkout_funding:{captured:0,pending:false}}];renderTasks();`);
+    assert.doesNotMatch(h.nodes.tasks.textContent,/모의 결제·재고 예약/);
+    const link=h.nodes.tasks.querySelector('a');assert.match(link.href,/mode=combined/);
+    assert.equal(h.run(`eligibleOrders('pay').length`),0);
 });
 
 test('quote price and total are prominent and replaced quotes cannot be selected',async()=>{
@@ -265,4 +332,15 @@ test('missing PG configuration is visible and creates no reservation',async()=>{
     assert.match(h.nodes['pg-status'].textContent,/키 설정 필요/);
     assert.equal(h.calls.some(c=>c.url.endsWith('/prepare')),false);
     assert.equal(h.nodes['pg-pay'].disabled,true);
+});
+
+test('catalog starts with core fields while unknown disclosures stay optional under additional information',async()=>{
+ const h=await boot();h.select('catalog');const extra=h.nodes.fields.querySelector('details');assert.ok(extra);assert.equal(extra.open,false);
+ for(const key of ['name','unit','pack','price','shipping'])assert.equal(h.nodes.fields.querySelector('[name='+key+']').required,true,key);
+ for(const key of ['origin','allergens','protein','sodium']){assert.equal(extra.querySelector('[name='+key+']').required,false,key);assert.equal(extra.querySelector('[name='+key+']').value,'');}
+ assert.match(h.nodes['action-help'].textContent,/미확인/);
+});
+test('switching from a known product to unknown nutrients clears old values rather than carrying them across',async()=>{
+ const h=await boot();h.state.dashboard.상품.push({...h.state.dashboard.상품[0],id:'SKU2',name:'두부 300g',protein:null,sodium:null});await h.run('refresh(true)');h.select('catalogEdit');const select=h.nodes.fields.querySelector('[name=sku]');
+ select.value='SKU1';h.nodes.fields.events.change({target:select});assert.equal(h.nodes.fields.querySelector('[name=protein]').value,'3');select.value='SKU2';h.nodes.fields.events.change({target:select});assert.equal(h.nodes.fields.querySelector('[name=protein]').value,'');assert.equal(h.nodes.fields.querySelector('[name=sodium]').value,'');
 });

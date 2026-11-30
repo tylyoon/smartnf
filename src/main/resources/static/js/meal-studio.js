@@ -1,3 +1,4 @@
+import './photo-status.js?v=307';
 import {additionRequest,additionCandidates} from './meal-additions.js?v=add236';
 import {prepareSingleMeal,createSingleMealRecommender} from './single-meal-gemini.js?v=edit235';
 import {generateGeminiPeriod,periodCriteria,createPeriodApi} from './gemini-period.js?v=add236';
@@ -5,15 +6,15 @@ import {snapshotPlate} from './plate-editor.js?v=edit235';
 import {mountShoppingSave} from './shopping-client.js?actions267';
 import {previousMonthDates,mapDates,compareMonths} from './month-comparison.js';
 import {monthWeeks,chooseMonthWeek,slotsInWeek} from './month-weeks.js';
-import {selectedMeals,shoppingItems,mergePeriodPlans,verifySavedDay} from './period-operations.js?actions267';
+import {selectedMeals,shoppingItems,mergePeriodPlans,verifySavedDay} from './period-operations.js?integrated307';
 import {renderGoalNutrition,assessNutrients} from './nutrient-goals.js?v=month219';
 import {POLICY_VERSION,SOURCES,COMBINATION_TYPES,combinationType} from './period-criteria.js?v=library223';
 import {planInput,toSimulationPlan,compareSavedWeek} from './simulator-plan-data.js?actions267';
-import {readStudioDraft,writeStudioDraft,loadMealTransfer,acknowledgeMealTransfer,recipeIdentity,clearStudioDraft} from './studio-draft.js';
+import {readStudioDraft,writeStudioDraft,loadMealTransfer,acknowledgeMealTransfer,recipeIdentity,clearStudioDraft} from './studio-draft.js?v=297';
 import {completeNutrition,automaticNutritionEnabled} from './nutrition-auto.js?v=clarity217';
 import { buildSlots, replaceSlot, slotParts, estimate, mergeOwnedPlans, slotKey } from './meal-plan-state.js';
 import { api, element, button, loadCatalog, parseRecipe, resolveIngredientMatches, foodPicker, readDraft, writeDraft,
-    totalFor, nutrients, format, accountKey, normalizeName } from './food-studio-core.js';
+    totalFor, nutrients, format, accountKey, normalizeName } from './food-studio-core.js?integrated307';
 const $ = id => document.getElementById(id);
 const labels = { breakfast: '아침', lunch: '점심', dinner: '저녁', snack: '간식' };
 const today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Seoul' }).format(new Date());
@@ -78,7 +79,7 @@ function renderCurrentMeal(){
  $('fs-meal-status').textContent=invalid?'분량이 비어 있는 재료가 있습니다. 요리 카드에서 확인해 주세요.':'현재 분량으로 영양값을 갱신했습니다. 자료가 부족하면 영양 계산으로 보완하세요.';
 }
 let mealSaveReceipt = null;
-function mealSaveFingerprint(){return JSON.stringify({date:$('fs-meal-date').value,meal:$('fs-meal-time').value,parts:selectedParts()});}
+function mealSaveFingerprint(){return JSON.stringify({date:$('fs-meal-date').value,meal:$('fs-meal-time').value,parts:selectedParts(),criteria:readPeriodCriteria()});}
 function mealSaveFeedback(state,message=''){
  const control=$('fs-save-meal'),status=$('fs-meal-save-feedback');
  control.disabled=state==='saving';control.setAttribute('aria-busy',String(state==='saving'));
@@ -226,7 +227,7 @@ function renderLibrary() {
     recipes.forEach((recipe, index) => {
         if(recipe.candidateExcluded)return;
         const card = element('article', undefined, 'fs-mini-card');
-        const imageBox = element('div', '사진 준비 중', 'fs-photo-placeholder');
+        const imageBox = element('div', '참고 사진 확인 중', 'fs-photo-placeholder');
         const photoCredit = element('div', '', 'fs-photo-credit');
         card.append(imageBox, photoCredit, element('h3', recipe.name), element('p',recipe.savedDish?'저장한 식단 구성 · 조리법 원문은 MyRecipe에서 확인':`${recipe.servings}인분 레시피 · 약 ${recipe.minutes || '—'}분`));
         card.append(button('한 끼에 담기', () => { active.set(`recipe:${index}`, 1); renderPlate(); markChanged(); }));
@@ -243,13 +244,21 @@ function renderLibrary() {
         if(catalogReady)recipe.portions.forEach(ingredient=>details.append(foodPicker(ingredient,catalog,markChanged)));
         else details.append(element('p','영양 자료를 확인하고 있습니다. 요리와 인분은 바로 조절할 수 있어요.'));
         card.append(details); root.append(card);
-        api('/api/recipes/commons-photo', { name: recipe.name, discover: true }).then(photo => {
-            if (!photo?.image || !trustedImage(photo.image) || !photo.source?.startsWith('https://')) return;
+        api('/api/recipes/commons-photo', { name: recipe.name, discover: true }, undefined, response => {
+            if (response.status === 204) imageBox.textContent = window.SmartNFPhotoStatus(response);
+        }).then(photo => {
+            if (!photo) {
+                if (imageBox.textContent === '참고 사진 확인 중') imageBox.textContent = '승인된 참고 사진 없음';
+                return;
+            }
+            if (!photo.image || !trustedImage(photo.image) || !photo.source?.startsWith('https://')) {
+                imageBox.textContent = '참고 사진 출처 확인 필요'; return;
+            }
             const image = element('img'); Object.assign(image, { src: photo.image, alt: `${recipe.name} 참고 사진`, loading: 'lazy', referrerPolicy: 'no-referrer' });
-            image.addEventListener('error', () => { imageBox.textContent = '사진 준비 중'; photoCredit.replaceChildren(); });
+            image.addEventListener('error', () => { imageBox.textContent = '참고 사진 로드 실패'; imageBox.classList.remove('fs-has-photo'); photoCredit.replaceChildren(); });
             const credit = element('a', `${photo.title || recipe.name} · ${photo.author} · ${photo.provider} · ${photo.license}`); credit.href = photo.source; credit.rel = 'noreferrer';
             imageBox.replaceChildren(image); photoCredit.append(credit); imageBox.classList.add('fs-has-photo');
-        }).catch(() => {});
+        }).catch(() => { imageBox.textContent = '참고 사진 조회 실패'; });
     });
     const excluded=recipes.map((r,index)=>({r,index})).filter(x=>x.r.candidateExcluded);
     if(excluded.length){const restore=element('details',undefined,'fs-excluded-candidates');restore.append(element('summary',`제외한 후보 ${excluded.length}개 · 다시 추가`));excluded.forEach(({r,index})=>restore.append(button(r.name+' 다시 추가',()=>{if(saving||pendingSave||building)return;r.candidateExcluded=false;renderLibrary();markChanged();})));root.append(restore);}
@@ -370,7 +379,33 @@ async function buildPeriod() {
     } catch (error) { status.textContent = error.message; }
     finally { periodMessages[kind]=status.textContent;building = false;lockSave(Boolean(pendingSave)); $('fs-build').disabled = false;$('fs-build').textContent=kind==='month'?'월간 식단 추천받기':'주간 식단 추천받기'; }
 }
-function toPlan(slot,parts){const plan=toSimulationPlan(slot,parts);if(slot.policy)plan.note+=' · '+slot.policy;return plan;}
+function toPlan(slot, parts) {
+    const plan = toSimulationPlan(slot, parts);
+    const input = readPeriodCriteria();
+    const criteria = {
+        ...periodCriteria(input), version: POLICY_VERSION, saveNotice: 'meal-criteria-save-307',
+        ageBand: input.general ? input.ageBand : '', sex: input.general ? input.sex : ''
+    };
+    const hasTargets = criteria.energy != null || criteria.sodium != null || Object.keys(criteria.personal).length > 0;
+    if (hasTargets && !criteria.targetSource) throw Error('직접 입력한 하루 목표의 출처를 선택해 주세요.');
+    const rounded = (value, min, max, label) => {
+        if (value == null) return null;
+        if (!Number.isFinite(value) || value < min || value > max) throw Error(label + ' 참고값의 입력 범위를 확인해 주세요.');
+        return Number(value.toFixed(3));
+    };
+    criteria.energy = rounded(criteria.energy, 500, 6000, '열량');
+    criteria.sodium = rounded(criteria.sodium, 100, 10000, '나트륨');
+    const limits = {carbohydrate:1500, protein:500, fat:500, saturated_fat:200, sugars:500, fiber:150};
+    criteria.personal = Object.fromEntries(Object.entries(criteria.personal).map(([key,value]) =>
+        [key, rounded(value, 0.1, limits[key], '영양소')]));
+    criteria.excluded = [...new Set(criteria.excluded)];
+    if (criteria.excluded.length > 30 || criteria.excluded.some(name => name.length > 40)) {
+        throw Error('제외 재료는 30개까지, 재료명은 40자 이내로 입력해 주세요.');
+    }
+    plan.simulation.criteria = criteria;
+    if (slot.policy) plan.note += ' · ' + slot.policy;
+    return plan;
+}
 function rememberPending() {
     sessionStorage.setItem('smartnf.food-studio.pending', JSON.stringify({ account: accountKey(), request: pendingSave }));
 }
@@ -386,7 +421,13 @@ function showSaveProblem(error,status){
   if(details){details.open=true;const fields=details.querySelectorAll('[data-amount-field]');const field=fields[error.ingredientIndex];status.append(button('해당 재료 분량 입력하기',()=>{details.open=true;field?.scrollIntoView?.({block:'center'});field?.focus();}));field?.focus();}
  }
 }
-function savedPlanLink(date){const a=element('a','저장한 날짜의 식단 확인 →');a.href='/mypage/plans?date='+encodeURIComponent(date);return a;}
+function savedPlanLink(date, meal) {
+    const query = new URLSearchParams({date});
+    if (meal) query.set('meal', meal);
+    const link = element('a', meal ? '저장한 ' + labels[meal] + ' 식단 확인 →' : '저장한 날짜의 식단 확인 →');
+    link.href = '/mypage/plans?' + query;
+    return link;
+}
 async function saveSlots(slots, status, feedback=()=>{}) {
     if (saving || building) return;
     if(!catalogReady){status.textContent='영양 자료를 불러오는 중입니다. 잠시 후 다시 눌러주세요.';feedback('error',status.textContent);return;}
@@ -401,14 +442,25 @@ async function saveSlots(slots, status, feedback=()=>{}) {
             const confirmed=await api('/api/me/health/plans/day?date='+request.date);verifySavedDay(confirmed,{...request,plans:request.plans||[]});
             savedSignatures.add(pendingSave.signature);
             sessionStorage.setItem('smartnf.food-studio.receipts', JSON.stringify({ account: accountKey(), created: Date.now(), signatures: [...savedSignatures] }));
+            const meal = pendingSave.meal;
             pendingSave = null;
             sessionStorage.removeItem('smartnf.food-studio.pending');
-            status.replaceChildren(element('span',`${request.date}의 저장 결과를 확인했습니다. 나머지 날짜가 있으면 식단 저장을 다시 눌러주세요. `),savedPlanLink(request.date));
+            status.replaceChildren(element('span',`${request.date}의 저장 결과를 확인했습니다. 나머지 날짜가 있으면 식단 저장을 다시 눌러주세요. `),savedPlanLink(request.date, meal));
             feedback('pending',request.date+'의 이전 저장 결과를 확인했습니다. 현재 구성을 저장하려면 다시 눌러주세요.');
             return;
         }
-        const consent = await api('/api/me/health/plans/consent');
-        if (!consent.agreed) throw new Error('MyPage의 식단 계획 저장 안내에 동의한 뒤 다시 저장해 주세요.');
+        const savingAccount = accountKey();
+        let consent = await api('/api/me/health/plans/consent');
+        if (captured !== revision || savingAccount !== accountKey()) throw new Error('계정 또는 식단 구성이 변경되었습니다. 다시 확인해 주세요.');
+        if (!consent.agreed) {
+            consent = await api('/api/me/health/plans/consent', {
+                documentVersion: consent.documentVersion,
+                decision: 'AGREED',
+                expectedEventId: consent.eventId
+            });
+        }
+        if (captured !== revision || savingAccount !== accountKey()) throw new Error('계정 또는 식단 구성이 변경되었습니다. 다시 확인해 주세요.');
+        if (!consent.agreed) throw new Error('식단 저장 안내 확인을 기록하지 못했습니다. 다시 저장해 주세요.');
         sessionStorage.setItem(`smartnf.nutrition-auto-consent.v2:${accountKey()}`,'yes');
         status.textContent='공공 영양 DB와 저장된 AI 자료를 확인하고 있습니다…';
         const inputs=slots.flatMap(({parts})=>parts.flatMap(part=>part.ingredients));
@@ -429,11 +481,11 @@ async function saveSlots(slots, status, feedback=()=>{}) {
             const signature = JSON.stringify({ date, plans: additions });
             // Always compare/update the owned slot, including a deliberate return to an earlier composition.
             const existing = await api('/api/me/health/plans/day?date=' + date);
-            if (captured !== revision) throw new Error('구성이 변경되었습니다. 다시 확인해 주세요.');
+            if (captured !== revision || savingAccount !== accountKey()) throw new Error('계정 또는 식단 구성이 변경되었습니다. 다시 확인해 주세요.');
             const body = { requestId: crypto.randomUUID(), date, expectedRevision: existing.revision,
                 consentEventId: consent.eventId, plans: mergePeriodPlans(existing.plans,additions,slots.filter(x=>x.slot.date===date).map(x=>x.slot.meal),planInput) };
             const url=body.plans.length?'/api/me/health/plans':'/api/me/health/plans/delete';
-            pendingSave = { body, signature, url };
+            pendingSave = { body, signature, url, meal: slots.length === 1 && additions.length ? slots[0].slot.meal : undefined };
             rememberPending();
             status.textContent = `${done}/${grouped.size}일 저장됨 · ${date} 저장 중`;
             await api(url, body);
@@ -445,7 +497,7 @@ async function saveSlots(slots, status, feedback=()=>{}) {
             done++;
         }
         if(view==='meal'&&slots.length===1)renderGoalNutrition($('fs-meal-charts'),estimate(slots[0].parts,catalog,Object.keys(nutrients)),readPeriodCriteria(),{wholeDay:false,title:'저장한 한 끼 · 하루 기준 대비'});
-        status.replaceChildren(element('span',`${done}일의 식단을 저장했습니다. `),savedPlanLink(slots[0].slot.date),element('span',' 확인 기간: '+slots[0].slot.date+' ~ '+slots.at(-1).slot.date));
+        status.replaceChildren(element('span',`${done}일의 식단을 저장했습니다. `),savedPlanLink(slots[0].slot.date, slots.length === 1 && slots[0].parts.length ? slots[0].slot.meal : undefined),element('span',' 확인 기간: '+slots[0].slot.date+' ~ '+slots.at(-1).slot.date));
         if(period.length)renderCalendar();
         changed = false;
         for(const id of ['fs-status','fs-period-status'])if($(id).textContent.includes('MyPage에는 아직 저장되지 않았습니다.'))$(id).textContent='선택한 범위의 식단을 MyPage에 저장했습니다. 저장 결과의 날짜 범위를 확인해 주세요.';
@@ -789,7 +841,7 @@ async function init(){
   }
   draftReady=true;renderLibrary();renderPlate();renderSides();
   const saved=persistStudio();
-  if(transfer&&saved){const changedCart=acknowledgeMealTransfer(transferId,transfer);const url=new URL(location.href);url.searchParams.delete('transfer');url.searchParams.delete('compose');history.replaceState(null,'',url.pathname+url.search);$('fs-status').textContent=changedCart?'요리는 초안에 옮겼습니다. 다른 화면에서 담은 목록이 변경되어 목록은 유지했습니다.':'담은 요리를 초안으로 옮겼습니다. 추천 화면의 담은 목록은 비웠습니다. MyRecipe는 유지됩니다.';}
+  if(transfer&&saved){const changedCart=acknowledgeMealTransfer(transferId,transfer);const url=new URL(location.href);url.searchParams.delete('transfer');url.searchParams.delete('compose');history.replaceState(null,'',url.pathname+url.search);$('fs-status').textContent=transfer.source==='myrecipe'?'MyRecipe의 저장된 내용을 초안으로 가져왔습니다. 날짜·끼니·인분을 확인한 뒤 저장하세요. 기존 보관함과 담은 목록은 유지됩니다.':changedCart?'요리는 초안에 옮겼습니다. 다른 화면에서 담은 목록이 변경되어 목록은 유지했습니다.':'담은 요리를 초안으로 옮겼습니다. 추천 화면의 담은 목록은 비웠습니다. MyRecipe는 유지됩니다.';}
   else $('fs-status').textContent=state?'보관한 초안을 불러왔습니다. 요리·인분·분량을 이어서 조절하세요.':'요리를 고르고 한 끼·주간·월간 식단을 구성해 보세요.';
   try{
    const receipts=JSON.parse(sessionStorage.getItem('smartnf.food-studio.receipts'));if(receipts?.account===accountKey()&&Date.now()-receipts.created<3600000&&Array.isArray(receipts.signatures))receipts.signatures.forEach(value=>savedSignatures.add(value));
@@ -802,4 +854,12 @@ async function init(){
 init();
 window.addEventListener('smartnf-auto-nutrition-changed',async()=>{if(!catalogReady)return;await completeNutrition(nutritionItems(),catalog);refreshLibraryEditors();markChanged();});
 
-for(const id of ['fs-criteria-general','fs-criteria-special','fs-criteria-bp','fs-criteria-fiber','fs-goal-energy','fs-goal-sodium','fs-goal-source','fs-criteria-excluded'])$(id).addEventListener('change',()=>{$('fs-status').textContent='추천 기준을 바꿨습니다. 추천받기를 누르면 메뉴 배치에 적용합니다. 목표 그래프는 현재 입력값으로 갱신합니다.';renderCurrentMeal();if(period.length)renderCalendar();});
+for (const id of ['fs-criteria-general','fs-criteria-special','fs-criteria-bp','fs-criteria-fiber',
+    'fs-goal-energy','fs-goal-sodium','fs-goal-source','fs-criteria-excluded','fs-reference-sex','fs-reference-age',
+    ...['carbohydrate','protein','fat','saturated_fat','sugars','fiber'].map(key => 'fs-personal-' + key)]) {
+    $(id).addEventListener('change', () => {
+        markChanged();
+        $('fs-status').textContent = '식단 기준을 바꿨습니다. 다음 저장에 이 기준을 함께 보관합니다. 메뉴 배치를 바꾸려면 다시 추천받으세요.';
+        if (period.length) renderCalendar();
+    });
+}

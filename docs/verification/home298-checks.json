@@ -1,0 +1,22 @@
+{
+  "release": 298,
+  "base": 297,
+  "rootCause": "Deferred CSRF token first accessed after long anonymous home response committed",
+  "fix": "Resolve HTML-request deferred CSRF token in ControllerAdvice before view output",
+  "javaMainCompile": "PASS",
+  "serverTests": {
+    "new": 4,
+    "prior": 13,
+    "passed": 17,
+    "failed": 0,
+    "skipped": 0
+  },
+  "regressionReproduced": true,
+  "anonymousLongHomeRender": "PASS",
+  "actualSecurityConfigAndAdvice": "PASS",
+  "csrfStillEnforced": true,
+  "browserVisual": "NOT_VERIFIED",
+  "userPcRecovery": "NOT_VERIFIED",
+  "schemaChanged": false,
+  "productionDataWritten": false
+}

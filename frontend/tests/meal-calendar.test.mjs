@@ -1,0 +1,5 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {monthDays,moveMonth,counts,iso} from '../src/meal-calendar-data.mjs';
+test('calendar month includes exactly real days with correct weekday alignment',()=>{const feb=monthDays('2024-02').filter(Boolean);assert.equal(feb.length,29);assert.equal(feb.at(-1),'2024-02-29');assert.equal(monthDays('2026-02').filter(Boolean).length,28);assert.equal(monthDays('2026-11')[0],'2026-11-01');});
+test('month navigation crosses year boundary and invalid month/date rejected',()=>{assert.equal(moveMonth('2026-12',1),'2027-01');assert.equal(moveMonth('2026-01',-1),'2025-12');assert.throws(()=>monthDays('2026-13'));assert.equal(iso('2026-02-30'),false);});
+test('meal badges count entries for the selected date without inferring skipped meals',()=>{const rows=[{date:'2026-11-02',meal:'breakfast'},{date:'2026-11-02',meal:'breakfast'},{date:'2026-11-01',meal:'lunch'}];assert.deepEqual(counts(rows,'2026-11-02'),{breakfast:2,lunch:0,dinner:0,snack:0});});

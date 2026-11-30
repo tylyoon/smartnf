@@ -29,3 +29,8 @@
 .purchase-card .purchase-confirm{min-height:44px;cursor:pointer;position:relative;flex-wrap:nowrap}
 .purchase-card .purchase-confirm span{min-width:0;overflow-wrap:anywhere}
 .purchase-card .purchase-fields{align-items:flex-start}
+
+.price-evidence { margin-block: .65rem; padding: .75rem; border: 1px solid #cfe1d8; border-radius: .6rem; overflow-wrap: anywhere; }
+.price-evidence summary { width: fit-content; min-height: 2.75rem; padding-block: .55rem; cursor: pointer; }
+.price-evidence summary:focus-visible { outline: 3px solid #146650; outline-offset: 2px; }
+.purchase-card { min-width: 0; overflow-wrap: anywhere; }

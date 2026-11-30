@@ -16,21 +16,21 @@ import static com.onrender.smartnf.member.AccountSecurityRules.*;
 public class AccountSettingsService {
  private final JdbcTemplate jdbc;private final PasswordEncoder encoder;private final AccountMail mail;private final HealthService health;
  public AccountSettingsService(JdbcTemplate jdbc,PasswordEncoder encoder,AccountMail mail,HealthService health){this.jdbc=jdbc;this.encoder=encoder;this.mail=mail;this.health=health;}
- public record Snapshot(String name,String email,List<String> providers,boolean mailReady){}
+ public record Snapshot(String name,String email,List<String> providers,boolean mailReady,boolean emailVerified){}
  public record Result(boolean ok,String message,boolean logout){
   static Result fail(String s){return new Result(false,s,false);}
   static Result success(String s,boolean logout){return new Result(true,s,logout);}
  }
- private record Credential(String email,String hash){}
+ private record Credential(String email,String hash,boolean verified){}
  private LocalDateTime now(){return LocalDateTime.now(ZoneOffset.UTC);}
  private void lock(long id,long version){
   var rows=jdbc.query("SELECT status,auth_version FROM members WHERE id=? FOR UPDATE",(rs,n)->rs.getString(1).equals("ACTIVE")&&rs.getLong(2)==version,id);
   if(rows.size()!=1||!rows.get(0))throw new HealthException(403,"다시 로그인해 주세요.");
  }
- private Credential credential(long id){return jdbc.query("SELECT login_email,password_hash FROM local_credentials WHERE member_id=?",(rs,n)->new Credential(rs.getString(1),rs.getString(2)),id).stream().findFirst().orElse(null);}
+ private Credential credential(long id){return jdbc.query("SELECT login_email,password_hash,email_verified_at FROM local_credentials WHERE member_id=?",(rs,n)->new Credential(rs.getString(1),rs.getString(2),rs.getTimestamp(3)!=null),id).stream().findFirst().orElse(null);}
  public Snapshot snapshot(long id,long version){
   lock(id,version);var c=credential(id);
-  return new Snapshot(jdbc.queryForObject("SELECT display_name FROM members WHERE id=?",String.class,id),c==null?null:c.email(),jdbc.queryForList("SELECT provider FROM social_accounts WHERE member_id=? ORDER BY provider",String.class,id),mail.ready());
+  return new Snapshot(jdbc.queryForObject("SELECT display_name FROM members WHERE id=?",String.class,id),c==null?null:c.email(),jdbc.queryForList("SELECT provider FROM social_accounts WHERE member_id=? ORDER BY provider",String.class,id),mail.ready(),c!=null&&c.verified());
  }
  // Failure counters are returned as normal results so the surrounding transaction commits them.
  private boolean verify(long id,Credential c,String password){
@@ -42,15 +42,20 @@ public class AccountSettingsService {
   boolean ok=c!=null&&password!=null&&password.length()<=64&&password.getBytes(StandardCharsets.UTF_8).length<=72&&encoder.matches(password,c.hash());
   jdbc.update("UPDATE member_account_security SET failed_count=?,window_start=? WHERE member_id=?",ok?0:count+1,start,id);return ok;
  }
+ boolean confirmLocalPassword(long id,long version,String password){
+  lock(id,version);var credential=credential(id);
+  return credential!=null&&verify(id,credential,password);
+ }
  private Result passwordError(){return Result.fail("본인 확인에 실패했습니다. 현재 비밀번호를 확인하세요. 15분 동안 5회 실패하면 해당 기간에는 계정 변경을 제한합니다.");}
 
- private void bump(long id){jdbc.update("UPDATE members SET auth_version=auth_version+1,updated_at=? WHERE id=?",now(),id);jdbc.update("DELETE FROM member_email_changes WHERE member_id=?",id);}
+ private void bump(long id){jdbc.update("UPDATE members SET auth_version=auth_version+1,updated_at=? WHERE id=?",now(),id);jdbc.update("DELETE FROM member_email_changes WHERE member_id=?",id);jdbc.update("DELETE FROM account_email_proofs WHERE member_id=?",id);}
  public Result password(long id,long version,String current,String next,String confirm){
   lock(id,version);var c=credential(id);if(c==null)return Result.fail("SNS 전용 계정의 비밀번호는 해당 SNS에서 관리합니다.");
   if(!verify(id,c,current))return passwordError();
   if(!validPassword(next)||!next.equals(confirm))return Result.fail("새 비밀번호는 12~64자·UTF-8 72바이트 이내이며 확인 값과 같아야 합니다.");
   if(encoder.matches(next,c.hash()))return Result.fail("현재 비밀번호와 다른 비밀번호를 입력하세요.");
   jdbc.update("UPDATE local_credentials SET password_hash=?,password_changed_at=? WHERE member_id=?",encoder.encode(next),now(),id);bump(id);
+  AccountProofService.record(jdbc,id,"PASSWORD_CHANGED");
   return Result.success("비밀번호를 변경했습니다. 다시 로그인해 주세요.",true);
  }
  public Result requestEmail(long id,long version,String password,String proposed){
@@ -78,7 +83,8 @@ public class AccountSettingsService {
   if(pending.version()!=version||!pending.expires().isAfter(now())||pending.failures()>=5){jdbc.update("DELETE FROM member_email_changes WHERE member_id=?",id);return Result.fail("확인 요청이 만료되었거나 시도 횟수를 초과했습니다. 다시 요청하세요.");}
   if(!matches(oldCode,pending.oldHash())||!matches(newCode,pending.newHash())){jdbc.update("UPDATE member_email_changes SET failed_count=failed_count+1 WHERE member_id=?",id);return Result.fail("두 확인 코드를 확인하세요. 코드 확인은 최대 5회 가능합니다.");}
   if(!jdbc.queryForList("SELECT member_id FROM local_credentials WHERE login_email=?",Long.class,pending.email()).isEmpty())return Result.fail("이 이메일로 변경할 수 없습니다. 다시 요청하세요.");
-  jdbc.update("UPDATE local_credentials SET login_email=? WHERE member_id=?",pending.email(),id);bump(id);
+  jdbc.update("UPDATE local_credentials SET login_email=?,email_verified_at=? WHERE member_id=?",pending.email(),now(),id);bump(id);
+  AccountProofService.record(jdbc,id,"EMAIL_CHANGED");
   return Result.success("로그인 이메일을 변경했습니다. 새 이메일로 다시 로그인해 주세요.",true);
  }
  public Result withdraw(long id,long version,String password,String confirmation,boolean accepted){
@@ -90,6 +96,7 @@ public class AccountSettingsService {
   health.eraseForAccountWithdrawal(id);
   jdbc.update("DELETE FROM food_plan_requests WHERE member_id=?",id);jdbc.update("DELETE FROM food_plan_days WHERE member_id=?",id);
   jdbc.update("DELETE FROM member_mypage_layouts WHERE member_id=?",id);bump(id);
+  jdbc.update("DELETE FROM account_security_events WHERE member_id=?",id);
   jdbc.update("DELETE FROM local_credentials WHERE member_id=?",id);
   jdbc.update("DELETE FROM social_accounts WHERE member_id=?",id);
   jdbc.update("DELETE FROM member_roles WHERE member_id=?",id);

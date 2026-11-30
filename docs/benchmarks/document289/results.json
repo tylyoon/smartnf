@@ -1,0 +1,2182 @@
+{
+  "date": "2026-11-20",
+  "liveRequests": 0,
+  "liveMeasured": false,
+  "localScope": "SYNTHETIC_LOCAL_ONLY",
+  "extractorSha256": "7c8c32b062ae1d138f1e72831c80d6b9ee81704201ba0348d4b0ae41eab64890",
+  "cases": [
+    {
+      "name": "new-grid.png",
+      "group": "FIRST_USE_SYNTHETIC",
+      "sha256": "916c4fc523a6d27ef646e2a9e50390643572a49aa43e9127a81db8df6d449fbf",
+      "before288": {
+        "matches": 0,
+        "fields": 21,
+        "missing": 3,
+        "extra": 0,
+        "errors": [
+          {
+            "row": 1,
+            "field": "supplier",
+            "expected": "푸른식자재",
+            "actual": ""
+          },
+          {
+            "row": 1,
+            "field": "item",
+            "expected": "감자 2kg",
+            "actual": ""
+          },
+          {
+            "row": 1,
+            "field": "qty",
+            "expected": "4",
+            "actual": ""
+          },
+          {
+            "row": 1,
+            "field": "quantityUnit",
+            "expected": "pack",
+            "actual": ""
+          },
+          {
+            "row": 1,
+            "field": "unitPrice",
+            "expected": "2500",
+            "actual": ""
+          },
+          {
+            "row": 1,
+            "field": "tax",
+            "expected": "0",
+            "actual": ""
+          },
+          {
+            "row": 1,
+            "field": "total",
+            "expected": "10000",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "supplier",
+            "expected": "푸른식자재",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "item",
+            "expected": "파프리카 500g",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "qty",
+            "expected": "3",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "quantityUnit",
+            "expected": "pack",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "unitPrice",
+            "expected": "1800",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "tax",
+            "expected": "540",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "total",
+            "expected": "5940",
+            "actual": ""
+          },
+          {
+            "row": 3,
+            "field": "supplier",
+            "expected": "푸른식자재",
+            "actual": ""
+          },
+          {
+            "row": 3,
+            "field": "item",
+            "expected": "두부 300g",
+            "actual": ""
+          },
+          {
+            "row": 3,
+            "field": "qty",
+            "expected": "2",
+            "actual": ""
+          },
+          {
+            "row": 3,
+            "field": "quantityUnit",
+            "expected": "pack",
+            "actual": ""
+          },
+          {
+            "row": 3,
+            "field": "unitPrice",
+            "expected": "2200",
+            "actual": ""
+          },
+          {
+            "row": 3,
+            "field": "tax",
+            "expected": "440",
+            "actual": ""
+          },
+          {
+            "row": 3,
+            "field": "total",
+            "expected": "4840",
+            "actual": ""
+          }
+        ],
+        "seconds": 0.533,
+        "summaryHits": 2,
+        "summaryFields": 4,
+        "declared": [
+          {
+            "kind": "subtotal",
+            "amount": "19800",
+            "currency": "KRW",
+            "evidence": "공 급 가 액 합계\t19,800 원",
+            "line": 4,
+            "page": 1,
+            "origin": "OCR",
+            "ambiguous": false
+          },
+          {
+            "kind": "tax",
+            "amount": "980",
+            "currency": "KRW",
+            "evidence": "별 도 세금 합계\t980 원",
+            "line": 5,
+            "page": 1,
+            "origin": "OCR",
+            "ambiguous": false
+          },
+          {
+            "kind": "shipping",
+            "amount": "",
+            "currency": "KRW",
+            "evidence": "배송비\t1,5002!",
+            "line": 6,
+            "page": 1,
+            "origin": "OCR",
+            "ambiguous": true
+          }
+        ],
+        "source": "SmartNF 289 새 양 식 ㆍ 가상 검증 문서\n공 급 업 체 : 푸 른 식자재\n금액 단위: 원 / 수량 단위: 포장\n공 급 가 액 합계\t19,800 원\n별 도 세금 합계\t980 원\n배송비\t1,5002!\n종 청구 합계\t22,280 원\n실제 거 래 ㆍ 청구 효력 없음 / 개 인 정보 미포함",
+        "tableRegions": 0
+      },
+      "after289": {
+        "matches": 0,
+        "fields": 21,
+        "missing": 3,
+        "extra": 0,
+        "errors": [
+          {
+            "row": 1,
+            "field": "supplier",
+            "expected": "푸른식자재",
+            "actual": ""
+          },
+          {
+            "row": 1,
+            "field": "item",
+            "expected": "감자 2kg",
+            "actual": ""
+          },
+          {
+            "row": 1,
+            "field": "qty",
+            "expected": "4",
+            "actual": ""
+          },
+          {
+            "row": 1,
+            "field": "quantityUnit",
+            "expected": "pack",
+            "actual": ""
+          },
+          {
+            "row": 1,
+            "field": "unitPrice",
+            "expected": "2500",
+            "actual": ""
+          },
+          {
+            "row": 1,
+            "field": "tax",
+            "expected": "0",
+            "actual": ""
+          },
+          {
+            "row": 1,
+            "field": "total",
+            "expected": "10000",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "supplier",
+            "expected": "푸른식자재",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "item",
+            "expected": "파프리카 500g",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "qty",
+            "expected": "3",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "quantityUnit",
+            "expected": "pack",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "unitPrice",
+            "expected": "1800",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "tax",
+            "expected": "540",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "total",
+            "expected": "5940",
+            "actual": ""
+          },
+          {
+            "row": 3,
+            "field": "supplier",
+            "expected": "푸른식자재",
+            "actual": ""
+          },
+          {
+            "row": 3,
+            "field": "item",
+            "expected": "두부 300g",
+            "actual": ""
+          },
+          {
+            "row": 3,
+            "field": "qty",
+            "expected": "2",
+            "actual": ""
+          },
+          {
+            "row": 3,
+            "field": "quantityUnit",
+            "expected": "pack",
+            "actual": ""
+          },
+          {
+            "row": 3,
+            "field": "unitPrice",
+            "expected": "2200",
+            "actual": ""
+          },
+          {
+            "row": 3,
+            "field": "tax",
+            "expected": "440",
+            "actual": ""
+          },
+          {
+            "row": 3,
+            "field": "total",
+            "expected": "4840",
+            "actual": ""
+          }
+        ],
+        "seconds": 0.663,
+        "summaryHits": 2,
+        "summaryFields": 4,
+        "declared": [
+          {
+            "kind": "subtotal",
+            "amount": "19800",
+            "currency": "KRW",
+            "evidence": "공 급 가 액 합계\t19,800 원",
+            "line": 4,
+            "page": 1,
+            "origin": "OCR",
+            "ambiguous": false
+          },
+          {
+            "kind": "tax",
+            "amount": "980",
+            "currency": "KRW",
+            "evidence": "별 도 세금 합계\t980 원",
+            "line": 5,
+            "page": 1,
+            "origin": "OCR",
+            "ambiguous": false
+          },
+          {
+            "kind": "shipping",
+            "amount": "",
+            "currency": "KRW",
+            "evidence": "배송비\t1,5002!",
+            "line": 6,
+            "page": 1,
+            "origin": "OCR",
+            "ambiguous": true
+          }
+        ],
+        "source": "SmartNF 289 새 양 식 ㆍ 가상 검증 문서\n공 급 업 체 : 푸 른 식자재\n금액 단위: 원 / 수량 단위: 포장\n공 급 가 액 합계\t19,800 원\n별 도 세금 합계\t980 원\n배송비\t1,5002!\n종 청구 합계\t22,280 원\n실제 거 래 ㆍ 청구 효력 없음 / 개 인 정보 미포함",
+        "tableRegions": 0
+      },
+      "vision": {
+        "state": "NOT_RUN_NO_KEY"
+      }
+    },
+    {
+      "name": "new-receipt.jpg",
+      "group": "FIRST_USE_SYNTHETIC",
+      "sha256": "4ad3ed401001014ec18ade24afb19358a957baf6f84e6449b8a9b7bbd2f8307a",
+      "before288": {
+        "matches": 0,
+        "fields": 21,
+        "missing": 3,
+        "extra": 0,
+        "errors": [
+          {
+            "row": 1,
+            "field": "supplier",
+            "expected": "푸른식자재",
+            "actual": ""
+          },
+          {
+            "row": 1,
+            "field": "item",
+            "expected": "감자 2kg",
+            "actual": ""
+          },
+          {
+            "row": 1,
+            "field": "qty",
+            "expected": "4",
+            "actual": ""
+          },
+          {
+            "row": 1,
+            "field": "quantityUnit",
+            "expected": "pack",
+            "actual": ""
+          },
+          {
+            "row": 1,
+            "field": "unitPrice",
+            "expected": "2500",
+            "actual": ""
+          },
+          {
+            "row": 1,
+            "field": "tax",
+            "expected": "0",
+            "actual": ""
+          },
+          {
+            "row": 1,
+            "field": "total",
+            "expected": "10000",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "supplier",
+            "expected": "푸른식자재",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "item",
+            "expected": "파프리카 500g",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "qty",
+            "expected": "3",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "quantityUnit",
+            "expected": "pack",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "unitPrice",
+            "expected": "1800",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "tax",
+            "expected": "540",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "total",
+            "expected": "5940",
+            "actual": ""
+          },
+          {
+            "row": 3,
+            "field": "supplier",
+            "expected": "푸른식자재",
+            "actual": ""
+          },
+          {
+            "row": 3,
+            "field": "item",
+            "expected": "두부 300g",
+            "actual": ""
+          },
+          {
+            "row": 3,
+            "field": "qty",
+            "expected": "2",
+            "actual": ""
+          },
+          {
+            "row": 3,
+            "field": "quantityUnit",
+            "expected": "pack",
+            "actual": ""
+          },
+          {
+            "row": 3,
+            "field": "unitPrice",
+            "expected": "2200",
+            "actual": ""
+          },
+          {
+            "row": 3,
+            "field": "tax",
+            "expected": "440",
+            "actual": ""
+          },
+          {
+            "row": 3,
+            "field": "total",
+            "expected": "4840",
+            "actual": ""
+          }
+        ],
+        "seconds": 0.988,
+        "summaryHits": 3,
+        "summaryFields": 4,
+        "declared": [
+          {
+            "kind": "subtotal",
+            "amount": "19800",
+            "currency": "KRW",
+            "evidence": "공 급 가 액 합계\t19,800 원",
+            "line": 10,
+            "page": 1,
+            "origin": "OCR",
+            "ambiguous": false
+          },
+          {
+            "kind": "tax",
+            "amount": "980",
+            "currency": "KRW",
+            "evidence": "별 도 세금 합계\t980 원",
+            "line": 11,
+            "page": 1,
+            "origin": "OCR",
+            "ambiguous": false
+          },
+          {
+            "kind": "shipping",
+            "amount": "1500",
+            "currency": "KRW",
+            "evidence": "배송비\t1,500 원",
+            "line": 12,
+            "page": 1,
+            "origin": "OCR",
+            "ambiguous": false
+          }
+        ],
+        "source": "SmartNF 289 새 양 식 ㆍ 가상 검증 문서\n공 급 업 체 : 푸 른 식자재\n금액 단위: 원 / 수량 단위: 포장\n감자 2kg\n4 포장 단가 2500 세금 합계 10000\n파프리카 500g\n3 포장 단가 1800 세금 540 합계 5940\n두부 300g\n2 포 장 단가 2200 세 금 440 합 계 4840\n공 급 가 액 합계\t19,800 원\n별 도 세금 합계\t980 원\n배송비\t1,500 원\n종 청구 합계\t22,280 원\n실제 거 래 ㆍ 청구 효력 없음 / 개 인 정보 미포함",
+        "tableRegions": 0
+      },
+      "after289": {
+        "matches": 0,
+        "fields": 21,
+        "missing": 3,
+        "extra": 0,
+        "errors": [
+          {
+            "row": 1,
+            "field": "supplier",
+            "expected": "푸른식자재",
+            "actual": ""
+          },
+          {
+            "row": 1,
+            "field": "item",
+            "expected": "감자 2kg",
+            "actual": ""
+          },
+          {
+            "row": 1,
+            "field": "qty",
+            "expected": "4",
+            "actual": ""
+          },
+          {
+            "row": 1,
+            "field": "quantityUnit",
+            "expected": "pack",
+            "actual": ""
+          },
+          {
+            "row": 1,
+            "field": "unitPrice",
+            "expected": "2500",
+            "actual": ""
+          },
+          {
+            "row": 1,
+            "field": "tax",
+            "expected": "0",
+            "actual": ""
+          },
+          {
+            "row": 1,
+            "field": "total",
+            "expected": "10000",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "supplier",
+            "expected": "푸른식자재",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "item",
+            "expected": "파프리카 500g",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "qty",
+            "expected": "3",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "quantityUnit",
+            "expected": "pack",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "unitPrice",
+            "expected": "1800",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "tax",
+            "expected": "540",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "total",
+            "expected": "5940",
+            "actual": ""
+          },
+          {
+            "row": 3,
+            "field": "supplier",
+            "expected": "푸른식자재",
+            "actual": ""
+          },
+          {
+            "row": 3,
+            "field": "item",
+            "expected": "두부 300g",
+            "actual": ""
+          },
+          {
+            "row": 3,
+            "field": "qty",
+            "expected": "2",
+            "actual": ""
+          },
+          {
+            "row": 3,
+            "field": "quantityUnit",
+            "expected": "pack",
+            "actual": ""
+          },
+          {
+            "row": 3,
+            "field": "unitPrice",
+            "expected": "2200",
+            "actual": ""
+          },
+          {
+            "row": 3,
+            "field": "tax",
+            "expected": "440",
+            "actual": ""
+          },
+          {
+            "row": 3,
+            "field": "total",
+            "expected": "4840",
+            "actual": ""
+          }
+        ],
+        "seconds": 1.109,
+        "summaryHits": 3,
+        "summaryFields": 4,
+        "declared": [
+          {
+            "kind": "subtotal",
+            "amount": "19800",
+            "currency": "KRW",
+            "evidence": "공 급 가 액 합계\t19,800 원",
+            "line": 10,
+            "page": 1,
+            "origin": "OCR",
+            "ambiguous": false
+          },
+          {
+            "kind": "tax",
+            "amount": "980",
+            "currency": "KRW",
+            "evidence": "별 도 세금 합계\t980 원",
+            "line": 11,
+            "page": 1,
+            "origin": "OCR",
+            "ambiguous": false
+          },
+          {
+            "kind": "shipping",
+            "amount": "1500",
+            "currency": "KRW",
+            "evidence": "배송비\t1,500 원",
+            "line": 12,
+            "page": 1,
+            "origin": "OCR",
+            "ambiguous": false
+          }
+        ],
+        "source": "SmartNF 289 새 양 식 ㆍ 가상 검증 문서\n공 급 업 체 : 푸 른 식자재\n금액 단위: 원 / 수량 단위: 포장\n감자 2kg\n4 포장 단가 2500 세금 합계 10000\n파프리카 500g\n3 포장 단가 1800 세금 540 합계 5940\n두부 300g\n2 포 장 단가 2200 세 금 440 합 계 4840\n공 급 가 액 합계\t19,800 원\n별 도 세금 합계\t980 원\n배송비\t1,500 원\n종 청구 합계\t22,280 원\n실제 거 래 ㆍ 청구 효력 없음 / 개 인 정보 미포함",
+        "tableRegions": 0
+      },
+      "vision": {
+        "state": "NOT_RUN_NO_KEY"
+      }
+    },
+    {
+      "name": "new-faint.png",
+      "group": "FIRST_USE_SYNTHETIC",
+      "sha256": "b2bba5b4c2d009a1e5e564631fd9c33957410dbb1ce610f1886dbfab0746d2d5",
+      "before288": {
+        "matches": 0,
+        "fields": 21,
+        "missing": 3,
+        "extra": 0,
+        "errors": [
+          {
+            "row": 1,
+            "field": "supplier",
+            "expected": "푸른식자재",
+            "actual": ""
+          },
+          {
+            "row": 1,
+            "field": "item",
+            "expected": "감자 2kg",
+            "actual": ""
+          },
+          {
+            "row": 1,
+            "field": "qty",
+            "expected": "4",
+            "actual": ""
+          },
+          {
+            "row": 1,
+            "field": "quantityUnit",
+            "expected": "pack",
+            "actual": ""
+          },
+          {
+            "row": 1,
+            "field": "unitPrice",
+            "expected": "2500",
+            "actual": ""
+          },
+          {
+            "row": 1,
+            "field": "tax",
+            "expected": "0",
+            "actual": ""
+          },
+          {
+            "row": 1,
+            "field": "total",
+            "expected": "10000",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "supplier",
+            "expected": "푸른식자재",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "item",
+            "expected": "파프리카 500g",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "qty",
+            "expected": "3",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "quantityUnit",
+            "expected": "pack",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "unitPrice",
+            "expected": "1800",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "tax",
+            "expected": "540",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "total",
+            "expected": "5940",
+            "actual": ""
+          },
+          {
+            "row": 3,
+            "field": "supplier",
+            "expected": "푸른식자재",
+            "actual": ""
+          },
+          {
+            "row": 3,
+            "field": "item",
+            "expected": "두부 300g",
+            "actual": ""
+          },
+          {
+            "row": 3,
+            "field": "qty",
+            "expected": "2",
+            "actual": ""
+          },
+          {
+            "row": 3,
+            "field": "quantityUnit",
+            "expected": "pack",
+            "actual": ""
+          },
+          {
+            "row": 3,
+            "field": "unitPrice",
+            "expected": "2200",
+            "actual": ""
+          },
+          {
+            "row": 3,
+            "field": "tax",
+            "expected": "440",
+            "actual": ""
+          },
+          {
+            "row": 3,
+            "field": "total",
+            "expected": "4840",
+            "actual": ""
+          }
+        ],
+        "seconds": 0.469,
+        "summaryHits": 1,
+        "summaryFields": 4,
+        "declared": [
+          {
+            "kind": "subtotal",
+            "amount": "",
+            "currency": "KRW",
+            "evidence": "공 급 가 액 합계\t19,8002",
+            "line": 4,
+            "page": 1,
+            "origin": "OCR",
+            "ambiguous": true
+          },
+          {
+            "kind": "tax",
+            "amount": "980",
+            "currency": "KRW",
+            "evidence": "별 도 세금 합계\t980 원",
+            "line": 5,
+            "page": 1,
+            "origin": "OCR",
+            "ambiguous": false
+          },
+          {
+            "kind": "shipping",
+            "amount": "",
+            "currency": "KRW",
+            "evidence": "배송비\t1,5002",
+            "line": 6,
+            "page": 1,
+            "origin": "OCR",
+            "ambiguous": true
+          }
+        ],
+        "source": "SmartNF 289 A 양 식 ㆍ 가상 검증 문서\n공 급 업 제 : 푸 른 식자재\n금액 단위: 원 / 수량 단위: 포장\n공 급 가 액 합계\t19,8002\n별 도 세금 합계\t980 원\n배송비\t1,5002\n종 청구 합계\t22,280 원\n실제 거 래 ㆍ 청구 효력 없음 / 개 인 정보 미포함",
+        "tableRegions": 0
+      },
+      "after289": {
+        "matches": 0,
+        "fields": 21,
+        "missing": 3,
+        "extra": 0,
+        "errors": [
+          {
+            "row": 1,
+            "field": "supplier",
+            "expected": "푸른식자재",
+            "actual": ""
+          },
+          {
+            "row": 1,
+            "field": "item",
+            "expected": "감자 2kg",
+            "actual": ""
+          },
+          {
+            "row": 1,
+            "field": "qty",
+            "expected": "4",
+            "actual": ""
+          },
+          {
+            "row": 1,
+            "field": "quantityUnit",
+            "expected": "pack",
+            "actual": ""
+          },
+          {
+            "row": 1,
+            "field": "unitPrice",
+            "expected": "2500",
+            "actual": ""
+          },
+          {
+            "row": 1,
+            "field": "tax",
+            "expected": "0",
+            "actual": ""
+          },
+          {
+            "row": 1,
+            "field": "total",
+            "expected": "10000",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "supplier",
+            "expected": "푸른식자재",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "item",
+            "expected": "파프리카 500g",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "qty",
+            "expected": "3",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "quantityUnit",
+            "expected": "pack",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "unitPrice",
+            "expected": "1800",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "tax",
+            "expected": "540",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "total",
+            "expected": "5940",
+            "actual": ""
+          },
+          {
+            "row": 3,
+            "field": "supplier",
+            "expected": "푸른식자재",
+            "actual": ""
+          },
+          {
+            "row": 3,
+            "field": "item",
+            "expected": "두부 300g",
+            "actual": ""
+          },
+          {
+            "row": 3,
+            "field": "qty",
+            "expected": "2",
+            "actual": ""
+          },
+          {
+            "row": 3,
+            "field": "quantityUnit",
+            "expected": "pack",
+            "actual": ""
+          },
+          {
+            "row": 3,
+            "field": "unitPrice",
+            "expected": "2200",
+            "actual": ""
+          },
+          {
+            "row": 3,
+            "field": "tax",
+            "expected": "440",
+            "actual": ""
+          },
+          {
+            "row": 3,
+            "field": "total",
+            "expected": "4840",
+            "actual": ""
+          }
+        ],
+        "seconds": 0.941,
+        "summaryHits": 3,
+        "summaryFields": 4,
+        "declared": [
+          {
+            "kind": "subtotal",
+            "amount": "19800",
+            "currency": "KRW",
+            "evidence": "공 급 가 액 합계\t19800원",
+            "line": 4,
+            "page": 1,
+            "origin": "OCR",
+            "ambiguous": false
+          },
+          {
+            "kind": "tax",
+            "amount": "980",
+            "currency": "KRW",
+            "evidence": "별 도 세금 합계\t980 원",
+            "line": 5,
+            "page": 1,
+            "origin": "OCR",
+            "ambiguous": false
+          },
+          {
+            "kind": "shipping",
+            "amount": "1500",
+            "currency": "KRW",
+            "evidence": "배송비\t1500원",
+            "line": 6,
+            "page": 1,
+            "origin": "OCR",
+            "ambiguous": false
+          }
+        ],
+        "source": "SmartNF 289 A 양 식 ㆍ 가상 검증 문서\n공 급 업 제 : 푸 른 식자재\n금액 단위: 원 / 수량 단위: 포장\n공 급 가 액 합계\t19800원\n별 도 세금 합계\t980 원\n배송비\t1500원\n종 청구 합계\t22,280 원\n실제 거 래 ㆍ 청구 효력 없음 / 개 인 정보 미포함",
+        "tableRegions": 0
+      },
+      "vision": {
+        "state": "NOT_RUN_NO_KEY"
+      }
+    },
+    {
+      "name": "new-multipage.pdf",
+      "group": "FIRST_USE_SYNTHETIC",
+      "expectGate": "REVIEW_SEPARATE_INVOICES",
+      "sha256": "75b1a3732a8a53835a9e33283b5af252be31aaca6154b41771224a5cb95385ab",
+      "before288": {
+        "matches": 0,
+        "fields": 42,
+        "missing": 6,
+        "extra": 0,
+        "errors": [
+          {
+            "row": 1,
+            "field": "supplier",
+            "expected": "푸른식자재",
+            "actual": ""
+          },
+          {
+            "row": 1,
+            "field": "item",
+            "expected": "감자 2kg",
+            "actual": ""
+          },
+          {
+            "row": 1,
+            "field": "qty",
+            "expected": "4",
+            "actual": ""
+          },
+          {
+            "row": 1,
+            "field": "quantityUnit",
+            "expected": "pack",
+            "actual": ""
+          },
+          {
+            "row": 1,
+            "field": "unitPrice",
+            "expected": "2500",
+            "actual": ""
+          },
+          {
+            "row": 1,
+            "field": "tax",
+            "expected": "0",
+            "actual": ""
+          },
+          {
+            "row": 1,
+            "field": "total",
+            "expected": "10000",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "supplier",
+            "expected": "푸른식자재",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "item",
+            "expected": "파프리카 500g",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "qty",
+            "expected": "3",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "quantityUnit",
+            "expected": "pack",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "unitPrice",
+            "expected": "1800",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "tax",
+            "expected": "540",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "total",
+            "expected": "5940",
+            "actual": ""
+          },
+          {
+            "row": 3,
+            "field": "supplier",
+            "expected": "푸른식자재",
+            "actual": ""
+          },
+          {
+            "row": 3,
+            "field": "item",
+            "expected": "두부 300g",
+            "actual": ""
+          },
+          {
+            "row": 3,
+            "field": "qty",
+            "expected": "2",
+            "actual": ""
+          },
+          {
+            "row": 3,
+            "field": "quantityUnit",
+            "expected": "pack",
+            "actual": ""
+          },
+          {
+            "row": 3,
+            "field": "unitPrice",
+            "expected": "2200",
+            "actual": ""
+          },
+          {
+            "row": 3,
+            "field": "tax",
+            "expected": "440",
+            "actual": ""
+          },
+          {
+            "row": 3,
+            "field": "total",
+            "expected": "4840",
+            "actual": ""
+          },
+          {
+            "row": 4,
+            "field": "supplier",
+            "expected": "푸른식자재",
+            "actual": ""
+          },
+          {
+            "row": 4,
+            "field": "item",
+            "expected": "감자 2kg",
+            "actual": ""
+          },
+          {
+            "row": 4,
+            "field": "qty",
+            "expected": "4",
+            "actual": ""
+          },
+          {
+            "row": 4,
+            "field": "quantityUnit",
+            "expected": "pack",
+            "actual": ""
+          },
+          {
+            "row": 4,
+            "field": "unitPrice",
+            "expected": "2500",
+            "actual": ""
+          },
+          {
+            "row": 4,
+            "field": "tax",
+            "expected": "0",
+            "actual": ""
+          },
+          {
+            "row": 4,
+            "field": "total",
+            "expected": "10000",
+            "actual": ""
+          },
+          {
+            "row": 5,
+            "field": "supplier",
+            "expected": "푸른식자재",
+            "actual": ""
+          },
+          {
+            "row": 5,
+            "field": "item",
+            "expected": "파프리카 500g",
+            "actual": ""
+          },
+          {
+            "row": 5,
+            "field": "qty",
+            "expected": "3",
+            "actual": ""
+          },
+          {
+            "row": 5,
+            "field": "quantityUnit",
+            "expected": "pack",
+            "actual": ""
+          },
+          {
+            "row": 5,
+            "field": "unitPrice",
+            "expected": "1800",
+            "actual": ""
+          },
+          {
+            "row": 5,
+            "field": "tax",
+            "expected": "540",
+            "actual": ""
+          },
+          {
+            "row": 5,
+            "field": "total",
+            "expected": "5940",
+            "actual": ""
+          },
+          {
+            "row": 6,
+            "field": "supplier",
+            "expected": "푸른식자재",
+            "actual": ""
+          },
+          {
+            "row": 6,
+            "field": "item",
+            "expected": "두부 300g",
+            "actual": ""
+          },
+          {
+            "row": 6,
+            "field": "qty",
+            "expected": "2",
+            "actual": ""
+          },
+          {
+            "row": 6,
+            "field": "quantityUnit",
+            "expected": "pack",
+            "actual": ""
+          },
+          {
+            "row": 6,
+            "field": "unitPrice",
+            "expected": "2200",
+            "actual": ""
+          },
+          {
+            "row": 6,
+            "field": "tax",
+            "expected": "440",
+            "actual": ""
+          },
+          {
+            "row": 6,
+            "field": "total",
+            "expected": "4840",
+            "actual": ""
+          }
+        ],
+        "seconds": 2.24,
+        "summaryHits": 2,
+        "summaryFields": 4,
+        "declared": [
+          {
+            "kind": "subtotal",
+            "amount": "",
+            "currency": "KRW",
+            "evidence": "공 급 가 액 합계\t19,8002",
+            "line": 7,
+            "page": 1,
+            "origin": "OCR",
+            "ambiguous": true
+          },
+          {
+            "kind": "tax",
+            "amount": "980",
+            "currency": "KRW",
+            "evidence": "별 도 세금 합계\t980 원",
+            "line": 8,
+            "page": 1,
+            "origin": "OCR",
+            "ambiguous": false
+          },
+          {
+            "kind": "shipping",
+            "amount": "",
+            "currency": "KRW",
+            "evidence": "배송비\t1,5002",
+            "line": 9,
+            "page": 1,
+            "origin": "OCR",
+            "ambiguous": true
+          },
+          {
+            "kind": "subtotal",
+            "amount": "",
+            "currency": "KRW",
+            "evidence": "공 급 가 액 합계\t19,8002",
+            "line": 21,
+            "page": 2,
+            "origin": "OCR",
+            "ambiguous": true
+          },
+          {
+            "kind": "tax",
+            "amount": "980",
+            "currency": "KRW",
+            "evidence": "별 도 세금 합계\t980 원",
+            "line": 22,
+            "page": 2,
+            "origin": "OCR",
+            "ambiguous": false
+          },
+          {
+            "kind": "shipping",
+            "amount": "",
+            "currency": "KRW",
+            "evidence": "배송비\t1,5002",
+            "line": 23,
+            "page": 2,
+            "origin": "OCR",
+            "ambiguous": true
+          },
+          {
+            "kind": "grandTotal",
+            "amount": "22280",
+            "currency": "KRW",
+            "evidence": "총 청구 합계\t22,280 원",
+            "line": 24,
+            "page": 2,
+            "origin": "OCR",
+            "ambiguous": false
+          }
+        ],
+        "source": "SmartNF 289 AH 양 식 ㆍ 가상 검증 문서\n공 급 업 체 : 푸 른 식자재\n금액 단위: 원 / 수량 단위: 포장\n허자\t때\t리 | 0\n파프리카 500g\t1800\t™\n별 es\t“\t“\n공 급 가 액 합계\t19,8002\n별 도 세금 합계\t980 원\n배송비\t1,5002\n종 청구 합계\t22,2802\n실제 Hel BT 효력 없음 / 개 인 정보 미포함\nSmartNF 289 새 양식 ㆍ 가 상 검증 문서\n공 급 업 체 : 푸 른 식자재\n금액 단위: 원 / 수량 단위: 포장\n감자 2kg\n4 포장 단가 2500 세 금 0 합계 10000\n파프리카 500g\n3 포장 단가 1800 세금 540 합계 5940\n두부 300g\n2 포 장 단가 2200 세 금 440 합 계 4840\n공 급 가 액 합계\t19,8002\n별 도 세금 합계\t980 원\n배송비\t1,5002\n총 청구 합계\t22,280 원\n실제 거 래 ㆍ 청구 효력 없음 / 개 인 정보 미포함",
+        "tableRegions": 0
+      },
+      "after289": {
+        "matches": 0,
+        "fields": 42,
+        "missing": 6,
+        "extra": 0,
+        "errors": [
+          {
+            "row": 1,
+            "field": "supplier",
+            "expected": "푸른식자재",
+            "actual": ""
+          },
+          {
+            "row": 1,
+            "field": "item",
+            "expected": "감자 2kg",
+            "actual": ""
+          },
+          {
+            "row": 1,
+            "field": "qty",
+            "expected": "4",
+            "actual": ""
+          },
+          {
+            "row": 1,
+            "field": "quantityUnit",
+            "expected": "pack",
+            "actual": ""
+          },
+          {
+            "row": 1,
+            "field": "unitPrice",
+            "expected": "2500",
+            "actual": ""
+          },
+          {
+            "row": 1,
+            "field": "tax",
+            "expected": "0",
+            "actual": ""
+          },
+          {
+            "row": 1,
+            "field": "total",
+            "expected": "10000",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "supplier",
+            "expected": "푸른식자재",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "item",
+            "expected": "파프리카 500g",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "qty",
+            "expected": "3",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "quantityUnit",
+            "expected": "pack",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "unitPrice",
+            "expected": "1800",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "tax",
+            "expected": "540",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "total",
+            "expected": "5940",
+            "actual": ""
+          },
+          {
+            "row": 3,
+            "field": "supplier",
+            "expected": "푸른식자재",
+            "actual": ""
+          },
+          {
+            "row": 3,
+            "field": "item",
+            "expected": "두부 300g",
+            "actual": ""
+          },
+          {
+            "row": 3,
+            "field": "qty",
+            "expected": "2",
+            "actual": ""
+          },
+          {
+            "row": 3,
+            "field": "quantityUnit",
+            "expected": "pack",
+            "actual": ""
+          },
+          {
+            "row": 3,
+            "field": "unitPrice",
+            "expected": "2200",
+            "actual": ""
+          },
+          {
+            "row": 3,
+            "field": "tax",
+            "expected": "440",
+            "actual": ""
+          },
+          {
+            "row": 3,
+            "field": "total",
+            "expected": "4840",
+            "actual": ""
+          },
+          {
+            "row": 4,
+            "field": "supplier",
+            "expected": "푸른식자재",
+            "actual": ""
+          },
+          {
+            "row": 4,
+            "field": "item",
+            "expected": "감자 2kg",
+            "actual": ""
+          },
+          {
+            "row": 4,
+            "field": "qty",
+            "expected": "4",
+            "actual": ""
+          },
+          {
+            "row": 4,
+            "field": "quantityUnit",
+            "expected": "pack",
+            "actual": ""
+          },
+          {
+            "row": 4,
+            "field": "unitPrice",
+            "expected": "2500",
+            "actual": ""
+          },
+          {
+            "row": 4,
+            "field": "tax",
+            "expected": "0",
+            "actual": ""
+          },
+          {
+            "row": 4,
+            "field": "total",
+            "expected": "10000",
+            "actual": ""
+          },
+          {
+            "row": 5,
+            "field": "supplier",
+            "expected": "푸른식자재",
+            "actual": ""
+          },
+          {
+            "row": 5,
+            "field": "item",
+            "expected": "파프리카 500g",
+            "actual": ""
+          },
+          {
+            "row": 5,
+            "field": "qty",
+            "expected": "3",
+            "actual": ""
+          },
+          {
+            "row": 5,
+            "field": "quantityUnit",
+            "expected": "pack",
+            "actual": ""
+          },
+          {
+            "row": 5,
+            "field": "unitPrice",
+            "expected": "1800",
+            "actual": ""
+          },
+          {
+            "row": 5,
+            "field": "tax",
+            "expected": "540",
+            "actual": ""
+          },
+          {
+            "row": 5,
+            "field": "total",
+            "expected": "5940",
+            "actual": ""
+          },
+          {
+            "row": 6,
+            "field": "supplier",
+            "expected": "푸른식자재",
+            "actual": ""
+          },
+          {
+            "row": 6,
+            "field": "item",
+            "expected": "두부 300g",
+            "actual": ""
+          },
+          {
+            "row": 6,
+            "field": "qty",
+            "expected": "2",
+            "actual": ""
+          },
+          {
+            "row": 6,
+            "field": "quantityUnit",
+            "expected": "pack",
+            "actual": ""
+          },
+          {
+            "row": 6,
+            "field": "unitPrice",
+            "expected": "2200",
+            "actual": ""
+          },
+          {
+            "row": 6,
+            "field": "tax",
+            "expected": "440",
+            "actual": ""
+          },
+          {
+            "row": 6,
+            "field": "total",
+            "expected": "4840",
+            "actual": ""
+          }
+        ],
+        "seconds": 3.621,
+        "summaryHits": 3,
+        "summaryFields": 4,
+        "declared": [
+          {
+            "kind": "subtotal",
+            "amount": "19800",
+            "currency": "KRW",
+            "evidence": "공 급 가 액 합계\t19800원",
+            "line": 7,
+            "page": 1,
+            "origin": "OCR",
+            "ambiguous": false
+          },
+          {
+            "kind": "tax",
+            "amount": "980",
+            "currency": "KRW",
+            "evidence": "별 도 세금 합계\t980 원",
+            "line": 8,
+            "page": 1,
+            "origin": "OCR",
+            "ambiguous": false
+          },
+          {
+            "kind": "shipping",
+            "amount": "",
+            "currency": "KRW",
+            "evidence": "배송비\t1,5002",
+            "line": 9,
+            "page": 1,
+            "origin": "OCR",
+            "ambiguous": true
+          },
+          {
+            "kind": "subtotal",
+            "amount": "19800",
+            "currency": "KRW",
+            "evidence": "공 급 가 액 합계\t19800원",
+            "line": 21,
+            "page": 2,
+            "origin": "OCR",
+            "ambiguous": false
+          },
+          {
+            "kind": "tax",
+            "amount": "980",
+            "currency": "KRW",
+            "evidence": "별 도 세금 합계\t980 원",
+            "line": 22,
+            "page": 2,
+            "origin": "OCR",
+            "ambiguous": false
+          },
+          {
+            "kind": "shipping",
+            "amount": "",
+            "currency": "KRW",
+            "evidence": "배송비\t1,5002",
+            "line": 23,
+            "page": 2,
+            "origin": "OCR",
+            "ambiguous": true
+          },
+          {
+            "kind": "grandTotal",
+            "amount": "22280",
+            "currency": "KRW",
+            "evidence": "총 청구 합계\t22,280 원",
+            "line": 24,
+            "page": 2,
+            "origin": "OCR",
+            "ambiguous": false
+          }
+        ],
+        "source": "SmartNF 289 AH 양 식 ㆍ 가상 검증 문서\n공 급 업 체 : 푸 른 식자재\n금액 단위: 원 / 수량 단위: 포장\n허자\t때\t리 | 0\n파프리카 500g\t1800\t™\n별 es\t“\t“\n공 급 가 액 합계\t19800원\n별 도 세금 합계\t980 원\n배송비\t1,5002\n종 청구 합계\t22,2802\n실제 Hel BT 효력 없음 / 개 인 정보 미포함\nSmartNF 289 새 양식 ㆍ 가 상 검증 문서\n공 급 업 체 : 푸 른 식자재\n금액 단위: 원 / 수량 단위: 포장\n감자 2kg\n4 포장 단가 2500 세 금 0 합계 10000\n파프리카 500g\n3 포장 단가 1800 세금 540 합계 5940\n두부 300g\n2 포 장 단가 2200 세 금 440 합 계 4840\n공 급 가 액 합계\t19800원\n별 도 세금 합계\t980 원\n배송비\t1,5002\n총 청구 합계\t22,280 원\n실제 거 래 ㆍ 청구 효력 없음 / 개 인 정보 미포함",
+        "tableRegions": 0
+      },
+      "vision": {
+        "state": "NOT_RUN_NO_KEY"
+      }
+    },
+    {
+      "name": "../document287/virtual.png",
+      "group": "KNOWN_REGRESSION",
+      "sha256": "40feb6be64f6293d493c59113955dfb2b3e924aa3fd69b1b14949ef6058786ea",
+      "before288": {
+        "matches": 0,
+        "fields": 14,
+        "missing": 2,
+        "extra": 0,
+        "errors": [
+          {
+            "row": 1,
+            "field": "supplier",
+            "expected": "테스트 농장",
+            "actual": ""
+          },
+          {
+            "row": 1,
+            "field": "item",
+            "expected": "양송이 1kg",
+            "actual": ""
+          },
+          {
+            "row": 1,
+            "field": "qty",
+            "expected": "3",
+            "actual": ""
+          },
+          {
+            "row": 1,
+            "field": "quantityUnit",
+            "expected": "pack",
+            "actual": ""
+          },
+          {
+            "row": 1,
+            "field": "unitPrice",
+            "expected": "9000",
+            "actual": ""
+          },
+          {
+            "row": 1,
+            "field": "tax",
+            "expected": "0",
+            "actual": ""
+          },
+          {
+            "row": 1,
+            "field": "total",
+            "expected": "27000",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "supplier",
+            "expected": "테스트 농장",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "item",
+            "expected": "후추 100g 병",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "qty",
+            "expected": "2",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "quantityUnit",
+            "expected": "pack",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "unitPrice",
+            "expected": "3000",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "tax",
+            "expected": "600",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "total",
+            "expected": "6600",
+            "actual": ""
+          }
+        ],
+        "seconds": 2.26,
+        "summaryHits": 3,
+        "summaryFields": 4,
+        "declared": [
+          {
+            "kind": "subtotal",
+            "amount": "",
+            "currency": "KRW",
+            "evidence": "공 급 가 액 합계\t33,0008",
+            "line": 14,
+            "page": 1,
+            "origin": "OCR",
+            "ambiguous": true
+          },
+          {
+            "kind": "tax",
+            "amount": "600",
+            "currency": "KRW",
+            "evidence": "별도 세금 합계\t600 원",
+            "line": 15,
+            "page": 1,
+            "origin": "OCR",
+            "ambiguous": false
+          },
+          {
+            "kind": "shipping",
+            "amount": "0",
+            "currency": "KRW",
+            "evidence": "배송비\t0 원",
+            "line": 16,
+            "page": 1,
+            "origin": "OCR",
+            "ambiguous": false
+          },
+          {
+            "kind": "grandTotal",
+            "amount": "33600",
+            "currency": "KRW",
+            "evidence": "총 청구 합계\t33,600 원",
+            "line": 18,
+            "page": 1,
+            "origin": "OCR",
+            "ambiguous": false
+          }
+        ],
+        "source": "Na\nSmartNF / DOCUMENT TEST\nDEMO-20261120-01\n거 래 명세서\n검 증 용 가상 문서\tㆍ 실 제 거래 및 청구 효력 없음\n작성일 2026-11-20\t납품 예정일 2026-11-21\n공 급 업 체 명\t공 급 받는 업체\n테스트 농장\t테 스 트 급식소\n납품 품목\t수량 기준: 포장 수 / 금액 단위: 원\n번호\t품 목 명\t규격  ： 수량\t포 장 단가\t공 급 가 액\tBES\t합계\n1 양송이 1kg\t1kg/ 포 장 ： 3 포 장\t9,000\t27,000\t0\t27,000\n2 후추 100g 병\t100g/ 포 장 . 2 포 장\t3,000\t6,000\t600\t6,600\n금액 집계\n공 급 가 액 합계\t33,0008\n별도 세금 합계\t600 원\n배송비\t0 원\n<j\toie\n총 청구 합계\t33,600 원\n문서 비고\n수 량 은 날 개 나 』 환 산 값 이 아닌, 위 FAS] 포장 수 입 니다.\n각 행 의 합계\t= 수량 × 포장 단가 + 별도 세 금 입니다.\n별도 세 금 은 검 증 을 위한 가상 값 이며 실제 과세 판 단 이 아닙니다.\n가상 데이터 / 개 인 ㆍ 계 좌 ㆍ 사 업 자 등 록 번호 미포함\t1/1",
+        "tableRegions": 0
+      },
+      "after289": {
+        "matches": 10,
+        "fields": 14,
+        "missing": 0,
+        "extra": 0,
+        "errors": [
+          {
+            "row": 1,
+            "field": "supplier",
+            "expected": "테스트 농장",
+            "actual": ""
+          },
+          {
+            "row": 1,
+            "field": "tax",
+            "expected": "0",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "supplier",
+            "expected": "테스트 농장",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "tax",
+            "expected": "600",
+            "actual": ""
+          }
+        ],
+        "seconds": 2.545,
+        "summaryHits": 4,
+        "summaryFields": 4,
+        "declared": [
+          {
+            "kind": "subtotal",
+            "amount": "33000",
+            "currency": "KRW",
+            "evidence": "공 급 가 액 합계\t33000원",
+            "line": 14,
+            "page": 1,
+            "origin": "OCR",
+            "ambiguous": false
+          },
+          {
+            "kind": "tax",
+            "amount": "600",
+            "currency": "KRW",
+            "evidence": "별도 세금 합계\t600 원",
+            "line": 15,
+            "page": 1,
+            "origin": "OCR",
+            "ambiguous": false
+          },
+          {
+            "kind": "shipping",
+            "amount": "0",
+            "currency": "KRW",
+            "evidence": "배송비\t0 원",
+            "line": 16,
+            "page": 1,
+            "origin": "OCR",
+            "ambiguous": false
+          },
+          {
+            "kind": "grandTotal",
+            "amount": "33600",
+            "currency": "KRW",
+            "evidence": "총 청구 합계\t33,600 원",
+            "line": 18,
+            "page": 1,
+            "origin": "OCR",
+            "ambiguous": false
+          }
+        ],
+        "source": "Na\nSmartNF / DOCUMENT TEST\nDEMO-20261120-01\n거 래 명세서\n검 증 용 가상 문서\tㆍ 실 제 거래 및 청구 효력 없음\n작성일 2026-11-20\t납품 예정일 2026-11-21\n공 급 업 체 명\t공 급 받는 업체\n테스트 농장\t테 스 트 급식소\n납품 품목\t수량 기준: 포장 수 / 금액 단위: 원\n번호\t품 목 명\t규격  ： 수량\t포 장 단가\t공 급 가 액\tBES\t합계\n1 양송이 1kg\t1kg/ 포 장 ： 3 포 장\t9,000\t27,000\t0\t27,000\n2 후추 100g 병\t100g/ 포 장 . 2 포 장\t3,000\t6,000\t600\t6,600\n금액 집계\n공 급 가 액 합계\t33000원\n별도 세금 합계\t600 원\n배송비\t0 원\n<j\toie\n총 청구 합계\t33,600 원\n문서 비고\n수 량 은 날 개 나 』 환 산 값 이 아닌, 위 FAS] 포장 수 입 니다.\n각 행 의 합계\t= 수량 × 포장 단가 + 별도 세 금 입니다.\n별도 세 금 은 검 증 을 위한 가상 값 이며 실제 과세 판 단 이 아닙니다.\n가상 데이터 / 개 인 ㆍ 계 좌 ㆍ 사 업 자 등 록 번호 미포함\t1/1",
+        "tableRegions": 2
+      },
+      "vision": {
+        "state": "NOT_RUN_NO_KEY"
+      }
+    },
+    {
+      "name": "../document287/virtual.pdf",
+      "group": "KNOWN_REGRESSION",
+      "sha256": "2b58c453caed9820566fae289ff6356c4d1b8fa6e5a9ee29bebf2db7ec01f61c",
+      "before288": {
+        "matches": 0,
+        "fields": 14,
+        "missing": 2,
+        "extra": 0,
+        "errors": [
+          {
+            "row": 1,
+            "field": "supplier",
+            "expected": "테스트 농장",
+            "actual": ""
+          },
+          {
+            "row": 1,
+            "field": "item",
+            "expected": "양송이 1kg",
+            "actual": ""
+          },
+          {
+            "row": 1,
+            "field": "qty",
+            "expected": "3",
+            "actual": ""
+          },
+          {
+            "row": 1,
+            "field": "quantityUnit",
+            "expected": "pack",
+            "actual": ""
+          },
+          {
+            "row": 1,
+            "field": "unitPrice",
+            "expected": "9000",
+            "actual": ""
+          },
+          {
+            "row": 1,
+            "field": "tax",
+            "expected": "0",
+            "actual": ""
+          },
+          {
+            "row": 1,
+            "field": "total",
+            "expected": "27000",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "supplier",
+            "expected": "테스트 농장",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "item",
+            "expected": "후추 100g 병",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "qty",
+            "expected": "2",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "quantityUnit",
+            "expected": "pack",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "unitPrice",
+            "expected": "3000",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "tax",
+            "expected": "600",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "total",
+            "expected": "6600",
+            "actual": ""
+          }
+        ],
+        "seconds": 2.589,
+        "summaryHits": 3,
+        "summaryFields": 4,
+        "declared": [
+          {
+            "kind": "subtotal",
+            "amount": "33000",
+            "currency": "KRW",
+            "evidence": "공 급 가 액 합계\t33,000 원",
+            "line": 14,
+            "page": 1,
+            "origin": "OCR",
+            "ambiguous": false
+          },
+          {
+            "kind": "tax",
+            "amount": "600",
+            "currency": "KRW",
+            "evidence": "별도 세금 합계\t600 원",
+            "line": 15,
+            "page": 1,
+            "origin": "OCR",
+            "ambiguous": false
+          },
+          {
+            "kind": "shipping",
+            "amount": "0",
+            "currency": "KRW",
+            "evidence": "배송비\t0 원",
+            "line": 16,
+            "page": 1,
+            "origin": "OCR",
+            "ambiguous": false
+          },
+          {
+            "kind": "grandTotal",
+            "amount": "",
+            "currency": "KRW",
+            "evidence": "총 청구 합계\t33,6002!",
+            "line": 17,
+            "page": 1,
+            "origin": "OCR",
+            "ambiguous": true
+          }
+        ],
+        "source": "aaa.\nSmartNF / DOCUMENT TEST\nDEMO-20261120-01\n거 래 명 세서\n검 증 용 가상 문 서 ㆍ 실제 거래 및 청구 효력 없음\n작성일 2026-11-20\t납품 예정일 2026-11-21\n공 급 업 체 명\t공 급 받는 업체\n테스트 농장\t테 스 트 급 식 소\n납품 품목\t수량 기준: 포장 수 / 금액 단위: 원\n번호\t품 목 명\t규격\t수량\t포 장 단가\t공 급 가 액\t별 도 세 금\t합계\n1 양송이 1kg\t166/ 포 장  3 포 장\t9,000\t27,000\t0\t27,000\n2 후추 100g 병\t1008/ 포 장 . 2 포 장\t3,000\t6,000\t600\t6,600\n금액 집계\n공 급 가 액 합계\t33,000 원\n별도 세금 합계\t600 원\n배송비\t0 원\n총 청구 합계\t33,6002!\n문서 비고\nFAS 날 개 나 g 환 산 값 이 아닌, 위 규 격 의 포장 수 입 니다.\n각 행 의 합계 = 수량 x 포장 단가 + 별도 세 금 입니다.\n별도 MSS USS 위한 가상 값 이며 실제 과세 판 단 이 아닙니다.\n가상 데이터 / 개 인 ㆍ 계 좌 ㆍ 사 업 자 등 록 번호 미포함\t1/1",
+        "tableRegions": 0
+      },
+      "after289": {
+        "matches": 12,
+        "fields": 14,
+        "missing": 0,
+        "extra": 0,
+        "errors": [
+          {
+            "row": 1,
+            "field": "supplier",
+            "expected": "테스트 농장",
+            "actual": ""
+          },
+          {
+            "row": 2,
+            "field": "supplier",
+            "expected": "테스트 농장",
+            "actual": ""
+          }
+        ],
+        "seconds": 3.001,
+        "summaryHits": 3,
+        "summaryFields": 4,
+        "declared": [
+          {
+            "kind": "subtotal",
+            "amount": "33000",
+            "currency": "KRW",
+            "evidence": "공 급 가 액 합계\t33,000 원",
+            "line": 14,
+            "page": 1,
+            "origin": "OCR",
+            "ambiguous": false
+          },
+          {
+            "kind": "tax",
+            "amount": "600",
+            "currency": "KRW",
+            "evidence": "별도 세금 합계\t600 원",
+            "line": 15,
+            "page": 1,
+            "origin": "OCR",
+            "ambiguous": false
+          },
+          {
+            "kind": "shipping",
+            "amount": "0",
+            "currency": "KRW",
+            "evidence": "배송비\t0 원",
+            "line": 16,
+            "page": 1,
+            "origin": "OCR",
+            "ambiguous": false
+          },
+          {
+            "kind": "grandTotal",
+            "amount": "",
+            "currency": "KRW",
+            "evidence": "총 청구 합계\t33,6002!",
+            "line": 17,
+            "page": 1,
+            "origin": "OCR",
+            "ambiguous": true
+          }
+        ],
+        "source": "aaa.\nSmartNF / DOCUMENT TEST\nDEMO-20261120-01\n거 래 명 세서\n검 증 용 가상 문 서 ㆍ 실제 거래 및 청구 효력 없음\n작성일 2026-11-20\t납품 예정일 2026-11-21\n공 급 업 체 명\t공 급 받는 업체\n테스트 농장\t테 스 트 급 식 소\n납품 품목\t수량 기준: 포장 수 / 금액 단위: 원\n번호\t품 목 명\t규격\t수량\t포 장 단가\t공 급 가 액\t별 도 세 금\t합계\n1 양송이 1kg\t166/ 포 장  3 포 장\t9,000\t27,000\t0\t27,000\n2 후추 100g 병\t1008/ 포 장 . 2 포 장\t3,000\t6,000\t600\t6,600\n금액 집계\n공 급 가 액 합계\t33,000 원\n별도 세금 합계\t600 원\n배송비\t0 원\n총 청구 합계\t33,6002!\n문서 비고\nFAS 날 개 나 g 환 산 값 이 아닌, 위 규 격 의 포장 수 입 니다.\n각 행 의 합계 = 수량 x 포장 단가 + 별도 세 금 입니다.\n별도 MSS USS 위한 가상 값 이며 실제 과세 판 단 이 아닙니다.\n가상 데이터 / 개 인 ㆍ 계 좌 ㆍ 사 업 자 등 록 번호 미포함\t1/1",
+        "tableRegions": 2
+      },
+      "vision": {
+        "state": "NOT_RUN_NO_KEY"
+      }
+    }
+  ]
+}

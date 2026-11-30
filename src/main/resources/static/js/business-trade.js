@@ -7,8 +7,8 @@ const actions = {
     staff:['담당자 권한 부여','member role','업체·담당자','ADMIN'],
     partner:['거래처 등록·수정','partner kind contact? phone? address? terms? note?','거래처','BUY SELL'],
     warehouse:['논리 창고 등록','name zone','재고·로트','STORE'],
-    catalog:['판매 상품 등록','name origin unit pack price barcode? allergens protein sodium min_packs? shipping region? lead_days? tax_note?','상품·견적','SELL'],
-    catalogEdit:['상품 수정·판매 중지','sku name origin unit pack price barcode? allergens protein sodium active min_packs? shipping region? lead_days? tax_note?','상품·견적','SELL'],
+    catalog:['판매 상품 등록','name unit pack price shipping origin? barcode? allergens? protein? sodium? min_packs? region? lead_days? tax_note?','상품·견적','SELL'],
+    catalogEdit:['상품 수정·판매 중지','sku name unit pack price shipping active origin? barcode? allergens? protein? sodium? min_packs? region? lead_days? tax_note?','상품·견적','SELL'],
     stock:['로트 입고','sku place producerLot expires qty','재고·로트','STORE'],
     rfq:['미등록 식재료 견적 요청','seller name spec unit qty delivery region? note?','상품·견적','BUY'],
     quoteRfq:['식재료 요청에 견적 제안','rfq sku price until','상품·견적','SELL'],
@@ -21,11 +21,11 @@ const actions = {
     approve:['판매자 발주 승인','id','발주·배송','SELL'],
     pay:['모의 결제·재고 예약','id','발주·배송','BUY FINANCE'],
     cancel:['발주 취소·예약 해제','id','발주·배송','BUY FINANCE'],
-    ship:['출고','id','발주·배송','STORE'],
+    ship:['출고','id qty?','발주·배송','STORE'],
     receive:['도착 수량 검수','id shipment place qty','발주·배송','STORE'],
-    requestChange:['변경·부족·파손·반품 요청','id kind qty? packs? reason','거래 조정','BUY'],
+    requestChange:['변경·부족·파손·반품 요청','id kind qty? packs? reason resolutionDue?','거래 조정','BUY'],
     resolveClaim:['변경·검수 요청 합의 처리','id decision resolution','거래 조정','SELL'],
-    invoice:['승인 명세서 대조','id doc','문서·정산','FINANCE'],
+    invoice:['승인 명세서 대조','id doc lineNumbers?','문서·정산','FINANCE'],
     settle:['검수금액 대조·정산 기록','id','문서·정산','FINANCE'],
     erp:['모의 ERP 반영·대조','id','문서·정산','FINANCE'],
     budget:['기간별 구매 예산 등록','start end amount','실적·예산','BUY FINANCE'],
@@ -37,22 +37,22 @@ const actions = {
     transfer:['창고 간 이동','lot place toPlace qty reference','재고·로트','STORE'],
     recall:['로트 회수·납품처 추적','lot','재고·로트','STORE'],
     campaign:['공동구매·산지 예약 모집','sku target capacity deadline delivery','공동구매·예약','SELL'],
-    pledge:['예약 포장 수 등록','id qty','공동구매·예약','BUY'],
+    pledge:['예약 포장 수 등록','id qty agree_prepay?','공동구매·예약','BUY'],
     close:['모집 마감·발주 생성','id','공동구매·예약','SELL'],
     insurance:['보험 내역 등록','kind expires reference','업체·담당자','ADMIN']
 };
 const help = {
     order:'상품에 표시된 최소 주문량·배송 지역·세금·배송비를 확인하세요. 가격과 조건은 발주 당시 값으로 보관됩니다.',
-    catalog:'포장당 가격에는 세금을 포함하세요. 배송비 0원은 무료배송인 경우에 입력하세요.',
+    catalog:'상품명·포장 규격·세금 포함 가격·배송비를 입력하세요. 배송비 0원은 무료배송일 때만 입력하세요. 추가 정보는 비워두면 미확인으로 보관하며, 영양정보의 0은 실제 확인한 0일 때만 입력하세요.',
     catalogEdit:'기존 SKU의 포장량과 단위는 유지합니다. 포장 구성이 달라지면 새 상품으로 등록하세요.',
     stock:'수량은 상품의 기본 단위로 입력합니다. 1kg 포장 10개의 기본 단위가 g이면 10000을 입력합니다.',
     receive:'실제로 확인한 수량을 기본 단위로 입력합니다. 전량이 도착하지 않았으면 도착한 수량만 입력하세요.',
     rfq:'상품 등록 전에도 공급자에게 재료·규격·필요량과 희망 납기를 요청할 수 있습니다.',
     quoteRfq:'요청에 맞는 판매 상품을 먼저 등록한 뒤 제안하세요. 구매자가 가격·규격을 확인하고 포장 수를 정해 발주합니다.',
-    requestChange:'변경은 결제 전 승인 주문에 요청합니다. 부족·파손·반품은 모의 정산 전에 요청하며, 열린 요청은 거래 처리를 보류합니다.',
+    requestChange:'변경은 결제 전 승인 주문에 요청합니다. 부족·파손·반품은 정산 후에도 요청할 수 있으며, 열린 요청은 거래 처리를 보류합니다.',
     resolveClaim:'반품·파손 수락은 반품 수령과 수량을 확인한 뒤 실행하세요. 반품 재고는 공급자 격리창고에 보관됩니다.',
     settle:'열린 문제 요청이 없어야 합니다. 일부 입고는 부족분·반품 합의와 명세서 대조 후 정산합니다.',
-    invoice:'승인된 단일 상품 명세서를 선택하세요. 문서 수량은 포장 수이며 발주 규격으로 환산해 검수량과 대조합니다.',
+    invoice:'승인 명세서를 선택하세요. 여러 상품이 있으면 해당 SKU 행을 대조합니다. 문서 수량은 포장 수이며 발주 규격으로 환산해 검수량과 대조합니다.',
     substitute:'상품에 입력된 성분·알레르겐 표시를 비교합니다. 표시가 미확인이면 담당자 검토가 필요합니다.',
     deleteOrg:'삭제는 업무 자료나 다른 담당자가 연결되지 않은 업체에서 가능합니다.',
     partner:'연락처·납품처·조건·메모는 현재 작업 업체에 저장됩니다. 거래처별 이력은 아래 실적 조회에서 확인합니다.'
@@ -62,7 +62,7 @@ const kindOptions = {
     requestChange:[['CHANGE','수량 변경'],['CANCEL','취소 요청'],['SHORTAGE','부족분 확정'],['DAMAGE','파손 반품'],['RETURN','반품']]
 };
 const $=id=>document.getElementById(id);
-let reportFilter=null,organizations=[],data={},lastRequest,loading=false,busy=false,timer,reportCsv='',openedLink=false,dirty=false,revision=0,queuedInitial=false,lastTableSnapshot='',lastTaskSnapshot='';
+let reportFilter=null,organizations=[],data={},lastRequest,loading=false,busy=false,timer,reportCsv='',openedLink=false,openedAction=false,stockDraft=null,dirty=false,revision=0,queuedInitial=false,lastTableSnapshot='',lastTaskSnapshot='';
 const section=location.pathname.split('/').pop();
 const defaultAction=({shop:'order',partners:'partner',orders:'receive',purchase:'plan',jobs:'erp'})[section]||'register';
 const call=async(op,payload)=>{
@@ -95,13 +95,13 @@ function nameOf(id) {
     return id||'미확인';
 }
 function eligibleOrders(op) {
-    const buyerStates={order:[],editOrder:['REQUESTED'],pay:['APPROVED'],receive:['SHIPPED','PARTIAL'],
-        cancel:['REQUESTED','APPROVED','PAID'],invoice:['PARTIAL','RECEIVED'],settle:['PARTIAL','RECEIVED'],erp:['SETTLED'],
-        requestChange:['REQUESTED','APPROVED','PAID','SHIPPED','PARTIAL','RECEIVED']};
-    const sellerStates={approve:['REQUESTED'],ship:['PAID']};
+    const buyerStates={order:[],editOrder:['REQUESTED'],pay:['APPROVED'],receive:['SHIPPED','PARTIAL_SHIPPED','PARTIAL'],
+        cancel:['REQUESTED','APPROVED','PAID'],invoice:['PARTIAL','PARTIAL_SHIPPED','RECEIVED'],settle:['PARTIAL','RECEIVED'],erp:['SETTLED'],
+        requestChange:['REQUESTED','APPROVED','PAID','SHIPPED','PARTIAL_SHIPPED','PARTIAL','RECEIVED','SETTLED']};
+    const sellerStates={approve:['REQUESTED'],ship:['PAID','PARTIAL_SHIPPED','PARTIAL']};
     const side=sellerStates[op]?'seller':'buyer';
     const expected=sellerStates[op]||buyerStates[op];
-    return (data['거래']||[]).filter(row=>(!expected||(own(row,side)&&expected.includes(row.state)))&&!(op==='cancel'&&row.state==='PAID'&&row.pg_state));
+    return (data['거래']||[]).filter(row=>(!expected||(own(row,side)&&expected.includes(row.state)))&&!(op==='pay'&&(row.installment||row.checkout_funding))&&!(op==='cancel'&&((row.state==='PAID'&&row.pg_state)||row.checkout_funding?.pending||row.checkout_funding?.captured)));
 }
 function referenceSource(op,key) {
     if(key==='id'){
@@ -131,6 +131,7 @@ function sourceItems(op,key) {
         const sku=$('fields').querySelector('[name=sku]')?.value;
         list=list.filter(r=>own(r,op==='reviseQuote'?'seller':'buyer')&&r.quoteState==='ACTIVE'&&(!sku||r.sku===sku)&&!r.ord&&(op==='reviseQuote'||r.until_day>=new Date().toLocaleDateString('en-CA')));
     }
+    if(key==='resolutionDue')return '조치 완료 기한 · 부족·파손·반품만';
     if(key==='shipment'){
         const order=$('fields').querySelector('[name=id]')?.value;
         list=list.filter(r=>(!order||r.ord===order)&&r.received<r.qty);
@@ -172,6 +173,10 @@ function choice(key,op) {
     return null;
 }
 function fieldTitle(op,key) {
+    if(op==='stock'&&key==='qty')return '입고 수량(기본 단위)';
+    if(key==='lineNumbers')return '대조할 문서 품목 순번(선택, 쉼표 구분)';
+    if(key==='agree_prepay')return '선결제 예약 조건 동의 시 1 입력';
+    if(key==='qty'&&op==='ship')return '이번 출고 수량(선택, 기본 단위)';
     if(key==='name')return ({register:'업체명',warehouse:'창고명',catalog:'상품명',catalogEdit:'상품명',rfq:'식재료명'})[op]||'명칭';
     if(key==='shipment')return '출고 내역 선택';
     if(key==='price'&&op==='priceRequest')return '희망 포장 단가(세금 포함)';
@@ -186,6 +191,8 @@ function draw() {
     const op=$('action').value;
     if(!actions[op])return;
     $('fields').replaceChildren();
+    const extra=['catalog','catalogEdit'].includes(op)?element('details',null,'business-catalog-extra'):null;
+    if(extra){extra.append(element('summary','원산지·알레르겐·영양·추가 거래조건'));extra.append(element('p','원산지·알레르겐과 영양정보는 미입력 시 미확인입니다. 실제 표시 정보를 확인한 뒤 입력하세요.','business-note'));}
     for(const raw of actions[op][1].split(' ')){
         const key=raw.replace('?',''), optional=key!==raw;
         const label=element('label',fieldTitle(op,key)+(optional?' (선택)':''));
@@ -197,28 +204,70 @@ function draw() {
             else optionItems(input,predefined);
         }else{
             input=element(['note','terms','reason','resolution','address'].includes(key)?'textarea':'input');
-            if(['expires','delivery','until','deadline','start','end'].includes(key))input.type='date';
+            if(['expires','delivery','until','deadline','start','end','resolutionDue'].includes(key))input.type='date';
             if(['member','pack','price','protein','sodium','qty','people','perPerson','packs','target','capacity','min_packs','shipping','lead_days','amount'].includes(key)){
                 input.type='number';input.min=['protein','sodium','shipping','lead_days','amount'].includes(key)?0:1;input.step=1;
             }
             if(input.tagName==='INPUT'||input.tagName==='TEXTAREA')input.maxLength=1000;
         }
-        input.name=key;input.required=!optional;label.append(input);$('fields').append(label);
+        input.name=key;input.required=!optional;label.append(input);(extra&&optional?extra:$('fields')).append(label);
+    }
+    if(extra)$('fields').append(extra);
+    if(op==='stock'){
+        const guide=element('div',null,'business-stock-guide');guide.dataset.stockGuide='true';
+        $('fields').append(guide);
+    }
+    if(op==='warehouse'&&stockDraft?.org===$('org').value){
+        const guide=element('div',null,'business-stock-guide');
+        guide.append(element('p','창고를 등록하면 입력하던 상품·생산 로트·소비기한·수량으로 돌아갑니다.','business-note'),
+            button('창고 등록 취소·입고로 돌아가기',()=>{if(!busy&&!loading)resumeStock(stockDraft);}));
+        $('fields').append(guide);
     }
     $('action-help').textContent=help[op]||'작업 업체와 대상 자료를 확인한 후 실행하세요.';
-    $('execute').textContent=actions[op][0];
+    $('execute').textContent=op==='warehouse'&&stockDraft?'창고 등록 후 입고 계속':actions[op][0];
+    $('execute').disabled=busy;
     $('execute').classList.toggle('danger',op==='deleteOrg');
     dirty=false;
     formContext();
 }
 function fill(values) {
     for(const input of $('fields').querySelectorAll('[name]')){
-        if(values[input.name]!=null)input.value=String(values[input.name]);
+        if(Object.hasOwn(values,input.name))input.value=values[input.name]==null?'':String(values[input.name]);
     }
+}
+function resumeStock(draft,place) {
+    if(!draft||draft.org!==$('org').value||!allowed('stock'))return;
+    stockDraft=null;$('action').value='stock';draw();
+    fill({...draft.values,...(place?{place}:{})});syncSelects();formContext();dirty=true;
+    $('fields').querySelector('[name=place]')?.focus?.();
+}
+function stockContext(sku) {
+    const guide=$('fields').querySelector('[data-stock-guide]');if(!guide)return;
+    guide.replaceChildren();
+    if(sku){
+        const qty=Number($('fields').querySelector('[name=qty]')?.value);
+        $('action-help').textContent='입고 수량은 포장 수가 아닌 '+quantity(1,sku.unit)+' 단위로 입력하세요. '+sku.name+' · 1포장 = '+quantity(sku.pack,sku.unit);
+        if(Number.isSafeInteger(qty)&&qty>0)guide.append(element('p','입고 수량 '+quantity(qty,sku.unit)+' · '+numbers(qty/sku.pack)+'포장 분량','business-note'));
+    }else $('action-help').textContent=help.stock;
+    const places=sourceItems('stock','place');
+    if(!places.length)guide.append(element('p','현재 작업 업체에 등록된 창고가 없습니다. 창고를 먼저 등록한 뒤 입고를 계속하세요.','business-note'));
+    if(allowed('warehouse'))guide.append(button(places.length?'새 창고 등록':'창고 등록하고 입고 계속',()=>{
+        if(busy||loading)return;
+        stockDraft={org:$('org').value,values:Object.fromEntries(new FormData($('trade-form')))};
+        $('action').value='warehouse';draw();$('fields').querySelector('[name=name]')?.focus?.();
+    }));
+    $('execute').disabled=busy||!places.length;
 }
 function formContext() {
     const panel=$('price-panel');panel.replaceChildren();panel.hidden=true;
     const op=$('action').value,sku=(data['상품']||[]).find(r=>r.id===$('fields').querySelector('[name=sku]')?.value);
+    if (op === 'requestChange') {
+        const kind = $('trade-form').elements.namedItem('kind');
+        const due = $('trade-form').elements.namedItem('resolutionDue');
+        due.disabled = !['SHORTAGE', 'DAMAGE', 'RETURN'].includes(kind.value);
+        if (due.disabled) due.value = '';
+    }
+    if(op==='stock'){stockContext(sku);return;}
     if(sku){
         const quote=(data['견적']||[]).find(r=>r.id===$('fields').querySelector('[name=quote]')?.value);
         const unitPrice=quote?.price??sku.price;
@@ -281,24 +330,24 @@ function hasClaim(id) {
     return (data['변경요청']||[]).some(c=>c.ord===id&&c.state==='OPEN');
 }
 function hasPgAttempt(row) {
-    return Boolean(row.pg_state&&!['RELEASED','FAILED'].includes(row.pg_state));
+    return Boolean(row.checkout_funding?.pending||row.checkout_funding?.captured||row.pg_state&&!['RELEASED','FAILED'].includes(row.pg_state));
 }
 function taskActions(row) {
     const buyer=own(row,'buyer'),seller=own(row,'seller');
     if(hasClaim(row.id))return [];
     const candidates=[];
     if(seller&&row.state==='REQUESTED')candidates.push('approve');
-    if(seller&&row.state==='PAID')candidates.push('ship');
+    if(seller&&['PAID','PARTIAL_SHIPPED','PARTIAL'].includes(row.state)&&!row.receipt_closed&&Number(row.shipped||0)<Number(row.qty))candidates.push('ship');
     if(buyer&&row.state==='REQUESTED')candidates.push('editOrder','cancel');
     if(buyer&&row.state==='APPROVED')candidates.push('pay','requestChange','cancel');
     if(buyer&&row.state==='PAID')candidates.push('requestChange',...(hasPgAttempt(row)?[]:['cancel']));
-    if(buyer&&['SHIPPED','PARTIAL'].includes(row.state)&&!row.receipt_closed)candidates.push('receive');
+    if(buyer&&['SHIPPED','PARTIAL_SHIPPED','PARTIAL'].includes(row.state)&&!row.receipt_closed)candidates.push('receive');
     if(buyer&&['PARTIAL','RECEIVED'].includes(row.state)){
         candidates.push('requestChange','invoice');
         if(row.billed===row.received&&(row.state==='RECEIVED'||row.receipt_closed))candidates.push('settle');
     }
-    if(buyer&&row.state==='SETTLED'&&!row.erp_verified)candidates.push('erp');
-    return candidates.filter(allowed);
+    if(buyer&&row.state==='SETTLED'){candidates.push('requestChange');if(!row.erp_verified)candidates.push('erp');}
+    return candidates.filter(op=>allowed(op)&&!(op==='pay'&&(row.installment||row.checkout_funding))&&!(op==='cancel'&&(row.checkout_funding?.pending||row.checkout_funding?.captured)));
 }
 function claimKind(value) {
     return ({CHANGE:'수량 변경',CANCEL:'취소',SHORTAGE:'부족분',DAMAGE:'파손 반품',RETURN:'반품',SUPPLIER:'공급업체',CUSTOMER:'고객사',BOTH:'공급업체·고객사'})[value]||value;
@@ -311,7 +360,7 @@ function renderTasks() {
         if(perspective==='BUY'&&!own(row,'buyer')||perspective==='SELL'&&!own(row,'seller'))continue;
         const steps=taskActions(row);
         const canStartPg=own(row,'buyer')&&allowed('pay')&&row.state==='APPROVED'&&!hasClaim(row.id);
-        const canManagePg=own(row,'buyer')&&allowed('pay')&&hasPgAttempt(row)&&['PAYMENT_PENDING','PAID','SHIPPED','PARTIAL','RECEIVED'].includes(row.state);
+        const canManagePg=own(row,'buyer')&&allowed('pay')&&hasPgAttempt(row)&&['PAYMENT_PENDING','CHECKOUT_PENDING','DEPOSIT_PAID','PAID','SHIPPED','PARTIAL','RECEIVED'].includes(row.state);
         if(!steps.length&&!hasClaim(row.id)&&!canStartPg&&!canManagePg)continue;
         count++;
         const card=element('article',null,'business-task');
@@ -324,7 +373,7 @@ function renderTasks() {
         for(const op of steps)controls.append(button(actions[op][0]+' · 내용 확인',()=>startAction(op,row.id),op!=='approve'));
         if(canStartPg||canManagePg){
             const link=element('a',canStartPg?'PG 테스트 결제':'PG 결제·환불 관리','business-button');
-            link.href='/preview/business/payment?org='+encodeURIComponent($('org').value)+'&order='+encodeURIComponent(row.id);
+            link.href='/preview/business/payment?org='+encodeURIComponent($('org').value)+(row.installment||row.checkout_funding?'&mode=combined':'&order='+encodeURIComponent(row.id));
             controls.append(link);
         }
         if(!hasPgAttempt(row)&&['PAID','SHIPPED','PARTIAL','RECEIVED','SETTLED'].includes(row.state)){
@@ -366,6 +415,7 @@ function renderTasks() {
         const card=element('article',null,'business-task');
         card.append(element('strong',claimKind(row.kind)+' 처리 요청'));
         card.append(element('p',row.reason+' · 수량 '+quantity(row.qty,activeOrder(row.ord)?.unit)+(row.packs?' · 변경 후 '+row.packs+'포장':'')+' · '+row.ord));
+        if (row.resolution_due) card.append(element('p', '조치 기한 · ' + row.resolution_due));
         card.append(button('요청 확인·합의 처리',()=>startAction('resolveClaim',row.id)));
         $('tasks').append(card);count++;
     }
@@ -385,7 +435,7 @@ function value(key,v,row={}) {
     if(['price','paid','amount','shipping','기간 예산','예산 잔액','검수 기준 구매지출','전체 검수 기준 구매지출','조회 조건 검수금액'].includes(key)||key.endsWith('금액'))return money(v);
     if(['org','seller','buyer','partner','owner'].includes(key))return nameOf(v);
     if(key==='sku')return nameOf(v);
-    if(['created','updated','at'].includes(key)&&String(v).length>10){
+    if(['created','updated','at','completed_at'].includes(key)&&String(v).length>10){
         const timestamp=String(v).includes('T')?v:String(v).replace(' ','T')+'Z';
         return new Date(timestamp).toLocaleString('ko-KR',{timeZone:'Asia/Seoul'})+' (한국시간)';
     }
@@ -429,7 +479,7 @@ const tableColumns = {
     '대체안':['id','oldsku','newsku','allergens','state'],'정산원장':['ord','kind','amount','id'],
     '보험':['kind','expires','reference','id'],'거래처':['name','kind','contact','phone','address','terms','note'],
     '견적요청':['name','buyer','seller','spec','qty','unit','delivery','state','id'],
-    '변경요청':['id','ord','kind','reason','qty','packs','state','resolution'],
+    '변경요청':['id','ord','kind','reason','qty','packs','state','resolution_due','resolution','completed_at'],
     '가격협의':['quote','price','reason','state','response','id'],
     'PG 결제':['order','name','amount','refunded','state','id'],
     '승인 문서':['name','version','state','id']
@@ -489,6 +539,11 @@ async function refresh(initial=false) {
             for(const org of orgs)$('org').add(new Option(org.name+' · '+org.id+' · '+roles[org.role],org.id));
             if(orgs.some(r=>r.id===previous))$('org').value=previous;
         }
+        const selectedOrg = orgs.find(item => item.id === $('org').value);
+        const oldOrg = organizations.find(item => item.id === requestedOrg);
+        if (section === 'partners' && (selectedOrg?.id !== oldOrg?.id || selectedOrg?.role !== oldOrg?.role)) {
+            $('org').dispatchEvent(new Event('smartnf-org-context'));
+        }
         organizations=orgs;
         const org=$('org').value;
         try{sessionStorage.setItem(orgStorage,org);}catch{/* Storage can be disabled. */}
@@ -500,8 +555,16 @@ async function refresh(initial=false) {
         }
         if(version!==revision)return;
         data=next;
-        if(initial){buildActions();draw();}
-        syncSelects();
+        if(initial){
+            buildActions();
+            if(!openedAction){
+                const target=new URLSearchParams(location.search).get('action');
+                if(['stock','warehouse'].includes(target)&&[...$('action').options].some(o=>o.value===target))$('action').value=target;
+                openedAction=true;
+            }
+            draw();
+        }
+        syncSelects();formContext();
         const taskSnapshot=JSON.stringify([role(),$('perspective').value,data['거래'],data['변경요청'],data['견적요청'],data['견적'],data['가격협의']]);
         if(initial||taskSnapshot!==lastTaskSnapshot){renderTasks();lastTaskSnapshot=taskSnapshot;}
         renderNotices();
@@ -533,6 +596,7 @@ async function poll() {
     }
     timer=setTimeout(poll,5000);
 }
+window.addEventListener('smartnf-business-changed',()=>{if(!document.hidden)refresh().catch(error);});
 async function loadReport() {
     const filter=Object.fromEntries(new FormData($('report-form')));
     const org=$('org').value;
@@ -541,13 +605,13 @@ async function loadReport() {
     reportCsv=result.csv;reportFilter=filter;
     $('export-report').disabled=false;$('export-excel').disabled=false;
     $('report-result').replaceChildren();
-    table($('report-result'),'기간 실적',result['집계'],[['구분','구분'],['주문건수','주문 건수'],['취소건수','취소 건수'],...['주문금액','검수금액','정산금액','PG정산예정금액','수수료','순결제금액'].map(k=>[k,k,money])]);
+    table($('report-result'),'기간 실적',result['집계'],[['구분','구분'],['주문건수','주문 건수'],['취소건수','취소 건수'],...['주문금액','검수금액','정산금액','PG정산예정금액','수수료','순결제금액','주문미결제금액','공급자지급완료금액','공급자미지급예정금액','지급회수협의금액'].map(k=>[k,k,money])]);
     table($('report-result'),'거래처·상품별 실적',result['거래처·상품별'],[['구분','구분'],['거래처','거래처'],['상품','상품'],['주문건수','주문 건수'],...['주문금액','검수금액','정산금액'].map(k=>[k,k,money])]);
     detailResult($('report-result'),'기간 예산',result['예산']);
     table($('report-result'),'거래 상세',result['내역'],[['주문번호','주문번호'],['구분','구분'],['거래처','거래처'],['상품','상품'],['상태','상태',v=>states[v]||v],...['주문금액','검수금액','정산금액'].map(k=>[k,k,money])]);
     $('report-result').append(element('p',result['기준'],'business-note'));
 }
-$('trade-title').textContent=({shop:'식재료 탐색·견적',partners:'거래처·상품 관리',orders:'구매·주문 관리',purchase:'발주·재고 관리',jobs:'정산·업무 대조'})[section]||'스마트 푸드 거래 업무';
+$('trade-title').textContent=({shop:'식자재 상품·견적',partners:'거래처·상품 관리',orders:'구매·주문 관리',purchase:'발주·재고 관리',jobs:'정산·업무 대조'})[section]||'스마트 푸드 거래 업무';
 $('trade-form').onsubmit=async event=>{
     event.preventDefault();
     if(busy||loading)return;
@@ -562,14 +626,19 @@ $('trade-form').onsubmit=async event=>{
         const result=await mutate(op,payload);
         $('result').replaceChildren();detailResult($('result'),actions[op][0]+' 결과',result);
         $('message').textContent='처리했습니다.';
-        draw();
-        busy=false;
-        await refresh(true);
+        if(op==='warehouse'&&result.id&&stockDraft?.org===$('org').value){
+            data['창고']=[...(data['창고']||[]),{id:result.id,org:$('org').value,name:payload.name,zone:payload.zone}];
+            resumeStock(stockDraft,result.id);
+            $('message').textContent='창고를 등록했습니다. 입력하던 로트 정보와 새 창고를 확인한 뒤 로트 입고를 누르세요.';
+            busy=false;await refresh();
+        }else{
+            draw();busy=false;await refresh(true);
+        }
         if(op==='register'&&result.id){$('org').value=result.id;await refresh(true);}
     }catch(e){error(e);}
-    finally{busy=false;$('execute').disabled=false;$('org').disabled=false;$('action').disabled=false;}
+    finally{busy=false;$('execute').disabled=false;$('org').disabled=false;$('action').disabled=false;formContext();}
 };
-$('action').onchange=draw;
+$('action').onchange=()=>{stockDraft=null;draw();};
 $('fields').addEventListener('input',()=>{dirty=true;formContext();});
 $('fields').addEventListener('change',event=>{
     dirty=true;
@@ -582,11 +651,11 @@ $('fields').addEventListener('change',event=>{
     syncSelects();formContext();
 });
 $('org').onchange=async()=>{
-    revision++;
+    revision++;stockDraft=null;
     try{lastRequest=null;await refresh(true);$('result').replaceChildren();$('report-result').replaceChildren();reportCsv='';reportFilter=null;$('export-report').disabled=true;$('export-excel').disabled=true;}
     catch(e){error(e);}
 };
-$('perspective').onchange=()=>{buildActions();draw();renderTasks();};
+$('perspective').onchange=()=>{stockDraft=null;buildActions();draw();renderTasks();};
 $('show-notices').onclick=()=>{
     $('notice-list').hidden=!$('notice-list').hidden;
     $('show-notices').textContent=$('notice-list').hidden?'알림 펼치기':'알림 접기';

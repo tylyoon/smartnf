@@ -24,12 +24,15 @@ public class SimulatorMealCodec {
    }dishes.add(new SimulatorPlanModels.Dish(dish.name(),dish.servings(),List.copyOf(ingredients)));
   }
   var result=RecipeNutritionController.calculate(new RecipeNutritionController.Meal("저장한 한 끼",1,amounts),true,confirmed);
-  return new SimulatorPlanModels.Saved(input,List.copyOf(dishes),result.nutrients(),result.coverage(),result.aiCoverage(),result.total(),java.time.Instant.now().toString());
+  return new SimulatorPlanModels.Saved(input,List.copyOf(dishes),result.nutrients(),result.coverage(),result.aiCoverage(),result.total(),java.time.Instant.now().toString(),
+   input.criteria()==null?null:input.criteria().evidence());
  }
  public String encode(SimulatorPlanModels.Saved value){return json.writeValueAsString(value);}
  public SimulatorPlanModels.Saved decode(String value){return json.readValue(value,SimulatorPlanModels.Saved.class);}
- public static String inputHash(SimulatorPlanModels.Input value){Object canonical=value;
+ private record LegacyInput(String meal,List<SimulatorPlanModels.DishInput> dishes){}
+ public static String inputHash(SimulatorPlanModels.Input value){
+  Object canonical=value.criteria()==null?new LegacyInput(value.meal(),value.dishes()):value;
   if(value.dishes().stream().flatMap(d->d.ingredients().stream()).allMatch(i->i.quantities()==null||i.quantities().isEmpty())){
-   var body=new LinkedHashMap<String,Object>();body.put("meal",value.meal());var dishes=new ArrayList<Object>();for(var d:value.dishes()){var dish=new LinkedHashMap<String,Object>();dish.put("name",d.name());dish.put("servings",d.servings());var items=new ArrayList<Object>();for(var i:d.ingredients()){var item=new LinkedHashMap<String,Object>();item.put("foodId",i.foodId());item.put("grams",i.grams());items.add(item);}dish.put("ingredients",items);dishes.add(dish);}body.put("dishes",dishes);canonical=body;
+   var body=new LinkedHashMap<String,Object>();body.put("meal",value.meal());var dishes=new ArrayList<Object>();for(var d:value.dishes()){var dish=new LinkedHashMap<String,Object>();dish.put("name",d.name());dish.put("servings",d.servings());var items=new ArrayList<Object>();for(var i:d.ingredients()){var item=new LinkedHashMap<String,Object>();item.put("foodId",i.foodId());item.put("grams",i.grams());items.add(item);}dish.put("ingredients",items);dishes.add(dish);}body.put("dishes",dishes);if(value.criteria()!=null)body.put("criteria",value.criteria());canonical=body;
   }return MyRecipeService.fingerprint(JsonMapper.builder().build().writeValueAsString(canonical));}
 }

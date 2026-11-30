@@ -4,3 +4,63 @@
 
 .pm-chart-scroll{max-width:100%;overflow-x:auto}.pm-chart-scroll svg{min-width:560px}.pm-chart-scroll:focus-visible{outline:3px solid #157564;outline-offset:3px}
 .pm-daily-action{border-bottom:1px solid #d6e5df;padding:12px 0;margin-bottom:16px}.pm-daily-fields{margin:20px 0}.personal-mypage fieldset{min-width:0}.pm-daily-action label,.pm-daily-fields label{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}.personal-mypage form textarea{display:block;width:100%;box-sizing:border-box;min-height:72px;font:inherit;border:1px solid #9cb7ad;border-radius:8px;padding:10px}.pm-daily-fields input,.pm-daily-fields select,.pm-daily-action select{font:inherit;min-height:44px;padding:10px;border:1px solid #9cb7ad;border-radius:8px}.personal-mypage input:focus-visible,.personal-mypage select:focus-visible{outline:3px solid #157564;outline-offset:3px}
+
+.pm-external-option { display: flex; align-items: center; gap: .6rem; min-height: 2.75rem; }
+.pm-external-option input { flex: none; }
+.plan-saved-criteria { padding-block: .5rem; overflow-wrap: anywhere; }
+.plan-saved-criteria > summary { min-height: 2.75rem; padding-block: .55rem; cursor: pointer; }
+.pm-editor button:focus-visible, .pm-editor input:focus-visible, .plan-saved-criteria summary:focus-visible {
+  outline: 3px solid #146650; outline-offset: 2px;
+}
+@media (max-width: 40rem) {
+  .mypage-integrated .pm-grid > *, .mypage-integrated .plan-simulation { min-width: 0; overflow-wrap: anywhere; }
+  .mypage-integrated .smart-personal-nav { margin-inline: .5rem; }
+  .mypage-integrated .smart-nav-heading { flex-wrap: wrap; gap: .5rem; }
+  .mypage-integrated .pm-actions button { min-height: 2.75rem; }
+}
+
+.mypage-integrated .pm-editor .pm-external-option,
+.mypage-integrated .pm-editor .pm-options label {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: .55rem;
+  min-height: 2.75rem;
+  margin: 0;
+  padding: .4rem .5rem;
+  text-align: start;
+  cursor: pointer;
+}
+.mypage-integrated .pm-editor .pm-external-option {
+  width: fit-content;
+  margin-top: .4rem;
+}
+.mypage-integrated .pm-editor label > input[type="checkbox"] {
+  display: inline-block;
+  flex: 0 0 1rem;
+  width: 1rem;
+  min-width: 1rem;
+  height: 1rem;
+  margin: 0;
+  accent-color: #176b55;
+}
+.mypage-integrated .pm-editor .pm-external-help {
+  margin: 0 0 .65rem 2rem;
+  overflow-wrap: anywhere;
+}
+.mypage-integrated .pm-editor .pm-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: .25rem .65rem;
+}
+.mypage-integrated .pm-editor fieldset { min-inline-size: 0; margin-inline: 0; }
+.mypage-integrated .pm-editor label:focus-within {
+  outline: 2px solid #146650;
+  outline-offset: 2px;
+  border-radius: .35rem;
+}
+@media (max-width: 32rem) {
+  .mypage-integrated .pm-editor { padding: .85rem; }
+  .mypage-integrated .pm-editor .pm-actions > button { flex: 1 1 9rem; }
+}

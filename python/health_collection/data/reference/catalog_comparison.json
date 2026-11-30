@@ -1,0 +1,36 @@
+{
+  "schema_version": "0.1",
+  "compared_on": "2026-10-22",
+  "approval_export_complete": false,
+  "approval_export_stop_reason": "REPEATED_PAGE",
+  "approval_observed_count": 668,
+  "public_count": 669,
+  "common_count": 666,
+  "approval_only": [
+    {
+      "content_id": "5241",
+      "title": "갑상선 양성 종양"
+    },
+    {
+      "content_id": "6574",
+      "title": "생활 속의 환경호르몬(내분비교란 물질)"
+    }
+  ],
+  "public_only": [
+    {
+      "content_id": "5283",
+      "title": "홍역, 볼거리, 풍진"
+    },
+    {
+      "content_id": "6808",
+      "title": "전해질 이상(고칼륨혈증)"
+    },
+    {
+      "content_id": "6809",
+      "title": "전해질 이상(고나트륨혈증)"
+    }
+  ],
+  "non_whitespace_title_differences": [],
+  "clinical_approval": false,
+  "note": "부분 승인 목록 관찰 결과. 목록 미관찰을 미승인으로 단정하지 않음."
+}

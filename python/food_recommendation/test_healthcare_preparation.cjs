@@ -1,0 +1,14 @@
+'use strict';
+const fs=require('fs'),path=require('path'),vm=require('vm'),assert=require('assert');
+const root=path.resolve(__dirname,'../..'),base=path.join(root,'src/main/resources/static/js'),ctx={window:{}};vm.createContext(ctx);
+for(const name of ['selected-living-data','food-data-quality'])vm.runInContext(fs.readFileSync(path.join(base,name+'.js'),'utf8'),ctx);
+const D=ctx.window.SmartNFSelectedLivingData,Q=ctx.window.SmartNFFoodDataQuality,q=Q.validate(JSON.parse(fs.readFileSync(path.join(base,'data/healthcare-quality-v1.json'))));
+assert.equal(Object.keys(q.recipe_quality).length,1156);assert.equal(q.health_source_holds.length,5);
+for(const id of ['33','36','2980','691','692','831'])assert(!Q.allowed(q,id));assert(Q.allowed(q,'235'));assert.throws(()=>Q.allowed(q,'99999999'));
+const samples=[{recipe_id:'1',name:'오이 반찬',ingredients_raw:'오이 반찬\n오이고추 10g, 소금 1g',steps:[{}]},{recipe_id:'2',name:'오이 무침',ingredients_raw:'오이 무침\n오이 100g, 소금 1g',steps:[{}]},{recipe_id:'3',name:'오이 찜',ingredients_raw:'',steps:[{}]}];
+assert.equal(JSON.stringify(D.ingredientRecipes({id:'rda_10_4:1',name:'오이, 생것'},samples).map(x=>x.recipe_id)),JSON.stringify(['2']));
+assert.equal(D.ingredientRecipes({id:'mfds_dishes:1',name:'오이'},samples).length,0);
+const all=JSON.parse(fs.readFileSync(path.join(base,'data/meal-recipes/lifestyle.json'))).recipes.filter(r=>Q.allowed(q,r.recipe_id));
+const tofu=D.ingredientRecipes({id:'rda_10_4:1',name:'두부'},all);assert(tofu.length>0);assert(!tofu.some(r=>['33','36','2980'].includes(String(r.recipe_id))));
+const guide=JSON.parse(fs.readFileSync(path.join(base,'data/recommendation-guide-v1.json')));assert.equal(guide.quality_version,q.version);for(const food of guide.foods.filter(f=>f.id.startsWith('mfds_recipes:')))assert(Q.allowed(q,food.source_code));
+console.log('PASS: 1156 quality states; six held recipes excluded; five health source holds; exact ingredient boundaries; no dish-to-recipe inference; quality snapshot alignment.');

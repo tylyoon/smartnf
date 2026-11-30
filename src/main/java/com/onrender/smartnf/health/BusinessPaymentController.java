@@ -24,8 +24,12 @@ public class BusinessPaymentController {
     public ResponseEntity<String> payment(Authentication auth, @PathVariable String action,
                                            @RequestBody String json) throws Exception {
         long member = members.id(auth);
-        if (!Set.of("config", "prepare", "status", "confirm", "sync", "cancel", "refund", "release").contains(action)
+        if (!Set.of("config", "prepare", "status", "confirm", "sync", "cancel", "refund", "release", "planSet", "planAccept", "checkoutList", "checkoutPreview", "checkoutPrepare", "checkoutStatus", "checkoutConfirm", "checkoutSync", "checkoutRelease", "checkoutRefund", "checkoutRetry").contains(action)
                 || json.length() > 16384) return ResponseEntity.badRequest().build();
+        try {
+            var input = mapper.readTree(json);
+            if (input == null || !input.isObject()) return ResponseEntity.badRequest().build();
+        } catch (tools.jackson.core.JacksonException invalid) { return ResponseEntity.badRequest().build(); }
         return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(run(member, action, json, 60));
     }
 
@@ -43,7 +47,7 @@ public class BusinessPaymentController {
                 .cacheControl(CacheControl.noStore()).body("{}");
     }
 
-    private String run(long member, String action, String json, int timeout) throws Exception {
+    protected String run(long member, String action, String json, int timeout) throws Exception {
         var output = Files.createTempFile("smartnf-payment-", ".json");
         Process process = null;
         try {

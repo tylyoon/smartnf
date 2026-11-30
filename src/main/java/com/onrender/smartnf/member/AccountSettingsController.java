@@ -12,10 +12,10 @@ import com.onrender.smartnf.health.CurrentHealthMember;
 @Controller
 @RequestMapping("/mypage/account")
 public class AccountSettingsController {
- private final AccountSettingsService service;private final CurrentHealthMember current;
- public AccountSettingsController(AccountSettingsService service,CurrentHealthMember current){this.service=service;this.current=current;}
+ private final AccountSettingsService service;private final CurrentHealthMember current;private final AccountProofService proofs;
+ public AccountSettingsController(AccountSettingsService service,CurrentHealthMember current,AccountProofService proofs){this.service=service;this.current=current;this.proofs=proofs;}
  private long version(Authentication auth){return AccountIdentity.version(auth.getPrincipal());}
- @GetMapping String page(Authentication auth,Model model){model.addAttribute("account",service.snapshot(current.id(auth),version(auth)));return "account/settings";}
+ @GetMapping String page(Authentication auth,Model model){long id=current.id(auth);model.addAttribute("account",service.snapshot(id,version(auth)));model.addAttribute("securityEvents",proofs.events(id));return "account/settings";}
  private String finish(AccountSettingsService.Result result,Authentication auth,HttpServletRequest request,HttpServletResponse response,RedirectAttributes flash){
   if(result.logout()){new SecurityContextLogoutHandler().logout(request,response,auth);return "redirect:/login?accountUpdated";}
   flash.addFlashAttribute("accountMessage",result.message());return "redirect:/mypage/account";

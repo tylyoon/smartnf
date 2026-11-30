@@ -1,0 +1,3 @@
+<!DOCTYPE html><html lang="ko" xmlns:th="http://www.thymeleaf.org"><body>
+<nav th:fragment="navigation" class="smart-admin-tabs" aria-label="관리 영역"><a th:each="item : ${adminSections}" th:href="${item.href()}" th:text="${item.label()}" th:attr="aria-current=${adminPath == item.href() ? 'page' : null}"></a></nav>
+</body></html>

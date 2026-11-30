@@ -20,8 +20,19 @@ public class BusinessDocumentController {
     @PostMapping(value="/{action}", produces=MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<String> process(Authentication auth,@PathVariable String action,@RequestBody String json) throws Exception {
         long member = members.id(auth);
-        if (!Set.of("list","upload","get","save","approve","send","excel").contains(action) || json.length()>7_000_000)
+        if (!Set.of("list","upload","get","save","saveDraft","preview","approve","send","excel","retryExtraction","health","probe","original","history","processPending","sample").contains(action) || json.length()>7_000_000)
             return ResponseEntity.badRequest().build();
+        var mapper = tools.jackson.databind.json.JsonMapper.builder().build();
+        var tree = mapper.readTree(json);
+        if (tree == null || !tree.isObject()) return ResponseEntity.badRequest().build();
+        var body = (tools.jackson.databind.node.ObjectNode) tree;
+        body.put("_queue", true);
+        body.put("_reviewContract", true);
+        json = mapper.writeValueAsString(body);
+        return runWorker(member,action,json);
+    }
+
+    protected ResponseEntity<String> runWorker(long member,String action,String json) throws Exception {
         var output = Files.createTempFile("smartnf-document-", ".json");
         Process process = null;
         try {

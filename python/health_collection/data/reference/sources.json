@@ -1,0 +1,168 @@
+{
+  "schema_version": "0.1",
+  "checked_at": "2026-10-22",
+  "purpose": "혈압 정보 확보 1차: 출처/메타데이터/검토 목록. 서비스용 콘텐츠가 아님",
+  "sources": [
+    {
+      "source_id": "kdca-bp-6765",
+      "title": "고혈압",
+      "url": "https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6765",
+      "provider": "질병관리청 국가건강정보포털",
+      "kind": "health",
+      "topics": [
+        "measurement",
+        "salt",
+        "balanced",
+        "movement",
+        "weightcare",
+        "alcohol",
+        "smoking"
+      ],
+      "checked_at": "2026-10-22",
+      "checked_via": "official_page_research",
+      "published_at_observed": null,
+      "updated_at_observed": "2026-10-21",
+      "rights_status": "review_required",
+      "clinical_status": "not_approved",
+      "runtime_enabled": false,
+      "body_archive_allowed": false
+    },
+    {
+      "source_id": "kdca-diet-6855",
+      "title": "고혈압 환자의 식이요법",
+      "url": "https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6855",
+      "provider": "질병관리청 국가건강정보포털",
+      "kind": "health",
+      "topics": [
+        "salt",
+        "balanced",
+        "weightcare",
+        "alcohol",
+        "smoking"
+      ],
+      "checked_at": "2026-10-22",
+      "checked_via": "official_page_research",
+      "published_at_observed": null,
+      "updated_at_observed": "2026-09-28",
+      "rights_status": "review_required",
+      "clinical_status": "not_approved",
+      "runtime_enabled": false,
+      "body_archive_allowed": false
+    },
+    {
+      "source_id": "kdca-home-68",
+      "title": "고혈압에 관한 궁금증",
+      "url": "https://health.kdca.go.kr/healthinfo/biz/health/ntcnInfo/healthSourc/thtimtCntnts/thtimtCntntsView.do?thtimt_cntnts_sn=68",
+      "provider": "질병관리청 국가건강정보포털",
+      "kind": "health",
+      "topics": [
+        "measurement",
+        "home_bp",
+        "medication_context"
+      ],
+      "checked_at": "2026-10-22",
+      "checked_via": "official_page_research",
+      "published_at_observed": null,
+      "updated_at_observed": null,
+      "rights_status": "review_required",
+      "clinical_status": "not_approved",
+      "runtime_enabled": false,
+      "body_archive_allowed": false
+    },
+    {
+      "source_id": "kdca-older-6698",
+      "title": "노인 고혈압",
+      "url": "https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6698",
+      "provider": "질병관리청 국가건강정보포털",
+      "kind": "health",
+      "topics": [
+        "older_adults",
+        "limitations"
+      ],
+      "checked_at": "2026-10-22",
+      "checked_via": "official_page_research",
+      "published_at_observed": null,
+      "updated_at_observed": null,
+      "rights_status": "review_required",
+      "clinical_status": "not_approved",
+      "runtime_enabled": false,
+      "body_archive_allowed": false
+    },
+    {
+      "source_id": "kdca-low-5259",
+      "title": "저혈압",
+      "url": "https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=5259",
+      "provider": "질병관리청 국가건강정보포털",
+      "kind": "health",
+      "topics": [
+        "low_bp",
+        "limitations"
+      ],
+      "checked_at": "2026-10-22",
+      "checked_via": "official_page_research",
+      "published_at_observed": null,
+      "updated_at_observed": null,
+      "rights_status": "review_required",
+      "clinical_status": "not_approved",
+      "runtime_enabled": false,
+      "body_archive_allowed": false
+    },
+    {
+      "source_id": "amc-bp-44",
+      "title": "혈압",
+      "url": "https://health.amc.seoul.kr/health/personal/checkInformation.do?checkno=44",
+      "provider": "서울아산병원 건강증진센터",
+      "kind": "health",
+      "topics": [
+        "office_reference",
+        "classification"
+      ],
+      "checked_at": "2026-10-22",
+      "checked_via": "official_page_research",
+      "published_at_observed": null,
+      "updated_at_observed": null,
+      "rights_status": "review_required",
+      "clinical_status": "not_approved",
+      "runtime_enabled": false,
+      "body_archive_allowed": false
+    },
+    {
+      "source_id": "kdca-rights",
+      "title": "건강정보 활용방법",
+      "url": "https://health.kdca.go.kr/healthinfo/biz/health/portalUseGuidance/hlthinsReqst/hlthinsReqstMth.do?index=1",
+      "provider": "질병관리청 국가건강정보포털",
+      "kind": "policy",
+      "topics": [
+        "copyright",
+        "api_process"
+      ],
+      "checked_at": "2026-10-22",
+      "checked_via": "official_page_research",
+      "published_at_observed": null,
+      "updated_at_observed": null,
+      "rights_status": "review_required",
+      "clinical_status": "not_approved",
+      "runtime_enabled": false,
+      "body_archive_allowed": false
+    },
+    {
+      "source_id": "kdca-api-terms",
+      "title": "OpenAPI 신청",
+      "url": "https://health.kdca.go.kr/healthinfo/biz/health/portalUseGuidance/openApiReqst/openApiReqstRegist.do",
+      "provider": "질병관리청 국가건강정보포털",
+      "kind": "policy",
+      "topics": [
+        "api_terms",
+        "application"
+      ],
+      "checked_at": "2026-10-22",
+      "checked_via": "official_page_research",
+      "published_at_observed": null,
+      "updated_at_observed": null,
+      "rights_status": "review_required",
+      "clinical_status": "not_approved",
+      "runtime_enabled": false,
+      "body_archive_allowed": false
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "release": 300,
+  "base": 299,
+  "date": "2026-11-24",
+  "mainCompilation": "passed-direct-javac-Java21",
+  "junit": {
+    "passed": 28,
+    "skipped": 0
+  },
+  "dom": {
+    "passed": 25,
+    "skipped": 0
+  },
+  "chromium": {
+    "blockedBeforeExecution": 2,
+    "reason": "Unix socket permission denied during process singleton initialization"
+  },
+  "liveGeminiCalled": false,
+  "productionDatabaseAccessed": false,
+  "databaseMigrationAdded": false,
+  "demoFeaturesChanged": false,
+  "files": [
+    {
+      "path": "src/main/java/com/onrender/smartnf/web/RecipeGenerationController.java",
+      "sha256": "e577a8785dcb64a788431ce4db52f2aa1f8bd53bc45e55604eea5b203add3a7c"
+    },
+    {
+      "path": "src/main/java/com/onrender/smartnf/web/SmartAssistantController.java",
+      "sha256": "951da13c68a452c40942f182fd4fcfe7a07d9054b59d76b724d29cc60f85596d"
+    },
+    {
+      "path": "src/main/resources/static/js/smart-assistant.js",
+      "sha256": "00904575ad2e9c3914f254c68ccb212bd2be9eb92208965cadd996582eb109d0"
+    },
+    {
+      "path": "src/main/resources/static/css/smart-assistant.css",
+      "sha256": "ee1e92256c0ee29965ae0455134dc2d6e70be441624a963cd4f34ee47e3a4bea"
+    },
+    {
+      "path": "src/main/resources/static/js/assistant-loader.js",
+      "sha256": "e5d3e560ec5c61c59dfe907d9164998d7e1aaf2c6ce75ae3455d6fb5122ff845"
+    },
+    {
+      "path": "docs/SmartNF_IMPROVEMENTS.md",
+      "sha256": "7be064fbe851abff1239856cfa337e9771b30e608a1b70f7ba6c44d62e6afa9e"
+    },
+    {
+      "path": "src/main/resources/templates/fragments/layout.html",
+      "sha256": "091e7585de82b7b9207ffb5e356f37d7a196e16a155643828065722ccaeb7559"
+    },
+    {
+      "path": "tests/services297-dom.test.cjs",
+      "sha256": "40eeb7c8347c42bf5a7cc0d2acce0367afb0e4d1b0428870f8954e72ce319da7"
+    },
+    {
+      "path": "src/main/java/com/onrender/smartnf/web/SmartRecipeAssistant.java",
+      "sha256": "1021a82c92ad2499d747cb84368eee6d8465f24ad84bb4165707b3ecd5fba460"
+    },
+    {
+      "path": "src/main/resources/static/js/assistant-recipes.js",
+      "sha256": "78b8c54e83b5b1453b6233bea6ea12c8eb0bd2a79c75ef0341c2542e855a5132"
+    },
+    {
+      "path": "src/test/java/com/onrender/smartnf/web/SmartRecipeAssistantTests.java",
+      "sha256": "cbaac111aa39b4561609dd16ae640c06c0e00e5af25a4bedb4a06272528ea925"
+    },
+    {
+      "path": "tests/assistant-recipes300.test.cjs",
+      "sha256": "edb143128c17ff755df3ac6c377a1074d4b928882165e8a4f868f7d20ba3fc56"
+    },
+    {
+      "path": "tests/assistant-recipes300-browser.test.cjs",
+      "sha256": "14c311a314cba02a9dc2b7c9e5cab0128b394db1532dbc8d3f19c28ab03d360b"
+    },
+    {
+      "path": "docs/SMARTNF_CHAT_RECIPES_300_APPLY.md",
+      "sha256": "3b943a1f1125159d7f87c2d233471d394738b097ffbd86b16f6b2430536f8704"
+    },
+    {
+      "path": "docs/SMARTNF_CHAT_RECIPES_300_REPORT.md",
+      "sha256": "cf640ddf05bc94e7b5193dcd3a324bf8fa163251622e7bb3701199a3619357ee"
+    }
+  ]
+}

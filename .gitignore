@@ -65,3 +65,10 @@ dist/
 
 # Private source recheck results
 /python/data_audit/data/source_rechecks/
+
+# Business private data, evidence, backups and local service output
+/data/business/
+/data/business-documents/
+/logs/
+*.snfbak
+*.before-pg-*

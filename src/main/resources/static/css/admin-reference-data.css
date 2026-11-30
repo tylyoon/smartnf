@@ -1,0 +1,7 @@
+.reference-breadcrumb{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:24px;font-size:.9rem;line-height:1.6}
+.reference-table-wrap{max-width:100%;overflow-x:auto;border:1px solid #c8ded0;border-radius:12px;background:#fff}
+.reference-table{width:100%;min-width:650px;border-collapse:collapse;text-align:left;line-height:1.6}
+.reference-table caption{text-align:left;padding:16px;font-size:.9rem;color:#426454}
+.reference-table th,.reference-table td{padding:14px 16px;border-top:1px solid #dce8df;vertical-align:top}
+.reference-table thead{background:#edf5ef}
+.reference-table-wrap:focus-visible{outline:3px solid #2d8aab;outline-offset:3px}

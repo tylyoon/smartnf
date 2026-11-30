@@ -1,0 +1,23 @@
+{
+  "java21MainSources": 152,
+  "targetJUnitPassed": 13,
+  "businessTemplatesRendered": 11,
+  "fullGradle": {
+    "completed": false,
+    "reason": "Gradle distribution download failed: network unreachable"
+  },
+  "actualMySQLMigration35": {
+    "completed": false,
+    "reason": "No test MySQL server configured"
+  },
+  "browserVisual": {
+    "completed": false,
+    "reason": "Chromium process singleton socket denied"
+  },
+  "dockerBuild": {
+    "completed": false,
+    "reason": "Docker engine not available"
+  },
+  "realNewInstallmentOrBundlePgCalls": false,
+  "userPcApplied294": false
+}

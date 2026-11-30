@@ -1,0 +1,41 @@
+{
+  "release": 295,
+  "baseRelease": 294,
+  "scope": "BUSINESS_UI_USABILITY",
+  "node": {
+    "tests": 84,
+    "passed": 84,
+    "failed": 0,
+    "skipped": 0,
+    "newTests": 6
+  },
+  "templates": {
+    "engine": "SpringTemplateEngine",
+    "rendered": 11,
+    "sharedNavigationPresent": true,
+    "duplicateIds": 0,
+    "localAnchorsResolved": true
+  },
+  "modifiedJavaScriptSyntax": "PASS",
+  "serverOrSchemaChanges": false,
+  "fullGradleRerun": false,
+  "pythonRegressionRerun": false,
+  "browserVisualVerified": false,
+  "userPcApplied295": false,
+  "externalCallsDuringVerification": 0,
+  "preservedUserPc294Evidence": {
+    "firstCheckoutPaid": 3620,
+    "potatoDeposit": 1200,
+    "potatoBalancePaid": 2799,
+    "tofuRefundConfirmed": 2420,
+    "operationPending": 0,
+    "openOperationAlerts": 0,
+    "restoreDrill": {
+      "tables": 61,
+      "rows": 1037,
+      "documents": 3,
+      "valuesMatched": true,
+      "productionWritten": false
+    }
+  }
+}

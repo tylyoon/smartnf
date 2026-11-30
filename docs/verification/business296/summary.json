@@ -1,0 +1,39 @@
+{
+  "release": 296,
+  "cumulativeBaseReleases": [
+    294,
+    295
+  ],
+  "benchmarkScope": "PREVIOUSLY_SEEN_SYNTHETIC_LOCAL_OCR_ONLY",
+  "documents": 6,
+  "before": {
+    "matches": 43,
+    "fields": 133,
+    "rows": 7,
+    "missing": 12,
+    "extra": 0,
+    "summaryHits": 18,
+    "summaryFields": 24
+  },
+  "after": {
+    "matches": 133,
+    "fields": 133,
+    "rows": 19,
+    "missing": 0,
+    "extra": 0,
+    "summaryHits": 24,
+    "summaryFields": 24
+  },
+  "multipleInvoicePdfStillReview": true,
+  "newPythonTests": 29,
+  "pythonPassed": 327,
+  "nodePassed": 84,
+  "fixtureBytesUnchanged": true,
+  "realExternalServiceCalls": 0,
+  "nativeVisionMeasured": false,
+  "userPcApplied296": false,
+  "fullGradleExecuted": false,
+  "serverSchemaChanged": false,
+  "realBusinessDocumentAccuracyMeasured": false,
+  "browserVisualVerified": false
+}

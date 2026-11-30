@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<meta name="_csrf" th:content="${_csrf.token}"><meta name="_csrf_header" th:content="${_csrf.headerName}">
+<title th:text="|${adminTitle} · SmartNF|">통합 관리자 · SmartNF</title>
+<link rel="stylesheet" href="/css/site.css"><link rel="stylesheet" href="/css/smart-services.css?v=299">
+</head><body><header th:replace="~{fragments/layout :: header}"></header>
+<main id="main" class="container smart-admin">
+  <p class="smart-eyebrow">SMARTNF / ADMINISTRATION</p><h1 th:text="${adminTitle}">통합 관리자</h1>
+  <p>실제 관리 기능과 영역별 업무 화면을 한곳에서 확인하세요.</p>
+  <nav th:replace="~{fragments/admin-sections :: navigation}"></nav>
+  <section class="smart-admin-metrics" aria-label="공통 운영 현황"><article th:each="metric : ${adminMetrics}"><h2 th:text="${metric.label()}"></h2><strong th:text="${metric.value()}"></strong><small>현재 저장소 조회 · 조회 불가는 0건과 구분합니다.</small></article></section>
+  <section class="smart-admin-notice"><h2>권한과 정보 범위</h2><p>사이트 관리자와 업체 담당 직무는 별도입니다. 업체 업무는 대상 업체와 직무를 선택한 뒤 실행하세요. 이 화면은 타인의 건강정보 원문·메일 원문·결제 비밀값을 조회하지 않습니다.</p></section>
+  <section class="smart-admin-grid" aria-label="관리 기능"><article th:each="item : ${adminLinks}"><h2 th:text="${item.label()}"></h2><p th:text="${item.help()}"></p><a class="button" th:href="${item.href()}">화면 열기</a></article></section>
+  <section class="smart-admin-notice" th:if="${adminDomain == 'HEALTH'}"><h2>헬스케어 관리 범위</h2><p>연결된 개인 기록 화면은 관리자 본인 자료를 표시합니다. 전체 회원의 건강정보 열람, 영양 기준·동의 문서의 관리자 편집 기능은 아직 제공하지 않습니다.</p><a href="/preview/health/foods">식품 영양 검색</a> · <a href="/preview/health/recommendations">식품·식생활 안내 확인</a></section>
+  <section class="smart-admin-notice" th:if="${adminDomain == 'RECIPE'}"><h2>음식·재료 사진 검토</h2><p>사진 승인·제외·재검색은 기존 검토 화면에서 실행합니다. 사진이 없는 경우 검색 상태와 후보·승인 여부를 구분해 확인하세요.</p></section>
+  <section class="smart-admin-notice" th:if="${adminDomain == 'BUSINESS'}"><h2>연결과 결제 상태</h2><p>기존 문서·메일·발주·재고·결제 기능을 재사용합니다. 테스트 결제를 실제 청구·공급자 송금 완료로 표시하지 않습니다. 외부 ERP는 대상 제품이 정해지지 않아 보류 중입니다.</p></section>
+  <section class="smart-admin-notice"><h2>공통 관리의 후속 범위</h2><p>회원·권한 관리와 해당 변경 이력은 상단 메뉴에서 이용할 수 있습니다. 영양 기준·동의 문서 편집 및 다른 영역의 감사 이력 통합은 후속 개선입니다.</p></section>
+</main><footer th:replace="~{fragments/layout :: footer}"></footer></body></html>

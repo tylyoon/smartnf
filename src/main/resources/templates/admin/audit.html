@@ -1,0 +1,15 @@
+<!DOCTYPE html><html lang="ko" xmlns:th="http://www.thymeleaf.org"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<meta name="_csrf" th:content="${_csrf.token}"><meta name="_csrf_header" th:content="${_csrf.headerName}"><title>회원 권한 변경 이력 · SmartNF</title>
+<link rel="stylesheet" href="/css/site.css"><link rel="stylesheet" href="/css/smart-services.css?v=299"><link rel="stylesheet" href="/css/admin-members.css?v=299"><script defer src="/js/admin-members.js?v=299"></script>
+</head><body><header th:replace="~{fragments/layout :: header}"></header>
+<main id="main" class="container smart-admin" data-admin-workspace="audit">
+<p class="smart-eyebrow">SMARTNF / ROLE CHANGE HISTORY</p><h1>회원 권한 변경 이력</h1><p>이 관리 화면에서 확정한 사이트 관리자 권한 변경과 최종 확인 단계에서 거절된 요청을 조회합니다.</p>
+<nav th:replace="~{fragments/admin-sections :: navigation}"></nav>
+<section class="admin-directory-note"><strong>조회 전용 이력입니다.</strong><p>수행자·대상·변경 전후·사유·결과를 기록합니다. 기존 사진 승인·거래 작업의 전체 이력을 통합한 화면은 아닙니다.</p></section>
+<form id="admin-search" class="admin-filter"><label>대상 회원번호<input id="audit-target" type="number" min="1" inputmode="numeric" placeholder="전체 회원"></label><label>처리 결과<select id="audit-outcome"><option value="ALL">전체</option><option value="SUCCESS">성공</option><option value="DENIED">거절</option></select></label><button type="submit" class="button">조회</button></form>
+<p id="admin-message" role="status" aria-live="polite"></p><p id="admin-summary"></p>
+<div class="admin-table-wrap" tabindex="0" aria-label="권한 변경 이력 가로 스크롤"><table class="admin-directory admin-audit"><thead><tr><th scope="col">시각</th><th scope="col">수행자</th><th scope="col">대상</th><th scope="col">변경</th><th scope="col">결과</th><th scope="col">사유</th></tr></thead><tbody id="admin-rows" data-private><tr><td colspan="6">변경 이력을 불러오고 있습니다.</td></tr></tbody></table></div>
+<nav class="admin-pagination" aria-label="변경 이력 페이지"><button id="admin-prev" type="button" class="button button-outline" disabled>이전</button><span id="admin-page"></span><button id="admin-next" type="button" class="button button-outline" disabled>다음</button></nav>
+<noscript>변경 이력 조회에는 JavaScript가 필요합니다.</noscript>
+</main><footer th:replace="~{fragments/layout :: footer}"></footer></body></html>
