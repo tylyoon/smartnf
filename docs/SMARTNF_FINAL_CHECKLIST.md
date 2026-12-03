@@ -335,3 +335,12 @@ Gradle 9.8.1 오프라인 `assemble`이 성공했습니다. 첫 실행은 기본
 - 변경 파일 · `food-identity.js`, `food-categories.js`, `food-taxonomy.js`, `food-nutrition.js`, `food-choice.js`, `food-guide-policy.js`, `foods.html`, `recommendations.html`, `FoodPlanCatalog.java`, `FoodPlanService.java`, `tools/food-service-types.cjs`, `food-prepared-ingredients.txt`, 관련 테스트 및 관리 문서 두 파일.
 - 검증 · Node 59개, Gradle 관련 18개, assemble 통과. 735개 이동 ID 목록 재생성 일치. 실제 Spring Boot와 Edge에서 1366·1024·390·360·320px 두 화면의 결과·분류·페이징·레이아웃 회귀 검사 통과. 인증된 테스트 계정과 H2에서 삶은 국수를 식재료 탭에서 저장해 MyPage와 새로고침에서 확인했고, 음식 탭 자장면 추가 후 통합 조회했다. 기존 저장, 타입별 임시 선택, 중복 방지, 타 계정 차단 및 CSRF 거부를 확인했다. 초기 Node 실패는 이동 전의 조리 전 식재료 하위분류 통계와 음식 모집단 고정값을 각각 기존 범위·새 범위에 맞게 조정해 해결했고 전체 색인 검사를 추가했다.
 - 사용자 확인 대기 · 운영 계정에서 기존 및 신규 저장 식품 재조회, 모바일 실기기 육안 검증. Gemini, 홈 공백·푸터, UI-013은 기존 보류 상태다.
+
+## 2026-12-03 · UI-012-125~127 분류 확인 필요 공통 이미지
+
+- GitHub `main`과 지정 커밋 `97e07082`의 협의 문서 blob `29cd3c2d4e88d140787737c64ac545bf4399e720`이 일치한다. UI-012-120~124 기록을 보존했다.
+- UI-012-125~126 · 사용자가 제공한 WebP(640×360, 58,162바이트)를 `src/main/resources/static/images/food-catalog/food-classification-review.webp`에 바이트 그대로 복사했고 양쪽 SHA-256이 일치했다. 식재료와 음식의 ‘분류 확인 필요’ 카드가 기존 공통 썸네일의 크기·비율·모서리·선택 강조와 이미지 실패 대체 표시를 사용한다. 카드 명칭·건수와 식품 분류는 유지했다. 건강별 추천 화면에는 해당 대분류 사진 카드가 없으므로 새 카드를 추가하지 않았다.
+- UI-012-127 · 대분류 사진 출처에 ‘AI 생성 이미지 (ChatGPT, 2026-12-03)’를 추가했다. 기존 사진 출처 및 라이선스 링크를 유지했다. 이미지는 로컬 정적 리소스에서 읽는다.
+- 변경 파일 · `food-classification-review.webp`(신규), `food-photo-library.js`, `food-nutrition.js`, `foods.html`, `recommendations.html`, `health-food-browser-check.cjs` 및 관리 문서 두 파일.
+- 검증 · Node 59개, Gradle 관련 검사 18개, assemble 모두 통과. 격리 Spring Boot와 Edge에서 1366·1024·390·360·320px를 실행했다. 두 탭에서 WebP 디코딩(640×360), 인접 카드와 썸네일 폭·높이·크롭·모서리 일치, 제목·건수·출처를 확인했다. 기존 건강별 추천 및 인증 저장·MyPage 조회 회귀 검사도 통과했다.
+- 사용자 확인 대기 · 실제 모바일 기기와 사용자 PC의 육안 비교. 기존 범위 및 보류 사항을 유지한다.
