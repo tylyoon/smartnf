@@ -313,3 +313,13 @@ Gradle 9.8.1 오프라인 `assemble`이 성공했습니다. 첫 실행은 기본
 - 변경 파일 · `food-taxonomy.js`, `food-catalog-ui.js`, `food-nutrition.js`, `food-choice.js`, `food-flow.js`, `food-plan-save.js`, `draft-state.js`, `foods.html`, `recommendations.html`, `frontend/src/mypage-plans.jsx`, `frontend/src/meal-calendar-data.mjs`, `personal-mypage.js` 번들 및 템플릿, `HealthFoodScreensHttpTests.java`, `health-food-browser-check.cjs`, `draft-navigation.test.cjs`, `food-taxonomy.test.cjs`, `food-plan-save-navigation.test.cjs`, 두 관리 문서.
 - 검증 · Node 57개, Gradle 관련 테스트 18개, Gradle assemble 및 MyPage 번들 빌드 통과. 익명 Edge에서 1366·1024·390·360·320px 두 화면을 실행했다. 별도 실제 인증 브라우저는 격리 Spring Boot/H2에서 식재료 저장 → MyPage 표시 및 새로고침 → 음식 탭 추가 저장 → MyPage 통합 재조회까지 확인했다. 기존 계획 1건 포함 식품 ID 3건이 테스트 DB에 남았고 중복 저장 방지, CSRF 없는 쓰기 거부, 미저장 팝업 없음, 동일 계정 임시 복원, 로그아웃 뒤 두 번째 계정의 빈 조회·임시 목록을 확인했다.
 - 사용자 확인 대기 · 운영 계정의 실제 조회 장애 원인과 저장·재조회, 사용자 PC와 모바일 실기기 육안 비교, 대표 원본 확인이 필요한 음식 유형, Gemini 분류 보조(UI-012-45). 홈 하단 공백, 푸터 및 UI-013은 기존 기록을 유지한다.
+
+## 2026-12-03 · UI-012-114~119 대표 영양정보 자동 선정
+
+- GitHub `main`과 지정 커밋 `2b450a46`의 협의 문서 blob `04b5077952fc35b12ce0f1b3979fed062d147c03`이 일치한다. UI-012-97~113의 기록은 보존했다.
+- UI-012-114, 116, 119 · 같은 대표 식품과 주요 유형의 후보에서 유효한 기준량·영양수치를 확인한다. 일반 원본, 확인된 참고 원본, 그 밖의 같은 유형 실제 원본 순으로 평가하고, 각 우선순위 안에서는 고형 100g 또는 액상 100mL 기준, 주요 영양성분 충실도, 원본 ID 순으로 선정한다. 원본 값·ID·기준량·단위·출처·식별 상태를 보존하고 기준량을 환산하지 않는다. 품종·업체별 원본은 참고값으로 안내한다. 실제 0과 결측을 구분하며, 추천·검색에서 이미 허용된 후보 내부에서만 평가한다.
+- UI-012-115, 118 · 동일한 분류 정의로 원본 22,983건을 재처리했다. 식재료 3,366건의 1,706개 유형 중 1,430개(83.82%) → 1,706개(100%), 음식 19,617건의 1,428개 유형 중 588개(41.18%) → 1,428개(100%). 합계 2,018/3,134(64.39%) → 3,134/3,134(100%). 이전 미확정 276개·840개 모두 후보가 여러 건이었으며, 기존 유일 후보 확인 또는 별도 검증 원본 우선 규칙에서 선택되지 않았음을 이전 코드와 실제 데이터로 대조했다. 이번 원본 색인에서 잔여 미확정은 0개다. 후보가 없는 경우, 상태·유형이 섞인 경우, 기준량 또는 유효 영양수치가 없는 경우는 여전히 연결하지 않는다.
+- UI-012-117 · Gemini와 유료 API는 보류 상태다.
+- 변경 파일 · `food-taxonomy.js`, `food-catalog-ui.js`, `food-nutrition.js`, `food-choice.js`, `food-representative-evidence.json`(신규), `tools/food-representative-evidence.cjs`(신규), `foods.html`, `recommendations.html`, `food-taxonomy.test.cjs`, `health-food-browser-check.cjs`, 관리 문서 두 파일. 근거 파일은 원본에서 검증 가능한 수치 개수를 생성하며 원본 영양 자료를 다시 쓰지 않는다.
+- 검증 · 생성 근거 파일의 22,983개 원본 행 재생성과 일치 여부 확인, Node 58개, Gradle 관련 테스트 18개 및 assemble 통과. 실제 Spring Boot와 Edge에서 1366·1024·390·360·320px 두 화면 검증. 격리 인증 테스트 계정과 H2에서 새로 연결된 자장면을 선택해 저장하고 MyPage에서 식재료 및 기존 저장 항목과 함께 재조회했다. 전체 후보 순서 반전 시 동일 ID, 단위와 0·결측 구분, 품종·부위 후보 제한을 검사했다.
+- 사용자 확인 대기 · 운영 계정에서 저장 후 MyPage 조회, 실제 모바일 기기 육안 확인. 기존 헬스케어 홈 하단 공백·푸터 및 UI-013 보류를 유지한다.
