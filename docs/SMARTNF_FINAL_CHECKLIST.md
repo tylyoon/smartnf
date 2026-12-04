@@ -536,3 +536,18 @@ GitHub main의 공통 개발 지침과 협의 문서 f8ace233을 대조했다. �
 - 오프라인 Gradle `assemble test` 선별 회귀 79건과 Node 회귀 70건을 통과했다. Spring Boot 실제 HTTP와 Edge 1366·1024·390·360·320px, 로그인 저장·재조회, 공개 임상 근거 조회를 확인했다. 수량 포맷 추가 후 장보기 선택 테스트의 격리 실행 환경에 신규 의존성이 빠져 2건이 실패했다. 실제 포맷 함수를 테스트에 주입해 기존 단언을 유지하고 작은 양과 정밀도 단언을 추가했다.
 - 수정 파일과 테스트: `food-catalog-ui.js`, `food-nutrition.js`, `food-choice.js`, `food-detail-common.css`, `clinical-guide.mjs`, `recommendations.html`, `diet.html`, `diet-solution.html`, `diet-solution.mjs`, `diet-handoff.css`, `DietDialogue.java`, `DietRequirementController.java`, `GeminiPeriodClient.java`, `food-studio-core.js`, `meal-studio.js`, `SmartNavigation.java`, `layout.html`, `shopping-nav.html`, `shopping.html`, `shopping-offers.html`, `HealthFoodScreensHttpTests.java`, `health-food-browser-check.cjs`, `shopping-selection.test.mjs`. 관리 문서 2개에 같은 결과를 누적했다.
 - 공식 자료: [Gemini API 가격](https://ai.google.dev/gemini-api/docs/pricing), [Gemini API 약관](https://ai.google.dev/gemini-api/terms), [KDIGO 2024](https://kdigo.org/guidelines/ckd-evaluation-and-management/), [ACR 통풍 지침](https://rheumatology.org/gout-guideline).
+
+
+## 2026-12-04 — 신장질환 식품 비교 조건의 동의·암호화 저장 (8a989947)
+
+GitHub main의 공통 개발 지침과 협의 문서를 확인했다. UI-010-214~221 및 UI-018-17의 조건 입력·저장·조회 경로를 구현했다.
+
+- 건강별 식품 선택 가이드와 MyPage에서 조건 화면에 접근한다. 기존 건강정보 저장 동의와 별도로 내부 활용 동의를 확인한다. 조건은 병기, 투석, 성인 및 의료진 확인, 영양불량·대사 불안정 여부, 나트륨 소실 여부 및 선택 체중으로 제한했다.
+- 내부 API `/api/me/health/renal-food`는 인증 계정과 동의를 서버에서 확인한다. V43은 암호화된 조건, 동의 버전·시각, 동시 수정 방지용 개정 번호를 저장한다. 자체 동의 철회 및 건강정보 저장 동의 철회에서 payload를 제거하며 회원 삭제 시 행이 함께 삭제된다. 외부 AI로 보내는 경로는 추가하지 않았다.
+- KDIGO 2024의 적용 조건과 예외에 따라 나트륨 및 단백질 참고치를 계산한다. 투석이나 영양위험 등으로 조회 조건이 충분하지 않은 경우 숫자를 만들지 않는다. 하루 참고 기준은 식품 한 건의 수치 및 사용자별 추천 평가와 분리한다.
+- 저장된 조건에 나트륨 참고 기준이 적용되면 사용자가 지정한 100g당 나트륨 상한과 선택 단백질 상한으로 식품을 비교한다. 검토된 추천 원본 215건(식재료 105건·음식 110건)과 기존 알레르기 검사 결과를 사용하며, 가식부 또는 100g 기준 확인이 가능한 자료에서 나트륨이 낮은 순으로 대표 식재료·음식 각각 최대 5개를 제시한다. 실제 원본 ID의 영양정보로 이동할 수 있다. 하루 기준은 100g당 상한에 자동 대입하지 않았다.
+- **미완료:** 칼륨·인 제한 등 추가 조건 구조화, 추천 자료 밖의 원본 전체 평가, 질환별 종합 추천 엔진 연계, 기타 만성질환 동의·저장·검증 기준 확장(UI-010-222~231 및 UI-018-18), 기존 Gemini 실호출, 4개 입력 경로의 실제 생성·추적, 지속형 개발 DB V43 적용. 실행 환경에서 Gemini 키·모델·무료 프로젝트 확인 설정이 감지되지 않았으며 실제 호출은 0건이다. 사용자 PC 및 실제 지도·판매처 데이터도 이번 검증에 포함되지 않았다.
+- 이전 UI-012-158~180, UI-010-278~284, UI-015-61~65, UI-014-41~53의 구현 및 부분 완료 상태는 유지한다.
+- 변경 파일: `RenalFoodPreferences.java`, `DietClinicalPolicy.java`, `HealthRepository.java`, `V43__add_renal_food_preferences.sql`, `clinical-guide.mjs`, `food-choice.js`, `recommendations.html`, `personal-mypage.html`, `auth-test-schema.sql`, `HealthFoodScreensHttpTests.java`, `health-food-browser-check.cjs`.
+- Gradle `assemble test` 선별 회귀 93건과 Node 70건을 통과했다. 격리 Spring Boot/H2 및 Edge 인증 계정에서 동의→조건 저장→단백질 참고치 확인→원본 식품 비교→페이지 재진입 및 재조회→철회를 확인했다. 공개 화면은 1366·1024·390·360·320px에서 회귀 검증했다. V43과 동일한 DDL을 격리 테스트 DB에 사용했다. 철회에서 저장 DTO를 재사용해 요청 본문에 없는 필수 boolean 역직렬화가 실패하던 문제는 별도 철회 DTO로 수정했다.
+- 공식 자료: [KDIGO 2024](https://kdigo.org/guidelines/ckd-evaluation-and-management/), [Gemini API 가격](https://ai.google.dev/gemini-api/docs/pricing).
