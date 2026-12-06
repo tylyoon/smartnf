@@ -551,3 +551,14 @@ GitHub main의 공통 개발 지침과 협의 문서를 확인했다. UI-010-214
 - 변경 파일: `RenalFoodPreferences.java`, `DietClinicalPolicy.java`, `HealthRepository.java`, `V43__add_renal_food_preferences.sql`, `clinical-guide.mjs`, `food-choice.js`, `recommendations.html`, `personal-mypage.html`, `auth-test-schema.sql`, `HealthFoodScreensHttpTests.java`, `health-food-browser-check.cjs`.
 - Gradle `assemble test` 선별 회귀 93건과 Node 70건을 통과했다. 격리 Spring Boot/H2 및 Edge 인증 계정에서 동의→조건 저장→단백질 참고치 확인→원본 식품 비교→페이지 재진입 및 재조회→철회를 확인했다. 공개 화면은 1366·1024·390·360·320px에서 회귀 검증했다. V43과 동일한 DDL을 격리 테스트 DB에 사용했다. 철회에서 저장 DTO를 재사용해 요청 본문에 없는 필수 boolean 역직렬화가 실패하던 문제는 별도 철회 DTO로 수정했다.
 - 공식 자료: [KDIGO 2024](https://kdigo.org/guidelines/ckd-evaluation-and-management/), [Gemini API 가격](https://ai.google.dev/gemini-api/docs/pricing).
+
+
+## 2026-12-07 — Gemini 무료 호출 공유 한도와 실사용 연계
+
+- 사용자가 Google AI Studio의 cursor Free 프로젝트와 로컬 키가 같음을 확인했다. 기본 모델은 Gemini 3.5 Flash-Lite이며, 키를 출력하지 않고 로컬 실행 설정에 무료 확인을 적용했다.
+- Java의 개별 레시피, 기간 식단, 챗봇, 영양 추정과 Python 가격 수집·문서 처리의 생성 시도는 무료 모드에서 한 SQLite 장부를 사용한다. 15 RPM, 추정 입력 250,000 TPM, 500 RPD를 적용하고 태평양 시간 자정에 일일 건수를 갱신한다. 장부에는 호출 시각과 추정량만 저장된다. 같은 장부를 사용하는 실행에 적용되며, Google AI Studio나 별도 호스트의 요청은 Google 프로젝트 한도에서 집계된다. 무료 모드에서는 유료 Google 검색 Grounding을 차단한다.
+- 기타 만성질환은 검증해 등록한 ACR·KDIGO 자료 요약과 출처 항목을 Gemini에 제공한다. 출력은 등록된 자료 항목으로 검증하며 검색 결과·새 진료 기준·개인정보를 만들거나 전송하는 경로를 추가하지 않았다. 전체 외부 자료의 자동 수집은 미구현이다.
+- 비개인 입력으로 직접 생성 5건이 HTTP 200으로 완료됐다. 상담 질문 2회, 레시피, 식단, ACR 항목 선택의 JSON 응답을 검증했다. 브라우저의 기본 비활성 상태 단언이 실호출 모드에서도 실행되던 문제와 쿼리 문자열이 있는 식단 페이지의 테스트 대기 조건을 수정했다.
+- 인증 테스트 계정·격리 H2·Edge에서 상담 응답 표시 → 요구사항 확정·저장 → 실제 레시피 및 하루 점심 식단 생성 → MyPage 버전 재조회를 검증했다. 공식 자료 조회에서도 Gemini가 ACR 항목을 반환했다. 식단 재검증에 필요한 테스트용 스키마와 필수 요청 필드를 맞췄다. Gradle 선별 회귀와 실호출 통합 테스트, Python 공유 한도의 RPM·추정 TPM·RPD 경계 테스트를 통과했다.
+- 변경 파일: `GeminiLocalQuota.java`, `gemini_quota.py`, `GeminiPeriodClient.java`, `RecipeGenerationController.java`, `SmartAssistantClient.java`, `AiNutritionService.java`, `DietDialogue.java`, `scheduled_prices.py`, `grounded_price_search.py`, `document_extract.py`, `HealthFoodScreensHttpTests.java`, `health-food-browser-check.cjs`. 로컬 비밀 설정은 Git 제외 상태다.
+- [Gemini 모델별 가격](https://ai.google.dev/gemini-api/docs/pricing#gemini-3.5-flash-lite) · [Gemini 호출 한도](https://ai.google.dev/gemini-api/docs/rate-limits)
