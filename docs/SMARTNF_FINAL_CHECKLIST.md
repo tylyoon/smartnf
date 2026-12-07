@@ -591,3 +591,15 @@ GitHub main의 공통 개발 지침과 협의 문서를 대조했다. 이전 사
 - UI-010-278~284 등 직전 UI 개선: 영양정보와 건강별 추천의 기존 동일 사진 카드 마크업과 CSS를 유지했다. 사진 디자인을 분기하지 않았다.
 - 일치하는 무료 프로젝트의 Gemini와 인증 Spring Boot/Edge에서 사용자 재현 문장 및 후속 수정의 2회 실제 응답, 확정 코드 저장, 1인분 레시피와 점심 식단 생성, MyPage 버전 재조회를 확인했다. 합성 및 기본 대체 경로를 별도 실행했다. 전체 회귀 24건과 Node 9건, Gradle assemble 통과. 실호출과 기본 차단을 기대하는 모의 테스트를 함께 실행했을 때 모의 설정이 충돌하여 별도로 재실행했다. 1366·1024·390·360·320px의 사진 카드 DOM/스타일과 상담 화면을 확인했으며 증거는 로컬 `build/smartnf-f3bcd411/screens`에 보관했다.
 - 변경 파일: `DietDialogue.java`, `DietRequirements.java`, `DietRequirementService.java`, `GeminiPeriodClient.java`, `GeminiPeriodService.java`, `RecipeGenerationController.java`, `diet-handoff.mjs`, `diet-inputs.mjs`, `diet-solution.mjs`, `diet-handoff.css`, `diet.html`, `fragments/diet-solution.html` 및 관련 Java·Edge 테스트. 사용자 PC 재검수는 남아 있다.
+
+
+## 2026-12-07 — 신장질환·통풍 식품 평가 재개 (f500f799)
+
+- 사용자 PC에서 확인된 공통 사진 카드 디자인, 홈, 알레르기 디자인 및 소고기 그룹 배치를 유지했다. 화면 사진으로 확인되지 않은 기존 기능은 사용자 검수 완료로 표시하지 않았다.
+- UI-010-214~221 및 UI-018-17: 기존 V43 조건·동의·조회·철회 경로를 사용하고, 기준 영역에서 조건을 앞에 배치했다. 신장질환 비교에서는 먹을 분량과 확인한 나트륨 상한 및 선택 단백질·칼륨·인 상한을 사용한다. 일일 참고치와 분량당 상한은 별도다. 실제 기준량·원재료·알레르기 및 필수 영양값 검증에 통과한 후보만 공통 엔진에서 나트륨 함량 순으로 표시한다. 식재료 105건의 나트륨·단백질·칼륨·인 값에 숫자 자료가 있었다. 조리 음식 검토 대상 110건 중 105건은 레시피 원재료가 있으나 영양 기준량 미확정, 5건은 100g 영양자료가 있으나 동일 배합·원재료 검증이 없어 이번 음식 후보에서 제외했다. 식품안전나라 COOKRCP01에서 1인분 중량과 일부 영양 항목이 제공되지만 보유본의 영양 기준량 상태는 검토가 필요하며 칼륨·인은 해당 서비스의 제공 속성에 없다.
+- UI-010-222~231 및 UI-018-18: ACR 공식 지침과 기존 자료 조회/관련 항목 선택을 유지했다. Kaneko 외 2014년 표 3의 시료 3건(양파·방울토마토·양배추)을 `clinical-purines-v1.json`에 출처, 버전, 시료명과 단위를 붙여 등록했다. 통풍 조회 직후 실제 연구 시료의 함량 순으로 표시하며, 사용자가 분량과 비교 상한으로 다시 평가할 수 있다. 연구 시료 수치를 국내 연결 식품의 실측 영양값으로 저장하거나 표시하지 않았다. 퓨린 및 배합·분량이 확인된 조리 음식은 현재 0건이며, 총당류를 고과당 옥수수 시럽으로 대체하지 않았다.
+- 공통 엔진은 상한을 만족한 유형별 최대 5건과 추가 후보를 표시하며 미확인 값을 0으로 처리하지 않는다. 결과 카드에서 국내 원본 영양정보와 기존 선택 경로로 이동할 수 있다. 질환 목적의 직접 저장 및 AI 생성 종단 검증, 자료 자동 수집, 지속형 개발 DB 변경·적용은 이번에 완료되지 않았다. 비교에 사용한 분량별 상한은 계정이나 외부 AI에 전송하지 않는다.
+- UI-014-41~53 및 UI-018 관련: 기존 구현된 대화 맥락 갱신 및 요구사항 저장·레시피/식단·MyPage 연결을 유지했다. 이번에는 상담과 별도 계획 도구의 접근을 회귀 확인했고 기존 Gemini 실호출을 반복하지 않았다. 외식의 독립 서비스 이관은 보류 상태다.
+- 실제 Spring Boot/H2의 테스트 계정에서 조건 저장·기준 조회·후보 조회·철회, Edge 1366·1024·390·360·320px에서 통풍 3개 시료 자동 표시, 50g 환산, 음식 미확인, 공통 사진 카드와 상담 화면을 확인했다. Gradle 빌드 및 선별 회귀 26건, Node 회귀 9건, 평가 함수의 실제 0·결측·분량 환산 점검을 통과했다. 증거는 `build/smartnf-f500f799/screens`에 보관했다.
+- 변경 파일: `recommendation-engine.js`, `food-choice.js`, `clinical-guide.mjs`, `clinical-purines-v1.json`, `recommendations.html`, `health-food-browser-check.cjs`. 사용자 PC에서 새 후보 평가 동작은 재검수 전이다.
+- 공식·원자료: [KDIGO 2024](https://kdigo.org/guidelines/ckd-evaluation-and-management/), [ACR 통풍 지침](https://rheumatology.org/gout-guideline), [Kaneko 외 퓨린 분석](https://www.jstage.jst.go.jp/article/bpb/37/5/37_b13-00967/_html/-char/en), [식품안전나라 COOKRCP01](https://www.foodsafetykorea.go.kr/api/newDatasetDetail.do?svc_no=COOKRCP01).
