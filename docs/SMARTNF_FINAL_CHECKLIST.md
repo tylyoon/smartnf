@@ -562,3 +562,21 @@ GitHub main의 공통 개발 지침과 협의 문서를 확인했다. UI-010-214
 - 인증 테스트 계정·격리 H2·Edge에서 상담 응답 표시 → 요구사항 확정·저장 → 실제 레시피 및 하루 점심 식단 생성 → MyPage 버전 재조회를 검증했다. 공식 자료 조회에서도 Gemini가 ACR 항목을 반환했다. 식단 재검증에 필요한 테스트용 스키마와 필수 요청 필드를 맞췄다. Gradle 선별 회귀와 실호출 통합 테스트, Python 공유 한도의 RPM·추정 TPM·RPD 경계 테스트를 통과했다.
 - 변경 파일: `GeminiLocalQuota.java`, `gemini_quota.py`, `GeminiPeriodClient.java`, `RecipeGenerationController.java`, `SmartAssistantClient.java`, `AiNutritionService.java`, `DietDialogue.java`, `scheduled_prices.py`, `grounded_price_search.py`, `document_extract.py`, `HealthFoodScreensHttpTests.java`, `health-food-browser-check.cjs`. 로컬 비밀 설정은 Git 제외 상태다.
 - [Gemini 모델별 가격](https://ai.google.dev/gemini-api/docs/pricing#gemini-3.5-flash-lite) · [Gemini 호출 한도](https://ai.google.dev/gemini-api/docs/rate-limits)
+
+
+## 2026-12-07 — 사용자 PC 재검수에 따른 헬스케어 UI 수정 (4ea9890a)
+
+GitHub main의 공통 개발 지침과 협의 문서를 대조했다. 이전 사용자 검수 결과, Gemini 실제 호출 기록과 보류 항목을 유지했다.
+
+| 관리번호 | 이번 수정과 검증 |
+| --- | --- |
+| UI-010-278~284 | 두 화면에 이미 연결되어 있던 동일 `photoCategories` 마크업을 사용한다. 추천 화면에 기존 영양정보 화면의 `food-categories.css`를 추가하고, 추천에만 적용되던 4:3 이미지·그리드 재정의를 제거했다. 전체 콜라주와 일반 카드 모두 기존 2:1 이미지 규칙으로 표시되며 추천의 고유 건수·0건 비활성·필터 동작은 유지했다. 0건에도 기존 글자 색을 적용했다. |
+| UI-012-158~180 / UI-010-281·284 | 전체 폭을 강제하던 공통 스타일의 우선순위를 조정했다. 상태 버튼은 내용 너비에 맞춰 가로로 배치하고 부족한 폭에서는 다음 줄로 이동한다. 선택 버튼은 44px 터치 높이와 녹색 기본·hover·focus·선택·비활성 스타일을 적용했다. 원본 선택, 데이터, 저장과 추천 평가 경로는 기존 로직을 사용한다. |
+| UI-010-214~231 / UI-018-17·18 | 신장질환·기타 만성질환 입력을 2번 식품 선택 기준에 배치하고, 비교 결과와 원본 영양정보 이동은 3번에 배치했다. 조건 불러오기, 동의·저장·재조회·철회, 공식 자료 링크 및 기존 Gemini 항목 선택 경로를 보존했다. 통풍의 퓨린 등 확인할 원본값이 부족한 경우 안내하며 신규 임상 추천이나 자료 자동 수집으로 처리하지 않았다. |
+| UI-019-01~05 / UI-014-53 | 헬스케어 홈의 이전 AI 제한 문구 한 줄을 삭제하고 기존 설명과 링크를 남겼다. 하단 공백은 보류 상태를 유지한다. |
+| 기존 알레르기 | UI와 필터를 변경하지 않았다. 공개 추천과 인증 저장 회귀에 기존 검사를 유지했다. |
+
+- 변경 파일은 `health.html`, `foods.html`, `recommendations.html`, `food-detail-common.css`, `food-choice.js`, `clinical-guide.mjs`, `health-food-browser-check.cjs`이다.
+- 실제 Spring Boot/Edge에서 1366·1024·390·360·320px, 두 페이지의 식재료·음식 탭 각각에 대해 사진 로딩과 버튼 DOM, 배경·테두리·모서리·글자·이미지 비율 및 열 수를 대조했다. 1366px 및 390px에서는 이전 CSS를 브라우저에서 재적용해 회색 카드, 가독성 문제 및 불균일한 사진과 비교했다. 증거는 로컬 `build/smartnf-4ea9890a/screens`의 PNG와 JSON에 보관했다.
+- Gradle `assemble test` 선별 회귀 21건과 Node 회귀 9건 통과. 탭 전환 중 숨겨진 그리드를 측정하던 테스트는 실제 표시 이후에 기다리도록 수정했다. 이전에 완료한 무료 Gemini 외부 호출은 재실행하지 않았다.
+- 사용자 PC 재검수는 미완료다. 헬스케어 홈 하단 공백, 신규 공식 자료 자동 수집 및 개인별 임상 추천은 기존 보류 상태다.
