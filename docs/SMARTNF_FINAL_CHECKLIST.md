@@ -603,3 +603,14 @@ GitHub main의 공통 개발 지침과 협의 문서를 대조했다. 이전 사
 - 실제 Spring Boot/H2의 테스트 계정에서 조건 저장·기준 조회·후보 조회·철회, Edge 1366·1024·390·360·320px에서 통풍 3개 시료 자동 표시, 50g 환산, 음식 미확인, 공통 사진 카드와 상담 화면을 확인했다. Gradle 빌드 및 선별 회귀 26건, Node 회귀 9건, 평가 함수의 실제 0·결측·분량 환산 점검을 통과했다. 증거는 `build/smartnf-f500f799/screens`에 보관했다.
 - 변경 파일: `recommendation-engine.js`, `food-choice.js`, `clinical-guide.mjs`, `clinical-purines-v1.json`, `recommendations.html`, `health-food-browser-check.cjs`. 사용자 PC에서 새 후보 평가 동작은 재검수 전이다.
 - 공식·원자료: [KDIGO 2024](https://kdigo.org/guidelines/ckd-evaluation-and-management/), [ACR 통풍 지침](https://rheumatology.org/gout-guideline), [Kaneko 외 퓨린 분석](https://www.jstage.jst.go.jp/article/bpb/37/5/37_b13-00967/_html/-char/en), [식품안전나라 COOKRCP01](https://www.foodsafetykorea.go.kr/api/newDatasetDetail.do?svc_no=COOKRCP01).
+
+
+## 2026-12-07 — 상담 이력 배치·두 서비스 동시 전달 및 질환 후보 이어가기 (7d169eec)
+
+- UI-014-45~53 및 UI-016/017/018: 사용자가 확인한 다중 턴 요구사항 갱신을 유지했다. 상담 이력을 입력창 위에 놓고 사용자와 시스템 응답을 정렬과 배경으로 구분했다. 오른쪽은 문제·목표·선택 가능한 개선 항목 순서로 배치했다. PC 60:40과 모바일 세로 및 기존 하단 경로를 유지하면서 링크 간격·터치 높이를 조정했다.
+- 전달 대상 문구와 선택창을 삭제했다. 확정 버튼은 기존 저장 계약으로 양쪽 대상과 동일한 요구사항 버전 1건을 저장한다. 새 브라우저 경로는 레시피에서 시작하며 기존 링크로 같은 버전의 식단을 연다. 생성 실행은 각 서비스가 담당한다. 기존 단일 대상 이력과 계정별 권한은 그대로 적용한다.
+- UI-010-222~231 및 UI-018-18: Kaneko 외 표 3과 일치하는 국내 원본 항목을 확인해 아보카도·가지·브로콜리 연구 시료를 추가했다. 총 6개 시료의 퓨린 비교 결과에서 최대 5개를 먼저 보여준다. 해당 시료값은 국내 식품의 실측값과 구분된다. 통풍 후보에서 원본 식품 상세를 열고 일반 식품으로 MyPage에 저장한 뒤, 양쪽 생성 서비스에서 식재료 입력으로 조회하는 경로를 검증했다.
+- 신장질환 조건 비교와 사용자 검수 통과 사진 카드·알레르기·그룹핑을 유지했다. 조리 음식은 검증된 배합·섭취 기준 또는 퓨린 자료 부족으로 후보 범위를 늘리지 않았다. 질환 전용 저장 및 개인 조건의 AI 생성 적용은 미완료다. 외식 도구의 최종 이관도 기존 보류 상태다.
+- 실제 인증 Spring Boot·Edge에서 새 단일 확정 버튼의 중복 제출, 기존 무료 Gemini 레시피·식단 생성 및 MyPage 재조회를 검증했다. 회귀에서는 양쪽 resolve 응답의 동일 버전, 기존 단일 대상 접근 제한, 계정 격리, 통풍 후보 저장과 두 서비스의 일반 식품 입력 재조회도 확인했다. 새 후보로 인해 저장 테스트의 예상 건수를 5에서 6건으로 갱신하고 정확한 원본 ID를 추가로 검증했다. Gradle 빌드 및 선별 회귀 26건, Node 회귀 9건 통과. 1366·1024·390·360·320px Edge 증거는 `build/smartnf-7d169eec/screens`에 보관했다.
+- 변경 파일: `fragments/diet-solution.html`, `diet.html`, `diet-handoff.css`, `diet-solution.mjs`, `clinical-purines-v1.json`, `health-food-browser-check.cjs`, `HealthFoodScreensHttpTests.java`. 변경 화면의 사용자 PC 재검수는 남아 있다.
+- [Kaneko 외 연구 시료 표 3](https://www.jstage.jst.go.jp/article/bpb/37/5/37_b13-00967/_html/-char/en)
