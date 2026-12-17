@@ -40,6 +40,20 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
+      - name: Verify nutrition test data
+        run: |
+          set -euo pipefail
+          dir=src/test/resources/static/js/data/food-nutrition
+          mkdir -p "$dir"
+          cd "$dir"
+          for file in meal-references.tsv recipe-goal-references.tsv; do
+            curl --proto '=https' -fsS --max-time 45 --retry 2 --max-filesize 10000000 \
+              -o "$file" "https://smartnf-final.duckdns.org/js/data/food-nutrition/$file"
+          done
+          sha256sum -c <<'SUMS'
+          7218add542ee4435ff6ae72abfd0b97b8471392dde713f69c4d6c873e9facd3f  meal-references.tsv
+          2861d571014622670f5aa015b990f047e2c625d882830c9fbfde6760642616ea  recipe-goal-references.tsv
+          SUMS
       - name: Test and build with Gradle
         run: bash ./gradlew --no-daemon --console=plain test bootJar
       - name: Report test totals
@@ -49,6 +63,16 @@ jobs:
           import os, pathlib, xml.etree.ElementTree as ET
           reports = list(pathlib.Path("build/test-results/test").glob("TEST-*.xml"))
           suites = [ET.parse(p).getroot() for p in reports]
+          import re
+          reasons = set()
+          for suite in suites:
+              for failure in suite.iter('failure'):
+                  lines = [l for l in (failure.text or '').splitlines() if l.startswith('Caused by:')]
+                  reason = lines[-1] if lines else failure.get('type','')
+                  if re.search('JdbcSQL|ClassNotFound|IOException|FileNotFound',reason):
+                      reasons.add(reason.split('SQL statement')[0][:115])
+          for reason in sorted(reasons)[:20]:
+              print('Test exception',reason)
           def total(key):
               return sum(int(s.get(key, "0")) for s in suites)
           with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f:
