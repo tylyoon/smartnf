@@ -2,7 +2,15 @@ package com.onrender.smartnf.health;
 import org.junit.jupiter.api.*;import static org.junit.jupiter.api.Assertions.*;import static com.onrender.smartnf.health.ShoppingListModels.*;import java.time.*;import java.util.*;import java.math.BigDecimal;import java.nio.file.*;import org.springframework.jdbc.core.JdbcTemplate;import org.springframework.jdbc.datasource.DataSourceTransactionManager;import org.springframework.transaction.support.TransactionTemplate;import java.util.function.Supplier;
 public class ShoppingListTests {
  JdbcTemplate jdbc;ShoppingListService lists;TransactionTemplate tx;final LocalDate date=LocalDate.of(2026,11,30);
- @BeforeEach void setup() throws Exception {var ds=new org.springframework.jdbc.datasource.DriverManagerDataSource("jdbc:h2:mem:shopping-"+UUID.randomUUID()+";MODE=MySQL;DB_CLOSE_DELAY=-1","sa","");ds.setDriverClassName("org.h2.Driver");jdbc=new JdbcTemplate(ds);jdbc.execute("CREATE TABLE members(id BIGINT PRIMARY KEY)");jdbc.update("INSERT INTO members(id) VALUES(1),(2)");String schema;try(var in=getClass().getResourceAsStream("/db/migration/V27__create_shopping_lists.sql")){if(in!=null)schema=new String(in.readAllBytes(),java.nio.charset.StandardCharsets.UTF_8);else schema=Files.readString(Path.of("src/main/resources/db/migration/V27__create_shopping_lists.sql"));}for(String sql:schema.split(";"))if(!sql.isBlank())jdbc.execute(sql);lists=new ShoppingListService(jdbc);tx=new TransactionTemplate(new DataSourceTransactionManager(ds));}
+ @BeforeEach void setup() throws Exception {var ds=new org.springframework.jdbc.datasource.DriverManagerDataSource("jdbc:h2:mem:shopping-"+UUID.randomUUID()+";MODE=MySQL;DB_CLOSE_DELAY=-1","sa","");ds.setDriverClassName("org.h2.Driver");jdbc=new JdbcTemplate(ds);jdbc.execute("CREATE TABLE members(id BIGINT PRIMARY KEY)");jdbc.update("INSERT INTO members(id) VALUES(1),(2)");
+  new org.springframework.jdbc.datasource.init.ResourceDatabasePopulator(
+   new org.springframework.core.io.ClassPathResource("db/migration/V27__create_shopping_lists.sql"),
+   new org.springframework.core.io.ClassPathResource("db/migration/V29__shopping_product_choices.sql"),
+   new org.springframework.core.io.ClassPathResource("db/migration/V31__shopping_product_url_length.sql"),
+   new org.springframework.core.io.ClassPathResource("db/migration/V32__shopping_product_quantities.sql"),
+   new org.springframework.core.io.ClassPathResource("db/migration/V33__shopping_multi_units.sql")
+  ).execute(ds);
+  lists=new ShoppingListService(jdbc);tx=new TransactionTemplate(new DataSourceTransactionManager(ds));}
  <T>T run(Supplier<T> action){return tx.execute(s->action.get());}
  Save request(UUID id,long revision,LocalDate day){return new Save(id,UUID.randomUUID(),revision,day,LocalDate.of(2026,12,1),LocalDate.of(2026,12,31),"MONTH",List.of(new Item("food","두부",new BigDecimal("123.125"))));}
  void code(int status,Runnable action){assertEquals(status,assertThrows(HealthException.class,action::run).status());}
