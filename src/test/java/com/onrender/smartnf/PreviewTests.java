@@ -44,9 +44,18 @@ class PreviewTests {
                     .andExpect(content().string(containsString("/js/food-nutrition.js")));
             } else if (path.equals("/preview/health/diet")) {
                 response.andExpect(view().name("preview/health/diet"))
-                    .andExpect(content().string(containsString("선택한 식품을,")))
-                    .andExpect(content().string(containsString("나의 식생활로.")))
-                    .andExpect(content().string(containsString("id=\"health-living\"")));
+                    .andExpect(content().string(containsString("건강 식생활 관리 가이드")))
+                    .andExpect(content().string(containsString("/mypage/plans")))
+                    .andExpect(content().string(containsString("id=\"living-plan-workspace\"")));
+            } else if (path.equals("/preview/recipes")) {
+                response.andExpect(content().string(containsString("/preview/recipes/simulator")))
+                    .andExpect(content().string(containsString("/preview/recipes/recommend?mode=ingredients")));
+            } else if (path.equals("/preview/business")) {
+                response.andExpect(content().string(containsString("/preview/business/documents")))
+                    .andExpect(content().string(containsString("/preview/business/orders")));
+            } else if (path.equals("/preview/business/documents")) {
+                response.andExpect(content().string(containsString("문서 전체 금액 대조")))
+                    .andExpect(content().string(containsString("<option value=\"KRW\">")));
             } else {
                 response.andExpect(content().string(containsString("프론트엔드 검토본")));
             }

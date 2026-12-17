@@ -2,7 +2,7 @@ name: SmartNF CI and approved release
 
 on:
   push:
-    branches: [main, 'ci/**', 'feature/**', 'fix/**']
+    branches: ['**']
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -63,20 +63,11 @@ jobs:
           import os, pathlib, xml.etree.ElementTree as ET
           reports = list(pathlib.Path("build/test-results/test").glob("TEST-*.xml"))
           suites = [ET.parse(p).getroot() for p in reports]
-          import re
-          reasons = set()
-          for suite in suites:
-              for failure in suite.iter('failure'):
-                  lines = [l for l in (failure.text or '').splitlines() if l.startswith('Caused by:')]
-                  reason = lines[-1] if lines else failure.get('type','')
-                  if re.search('JdbcSQL|ClassNotFound|IOException|FileNotFound',reason):
-                      reasons.add(reason.split('SQL statement')[0][:115])
-          for reason in sorted(reasons)[:20]:
-              print('Test exception',reason)
           def total(key):
               return sum(int(s.get(key, "0")) for s in suites)
           with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f:
               print("Tests", total("tests"), "| failures", total("failures"), "| errors", total("errors"), "| skipped", total("skipped"), file=f)
+          print("TEST COUNTS:", total("tests"), "failed", total("failures")+total("errors"), "skipped", total("skipped"))
           if not suites or total("tests") <= total("skipped") or total("errors") + total("failures"):
               raise SystemExit("No passing test suite. Check the Gradle step.")
           PY
