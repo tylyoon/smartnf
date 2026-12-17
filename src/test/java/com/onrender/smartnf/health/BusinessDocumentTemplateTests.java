@@ -7,7 +7,6 @@ import org.springframework.mock.web.MockHttpServletRequest;
 import org.springframework.mock.web.MockHttpServletResponse;
 import org.springframework.mock.web.MockServletContext;
 import org.springframework.security.web.csrf.DefaultCsrfToken;
-import org.thymeleaf.TemplateEngine;
 import org.thymeleaf.context.Context;
 import org.thymeleaf.context.WebContext;
 import org.thymeleaf.exceptions.TemplateInputException;
@@ -37,7 +36,7 @@ class BusinessDocumentTemplateTests {
         assertFalse(html.contains("</option value="));
     }
     @Test void malformedOptionClosingTagIsRejectedByServerParser() {
-        var engine=new TemplateEngine();
+        var engine=new SpringTemplateEngine();
         var resolver=new StringTemplateResolver();resolver.setTemplateMode("HTML");
         engine.setTemplateResolver(resolver);
         assertThrows(TemplateInputException.class,()->engine.process(
