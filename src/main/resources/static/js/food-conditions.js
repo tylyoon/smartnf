@@ -2,7 +2,7 @@ import {api, accountKey, element} from './food-studio-core.js';
 
 const path = location.pathname;
 const supported = path === '/health/info' || path === '/preview/health/info' ||
-    ['/mypage','/mypage/health','/mypage/consent','/mypage/recipes','/mypage/plans',
+    ['/mypage/health',
      '/preview/recipes/recommend','/preview/recipes/simulator'].includes(path);
 const owner = accountKey();
 if (supported && owner?.startsWith('member:')) mount();

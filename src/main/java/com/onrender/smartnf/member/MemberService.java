@@ -30,5 +30,6 @@ public class MemberService {
         repository.insertCredential(id,normalizeEmail(form.getEmail()),encoder.encode(form.getPassword()),now);
         repository.grantUser(id,now);
         for(long document:documents)repository.recordAgreement(id,document,now);
+        if(form.isAiAccepted())repository.changeAiConsent(id,true,now);
     }
 }

@@ -22,8 +22,10 @@ class SmartServicesTests {
     SmartAssistantController controller() {return new SmartAssistantController(navigation,new SmartAssistantClient("","gemini-test",r->{throw new AssertionError("No external request expected");}));}
     SmartAssistantController.Reply ask(String text) {return controller().reply(user,new SmartAssistantController.Message(text,"/mypage",false),new MockHttpSession()).getBody();}
     @Test void sharedPersonalMenuAndRoleBoundary() {
-        assertEquals(9,navigation.myPage().size());
+        assertEquals(10,navigation.myPage().size());
         assertTrue(navigation.myPage().stream().anyMatch(p->p.href().equals("/mypage/recipes")));
+        assertTrue(navigation.myPage().stream().anyMatch(p->p.href().equals("/mypage/health/manage")));
+        assertEquals("/mypage/health/manage",ask("건강관리 열어줘").pages().getFirst().href());
         assertTrue(navigation.allowed(user).stream().noneMatch(SmartNavigation.Page::admin));
         assertFalse(navigation.isAdmin(organizationAdmin));assertTrue(navigation.isAdmin(admin));
         assertTrue(navigation.allowed(admin).stream().anyMatch(p->p.href().equals("/admin/recipe-photos")));
@@ -100,7 +102,9 @@ class SmartServicesTests {
             assertEquals("admin/hub",controller.page(admin,new MockHttpServletRequest("GET",path),response,model));
             assertEquals("no-store",response.getHeader("Cache-Control"));assertFalse(((List<?>)model.get("adminLinks")).isEmpty());
         }
-        assertTrue(sqls.stream().allMatch(s->s.startsWith("SELECT COUNT(*)")));
+        assertTrue(sqls.stream().allMatch(s->s.startsWith("SELECT COUNT(")));
+        assertTrue(sqls.stream().anyMatch(s->s.contains("health_profile_versions")));
+        assertTrue(sqls.stream().anyMatch(s->s.contains("b2b_approval_request")));
         var broken=new JdbcTemplate(){@Override public <T>T queryForObject(String sql,Class<T> type){throw new org.springframework.dao.DataAccessResourceFailureException("private DB error");}};
         var model=new ExtendedModelMap();new SmartAdminController(navigation,broken).page(admin,new MockHttpServletRequest("GET","/admin"),new MockHttpServletResponse(),model);
         assertTrue(((List<?>)model.get("adminMetrics")).toString().contains("조회 불가"));assertFalse(model.toString().contains("private DB error"));

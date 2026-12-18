@@ -64,7 +64,13 @@ const kindOptions = {
 const $=id=>document.getElementById(id);
 let reportFilter=null,organizations=[],data={},lastRequest,loading=false,busy=false,timer,reportCsv='',openedLink=false,openedAction=false,stockDraft=null,dirty=false,revision=0,queuedInitial=false,lastTableSnapshot='',lastTaskSnapshot='';
 const section=location.pathname.split('/').pop();
-const defaultAction=({shop:'order',partners:'partner',orders:'receive',purchase:'plan',jobs:'erp'})[section]||'register';
+const shortcuts = {
+    orders: ['approve','resolveClaim'],
+    purchase: ['ship','receive'],
+    jobs: ['invoice','settle']
+};
+const canOpenShortcut=action=>['stock','warehouse'].includes(action)||Boolean(shortcuts[section]?.includes(action));
+const defaultAction=({shop:'order',partners:'partner',orders:'order',purchase:'stock',jobs:'settle'})[section]||'register';
 const call=async(op,payload)=>{
     const result=await api('/api/me/business-trade/'+op,payload);
     if(result.error)throw Error(result.error);
@@ -484,12 +490,23 @@ const tableColumns = {
     'PG 결제':['order','name','amount','refunded','state','id'],
     '승인 문서':['name','version','state','id']
 };
+const priorityTables = {
+    shop: ['상품','견적요청','견적','가격협의'],
+    partners: ['거래처','업체','상품'],
+    orders: ['거래','변경요청','출고'],
+    purchase: ['재고','창고','출고'],
+    jobs: ['정산원장','승인 문서','거래']
+};
 function renderTables() {
+    const priority=priorityTables[section]||[];
+    const order=[...new Set([...priority,...Object.keys(tableColumns)])];
+    const firstRender=!$('tables').children.length;
     const opened=new Set([...$('tables').querySelectorAll('details[open]')].map(e=>e.dataset.key));
     $('tables').replaceChildren();
-    for(const [key,columns] of Object.entries(tableColumns)){
+    for(const key of order){
+        const columns=tableColumns[key];
         const records=data[key]||[];
-        const details=element('details');details.dataset.key=key;details.open=opened.has(key);
+        const details=element('details');details.dataset.key=key;details.open=opened.has(key)||(firstRender&&key===priority[0]);
         details.append(element('summary',key+' ('+records.length+')'));
         if(!records.length)details.append(element('p','등록 자료 없음','business-note'));
         else{
@@ -559,7 +576,7 @@ async function refresh(initial=false) {
             buildActions();
             if(!openedAction){
                 const target=new URLSearchParams(location.search).get('action');
-                if(['stock','warehouse'].includes(target)&&[...$('action').options].some(o=>o.value===target))$('action').value=target;
+                if(canOpenShortcut(target) && [...$('action').options].some(o=>o.value===target))$('action').value=target;
                 openedAction=true;
             }
             draw();
@@ -570,10 +587,15 @@ async function refresh(initial=false) {
         renderNotices();
         const tableSnapshot=JSON.stringify(Object.keys(tableColumns).map(key=>data[key]));
         if(initial||tableSnapshot!==lastTableSnapshot){renderTables();lastTableSnapshot=tableSnapshot;}
-        if(!openedLink){
-            const linked=new URLSearchParams(location.search).get('order');
-            const row=activeOrder(linked);
-            if(row){$('result').replaceChildren();detailResult($('result'),'알림 관련 주문',row);openedLink=true;}
+        if(initial && !openedLink){
+            const params=new URLSearchParams(location.search);
+            const row=activeOrder(params.get('order'));
+            if(row){$('result').replaceChildren();detailResult($('result'),'선택한 주문',row);openedLink=true;}
+            const target=params.get('action'), record=params.get('record') || row?.id;
+            const selection=$('fields').querySelector('[name=id]');
+            if(canOpenShortcut(target) && target===$('action').value && record && selection && sourceItems(target,'id').some(([id])=>String(id)===record)){
+                fill({id:record});syncSelects();formContext();openedLink=true;
+            }
         }
         $('sync-status').textContent='자동 갱신 중 · '+new Date().toLocaleTimeString('ko-KR')+' 확인 · 5초 간격';
     }finally{
@@ -611,7 +633,7 @@ async function loadReport() {
     table($('report-result'),'거래 상세',result['내역'],[['주문번호','주문번호'],['구분','구분'],['거래처','거래처'],['상품','상품'],['상태','상태',v=>states[v]||v],...['주문금액','검수금액','정산금액'].map(k=>[k,k,money])]);
     $('report-result').append(element('p',result['기준'],'business-note'));
 }
-$('trade-title').textContent=({shop:'식자재 상품·견적',partners:'거래처·상품 관리',orders:'구매·주문 관리',purchase:'발주·재고 관리',jobs:'정산·업무 대조'})[section]||'스마트 푸드 거래 업무';
+$('trade-title').textContent=({shop:'식자재 상품·견적',partners:'거래처·상품 관리',orders:'발주 관리',purchase:'재고·입출고 관리',jobs:'정산·업무 대조'})[section]||'스마트 푸드 거래 업무';
 $('trade-form').onsubmit=async event=>{
     event.preventDefault();
     if(busy||loading)return;

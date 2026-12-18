@@ -44,7 +44,8 @@ export function completeNutrition(items,catalog,current=()=>true,options={}){
      if(!key){try{key=sessionStorage.getItem(storageKey);}catch{}key||=crypto.randomUUID();requests.set(fingerprint,key);try{sessionStorage.setItem(storageKey,key);}catch{}}
      if(freshRetry){requests.set(fingerprint,key);try{sessionStorage.setItem(storageKey,key);}catch{}}
      if(status)status.textContent=`Gemini 영양 보완 중 · ${group.name}`;
-     e=await api('/api/me/ai-nutrition',{key,name:group.name,referenceFoodId:group.ref,consent:true},AbortSignal.timeout(55000));saved.unshift(e);result.requested++;
+     const endpoint=location.pathname==='/preview/recipes/recommend'?'/api/me/ai-nutrition/recipe-auto':'/api/me/ai-nutrition';
+     e=await api(endpoint,{key,name:group.name,referenceFoodId:group.ref,consent:true},AbortSignal.timeout(55000));saved.unshift(e);result.requested++;
     }else result.reused++;
     if(!valid())break;
     if(e.status==='UNREVIEWED'){

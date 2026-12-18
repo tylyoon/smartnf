@@ -38,6 +38,24 @@ public class MemberRepository {
     }
     public void insertCredential(long id,String email,String hash,Instant now){jdbc.update("INSERT INTO local_credentials(member_id,login_email,password_hash,password_changed_at) VALUES (?,?,?,?)",id,email,hash,LocalDateTime.ofInstant(now,ZoneOffset.UTC));}
     public void grantUser(long id,Instant now){jdbc.update("INSERT INTO member_roles(member_id,role,granted_at) VALUES (?,'USER',?)",id,LocalDateTime.ofInstant(now,ZoneOffset.UTC));}
+    private static final String AI_CONSENT_VERSION = "ai-20261210";
+    private Long aiConsentDocument() {
+        return jdbc.queryForList("SELECT id FROM consent_documents WHERE consent_type='AI_SERVICE' AND version=? AND effective_at<=CURRENT_TIMESTAMP",
+                Long.class, AI_CONSENT_VERSION).stream().findFirst().orElseThrow(() -> new IllegalStateException("AI 동의 문서를 불러오지 못했습니다."));
+    }
+
+    public boolean aiConsent(long member) {
+        return jdbc.queryForList("SELECT decision FROM member_consents WHERE member_id=? AND document_id=? ORDER BY id DESC LIMIT 1",
+                String.class, member, aiConsentDocument()).stream().findFirst().filter("AGREED"::equals).isPresent();
+    }
+
+    @org.springframework.transaction.annotation.Transactional
+    public void changeAiConsent(long member, boolean agreed, Instant now) {
+        jdbc.queryForObject("SELECT id FROM members WHERE id=? FOR UPDATE", Long.class, member);
+        if (aiConsent(member) != agreed) jdbc.update("INSERT INTO member_consents(member_id,document_id,decision,recorded_at) VALUES (?,?,?,?)",
+                member, aiConsentDocument(), agreed ? "AGREED" : "WITHDRAWN", LocalDateTime.ofInstant(now, ZoneOffset.UTC));
+    }
+
     public List<Long> signupDocuments(String version){return jdbc.queryForList("SELECT id FROM consent_documents WHERE version=? AND consent_type IN ('TERMS','PRIVACY') AND required=TRUE AND effective_at<=CURRENT_TIMESTAMP ORDER BY id",Long.class,version);}
     public void recordAgreement(long memberId,long documentId,Instant now){jdbc.update("INSERT INTO member_consents(member_id,document_id,decision,recorded_at) VALUES (?,?,'AGREED',?)",memberId,documentId,LocalDateTime.ofInstant(now,ZoneOffset.UTC));}
 }

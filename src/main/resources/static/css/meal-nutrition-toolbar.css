@@ -1,0 +1,28 @@
+#fs-meal-nutrition > .fs-actions {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    align-items: end;
+    gap: 8px 12px;
+}
+
+#fs-meal-reference-slot,
+#fs-meal-reference-slot > #fs-reference-fields {
+    display: contents;
+}
+
+#fs-meal-reference-slot #fs-reference-fields > .fs-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 132px));
+    gap: 8px;
+    margin: 0;
+}
+
+#fs-meal-reference-slot #fs-reference-fields > .fs-actions select {
+    display: block;
+    width: 100%;
+    min-width: 0;
+}
+
+#fs-meal-reference-slot #fs-reference-fields > details {
+    grid-column: 1 / -1;
+}

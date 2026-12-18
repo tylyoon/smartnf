@@ -16,7 +16,7 @@ export function periodCriteria(input){
  const personal=Object.fromEntries(Object.entries(input.personal||{}).filter(([,v])=>Number.isFinite(v)));
  return {general:Boolean(input.general),special:Boolean(input.special),lowerSodium:Boolean(input.lowerSodium),fiber:Boolean(input.fiber),energy:input.energy??null,sodium:input.sodium??null,targetSource:input.targetSource||'',excluded:(input.excluded||[]).map(x=>x.trim()).filter(Boolean),personal};
 }
-export function jobSignature(first,days,meals,criteria,usePreferences){return JSON.stringify({first,days,meals,criteria,usePreferences});}
+export function jobSignature(first,days,meals,criteria,usePreferences,sources,requirement){return JSON.stringify({first,days,meals,criteria,usePreferences,sources,requirement});}
 export function verifyBlock(value,first,days,meals){
  if(value?.provider!=='GEMINI'||!Array.isArray(value.slots)||value.slots.length!==days*meals.length)throw Error('Gemini 식단 응답의 기간을 확인하지 못했습니다.');
  const seen=new Set();for(const slot of value.slots){const offset=(Date.parse(slot.date+'T12:00:00Z')-Date.parse(first+'T12:00:00Z'))/86400000;
@@ -26,9 +26,9 @@ export function verifyBlock(value,first,days,meals){
  return value;
 }
 // A failed month resumes completed blocks; a successful new click starts a new recommendation.
-export async function generateGeminiPeriod({first,days,meals,criteria,usePreferences=false,job,api,addDays,onProgress=()=>{},onJob=()=>{},isCurrent=()=>true,uuid=()=>crypto.randomUUID()}){
+export async function generateGeminiPeriod({first,days,meals,criteria,usePreferences=false,sources,requirement=globalThis.window?.SmartNFDietGenerationRef,job,api,addDays,onProgress=()=>{},onJob=()=>{},isCurrent=()=>true,uuid=()=>crypto.randomUUID()}){
  if(!Number.isInteger(days)||days<1||days>31||!meals.length||new Set(meals).size!==meals.length||meals.some(m=>!mealsAllowed.includes(m)))throw Error('기간과 끼니를 확인해 주세요.');
- const signature=jobSignature(first,days,meals,criteria,usePreferences);
+ const signature=jobSignature(first,days,meals,criteria,usePreferences,sources,requirement);
  if(!job||job.signature!==signature||job.complete)job={signature,complete:false,blocks:Array.from({length:Math.ceil(days/7)},(_,i)=>({first:addDays(first,i*7),days:Math.min(7,days-i*7),requestId:uuid(),state:'new'}))};
  onJob(job);
  for(let i=0;i<job.blocks.length;i++){
@@ -38,7 +38,7 @@ export async function generateGeminiPeriod({first,days,meals,criteria,usePrefere
   const previousNames=[...new Set(job.blocks.slice(0,i).flatMap(b=>b.result?.slots.flatMap(s=>s.recommended.map(p=>p.name))||[]))].slice(-100);
   block.state='pending';onJob(job);onProgress(i+1,job.blocks.length);
   try{
-   const result=await api('/api/me/meal-period/generate',{requestId:block.requestId,first:block.first,days:block.days,meals,criteria,usePreferences,consent:true,previousNames});
+   const result=await api('/api/me/meal-period/generate',{requestId:block.requestId,first:block.first,days:block.days,meals,criteria,usePreferences,consent:true,previousNames,...(requirement?{requirement}:{}),...(sources?{sources}:{})});
    if(!isCurrent())throw Error('계정이 변경되어 결과를 적용하지 않았습니다.');
    block.result=verifyBlock(result,block.first,block.days,meals);block.state='done';onJob(job);
   }catch(error){

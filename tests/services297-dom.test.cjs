@@ -24,9 +24,9 @@ async function boot({current='/mypage',admin=false}={}){
  async function send(message){w.document.querySelector('#smart-chat-message').value=message;w.document.querySelector('.smart-chat-panel form').dispatchEvent(new w.Event('submit',{cancelable:true,bubbles:true}));await flush();}
  return {dom,w,calls,moves,send,originalGo,catalogue};
 }
-test('actual rendered MyPage and MyRecipe share the nine-menu navigation and active location',async()=>{
- const a=await boot();assert.equal(a.w.document.querySelectorAll('[data-smart-page]').length,9);assert.equal(a.w.document.querySelector('[data-smart-page="dashboard"]').getAttribute('aria-current'),'page');a.dom.window.close();
- const b=await boot({current:'/mypage/recipes'});assert.equal(b.w.document.querySelector('[data-smart-page="recipes"]').getAttribute('aria-current'),'page');assert.equal(b.w.document.querySelectorAll('[data-recipe-transfer]').length,1);b.dom.window.close();
+test('actual rendered MyPage and MyRecipe share the personal navigation and active location',async()=>{
+ const a=await boot();assert.equal(a.w.document.querySelectorAll('.smart-personal-nav [data-smart-page]').length,10);assert.equal(a.w.document.querySelector('.smart-personal-nav [data-smart-page="dashboard"]').getAttribute('aria-current'),'page');a.dom.window.close();
+ const b=await boot({current:'/mypage/recipes'});assert.equal(b.w.document.querySelector('.smart-personal-nav [data-smart-page="recipes"]').getAttribute('aria-current'),'page');assert.equal(b.w.document.querySelectorAll('[data-recipe-transfer]').length,1);b.dom.window.close();
 });
 test('explicit chatbot navigation uses a registered page and default AI consent is false',async()=>{
  const a=await boot();await a.send('내 레시피 열어줘');assert.equal(a.moves.length,1);assert.equal(a.moves[0].href,'/mypage/recipes');
@@ -53,7 +53,7 @@ test('navigation rejects foreign origins and account-mismatched handoff without 
  a.w.sessionStorage.setItem('smartnf.assistant.handoff.v297',JSON.stringify({id:'recipes',account:'member:99',created:Date.now()}));assert.equal(a.w.SmartNFNavigation.consume(a.catalogue.pages),null);assert.equal(a.w.sessionStorage.length,0);a.dom.window.close();
 });
 test('navigation active state follows the actual React history replaceState contract',async()=>{
- const a=await boot();a.w.history.replaceState(null,'','/mypage#meals');assert.equal(a.w.document.querySelector('[data-smart-page="meals"]').getAttribute('aria-current'),'page');a.dom.window.close();
+ const a=await boot();a.w.history.replaceState(null,'','/mypage#meals');assert.equal(a.w.document.querySelector('.smart-personal-nav [data-smart-page="meals"]').getAttribute('aria-current'),'page');assert.equal(a.w.document.querySelector('.personal-journey [data-smart-page="meals"]').getAttribute('aria-current'),'step');a.dom.window.close();
 });
 test('AI request is explicitly opt-in; no page form or previous messages are attached',async()=>{
  const a=await boot();a.w.document.querySelector('.smart-chat-ai input').checked=true;await a.send('사용법을 정리해줘');const body=JSON.parse(a.calls.at(-1).options.body);assert.equal(body.useAi,true);assert.equal(body.message,'사용법을 정리해줘');assert.equal(body.history,undefined);assert.equal(body.health,undefined);a.dom.window.close();

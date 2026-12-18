@@ -66,6 +66,37 @@ public class SmartAssistantClient {
         finally{slots.release();}
     }
 
+    List<String> rankCatalogFoods(List<Map<String,Object>> foods, String preference, Set<String> allowed) {
+        if (!configured() || !slots.tryAcquire()) return List.of();
+        try {
+            var schema=Map.of("type","OBJECT","properties",Map.of("ids",Map.of("type","ARRAY","items",
+                    Map.of("type","STRING","enum",List.copyOf(allowed)))),"required",List.of("ids"));
+            var result=generate("""
+                    Order up to four of the supplied public food records for the supplied generic comparison preference.
+                    Compare only items with the same basis. Return only distinct provided catalog IDs.
+                    Do not invent food, numbers, sources, clinical claims or safety statements.
+                    """,Map.of("preference",preference,"foods",foods),schema,420);
+            return validatedFoodIds(result,allowed);
+        } catch (InterruptedException ex) {
+            Thread.currentThread().interrupt();
+            return List.of();
+        } catch (Exception ex) {
+            return List.of();
+        } finally {
+            slots.release();
+        }
+    }
+
+    static List<String> validatedFoodIds(tools.jackson.databind.JsonNode result, Set<String> allowed) {
+        if(result==null||!result.isObject()||result.size()!=1||!result.path("ids").isArray()||result.path("ids").size()>4)return List.of();
+        var ids=new ArrayList<String>();
+        for(var id:result.path("ids")){
+            if(!id.isString()||!allowed.contains(id.asText())||ids.contains(id.asText()))return List.of();
+            ids.add(id.asText());
+        }
+        return List.copyOf(ids);
+    }
+
     private tools.jackson.databind.JsonNode generate(String instruction,Object input,Object schema,int tokens) throws Exception {
         var body=Map.of("systemInstruction",Map.of("parts",List.of(Map.of("text",instruction))),
             "contents",List.of(Map.of("parts",List.of(Map.of("text",json.writeValueAsString(input))))),
@@ -73,6 +104,7 @@ public class SmartAssistantClient {
         var request=HttpRequest.newBuilder(URI.create("https://generativelanguage.googleapis.com/v1beta/models/"+model+":generateContent"))
             .timeout(Duration.ofSeconds(12)).header("Content-Type","application/json").header("x-goog-api-key",key)
             .POST(HttpRequest.BodyPublishers.ofString(json.writeValueAsString(body))).build();
+        GeminiLocalQuota.reserve(request);
         var response=sender.send(request);
         if(response.statusCode()!=200||response.body()==null||response.body().length()>60000)return null;
         var candidate=json.readTree(response.body()).path("candidates").path(0);

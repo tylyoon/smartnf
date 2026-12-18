@@ -1,0 +1,56 @@
+#recipe-selection [data-consultation-list] button,
+#recipe-selection [data-selection-apply],
+#recipe-selection [data-selection-clear] {
+    min-height: 42px;
+    padding: 8px 14px;
+    border: 1px solid var(--fs-green, #17634e);
+    border-radius: 9px;
+    background: #fff;
+    color: var(--fs-green, #17634e);
+    font: inherit;
+    font-weight: 600;
+    line-height: 1.4;
+    cursor: pointer;
+}
+
+#recipe-selection [data-selection-apply] {
+    background: var(--fs-green, #17634e);
+    color: #fff;
+}
+
+#recipe-selection [data-consultation-list] button:hover,
+#recipe-selection [data-selection-clear]:hover {
+    background: #edf5f0;
+}
+
+#recipe-selection [data-selection-apply]:hover {
+    filter: brightness(.92);
+}
+
+#recipe-selection [data-selection-consultation] button:focus-visible {
+    outline: 2px solid var(--fs-green, #17634e);
+    outline-offset: 2px;
+}
+
+#recipe-selection [data-selection-consultation] button:active {
+    transform: translateY(1px);
+}
+
+#recipe-selection [data-selection-applied]:not(:empty) {
+    padding: 8px 12px;
+    border-radius: 8px;
+    background: #edf5f0;
+    overflow-wrap: anywhere;
+}
+
+#recipe-cards .recipe-generated-details > fieldset > legend {
+    float: left;
+    width: 100%;
+    margin: 0 0 6px;
+    padding: 0;
+    font-weight: 600;
+}
+
+#recipe-cards .recipe-generated-details > fieldset > legend + label {
+    clear: left;
+}

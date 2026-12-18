@@ -7,6 +7,11 @@ export const planStyles=`
 .food-plans .mc-table .plan-calendar-day button{height:auto;min-height:27px;display:block;border:0;margin:0;padding:4px 2px;font-size:11px;line-height:1.5;background:transparent}
 .food-plans .mc-table .plan-calendar-day>button:first-child{font-weight:700}
 .food-plans .mc-table .plan-calendar-day .plan-calendar-count{min-height:24px;font-size:10px}
+.food-plans .plan-editor label.plan-management-option{display:inline-flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:.35rem;margin:.2rem .8rem .2rem 0;white-space:nowrap}
+.food-plans .plan-management-option input[type=checkbox]{appearance:auto;position:static;display:block;flex:none;width:1rem;height:1rem;min-height:0;margin:0;padding:0}
+.food-plans .plan-calendar-count.plan-consultation-count{white-space:normal;overflow-wrap:anywhere}
+.food-plans #today-consultations{margin-block:1rem;scroll-margin-top:6rem}
+.food-plans #today-consultations details{margin-block:.5rem}
 .food-plans .plan-detail-heading{clear:both;scroll-margin-top:110px;padding-top:12px;position:static}
 .food-plans .plan-editor{display:block;position:static;clear:both;margin-top:16px}
 .food-plans .plan-detail-card{display:block;position:static;padding:20px;margin:16px 0;border:1px solid #cbded4;border-radius:12px;background:#fff}

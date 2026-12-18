@@ -56,7 +56,7 @@
   values.forEach(value=>chips.append(el('span',value)));host.append(title,chips);
   if(p.mode==='review'||p.other||p.mode==='has'&&(!p.allergens.length||p.allergens.includes('sulfite')))host.append(el('p','자료 확인이 필요하여 식품 선택을 보류합니다.','fa-note'));
   else if(p.mode==='unset')host.append(el('p','알레르기 미등록 · 제외 조건이 적용되지 않았습니다.','fa-note'));
-  const link=el('a','알레르기 등록·수정 ↗');link.href='/preview/health/info#health-allergy-editor';host.append(link);
+  const link=el('a','알레르기 등록·수정 ↗');link.href=document.querySelector('header[data-account-key^="member:"]')?'/mypage/health#food-conditions':'/preview/health/info#health-allergy-editor';host.append(link);
  });}
  window.addEventListener('smartnf-allergy-change',compact);document.addEventListener('DOMContentLoaded',compact);
  window.SmartNFAllergy={profile,update,inspect,fromText,mount,summary,labels,valid};

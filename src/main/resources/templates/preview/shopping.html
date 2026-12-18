@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>식재료 구매 | SmartNF</title>
+  <link rel="stylesheet" th:href="@{/css/site.css}">
+  <link rel="stylesheet" th:href="@{/css/menu-service-homes.css(v='guide-copy-20261215')}">
+  <script defer src="/js/site.js"></script>
+</head>
+<body class="menu-home-page">
+<header th:replace="~{fragments/layout :: header}"></header>
+<main id="main" class="menu-service-home menu-service-home--shopping">
+  <section class="menu-home-banner" aria-labelledby="menu-home-title">
+    <div class="container">
+      <h1 id="menu-home-title">식재료 구매</h1>
+      <p>MyPage에 저장한 장보기 목록에서 필요한 재료를 고르고, 판매처별 가격과 구매 수량을 비교하세요.</p>
+
+    </div>
+  </section>
+  <div class="container menu-home-services">
+    <div class="menu-home-grid" aria-label="식재료 구매 메뉴">
+      <a class="menu-home-card" href="/preview/shopping/groceries">
+        <div class="menu-home-visual" aria-hidden="true">
+          <img th:src="@{/images/menu-homes/shopping.webp}" alt="" loading="lazy" decoding="async">
+        </div>
+        <div class="menu-home-copy">
+          <h2>내 장보기</h2>
+          <p>저장한 장보기 목록을 조회하고 구매할 재료를 고르세요.</p>
+          <span class="menu-home-action">장보기 시작하기 <span aria-hidden="true">→</span></span>
+        </div>
+      </a>
+      <a class="menu-home-card" href="/preview/shopping/compare">
+        <div class="menu-home-visual" aria-hidden="true">
+          <img th:src="@{/images/menu-homes/shopping-card-3.webp}" alt="" loading="lazy" decoding="async">
+        </div>
+        <div class="menu-home-copy">
+          <h2>식재료·가격 비교</h2>
+          <p>재료의 필요량에 맞춰 판매처별 포장 수와 예상 금액을 비교하세요.</p>
+          <span class="menu-home-action">가격 비교하기 <span aria-hidden="true">→</span></span>
+        </div>
+      </a>
+      <a class="menu-home-card" href="/preview/shopping/online">
+        <div class="menu-home-visual" aria-hidden="true">
+          <img th:src="@{/images/menu-homes/shopping-card-2.webp}" alt="" loading="lazy" decoding="async">
+        </div>
+        <div class="menu-home-copy">
+          <h2>온라인 구매</h2>
+          <p>선택한 상품을 확인하고 온라인 판매처로 이동하세요.</p>
+          <span class="menu-home-action">온라인 구매 보기 <span aria-hidden="true">→</span></span>
+        </div>
+      </a>
+      <a class="menu-home-card" href="/preview/shopping/stores">
+        <div class="menu-home-visual" aria-hidden="true">
+          <img th:src="@{/images/menu-homes/business-card-3.webp}" alt="" loading="lazy" decoding="async">
+        </div>
+        <div class="menu-home-copy">
+          <h2>매장 구매</h2>
+          <p>장볼 지역을 검색하고 지도에서 가까운 매장을 찾으세요.</p>
+          <span class="menu-home-action">매장 찾기 <span aria-hidden="true">→</span></span>
+        </div>
+      </a>
+      <a class="menu-home-card" href="/preview/shopping/lists">
+        <div class="menu-home-visual" aria-hidden="true">
+          <img th:src="@{/images/menu-homes/shopping-card-3.webp}" alt="" loading="lazy" decoding="async">
+        </div>
+        <div class="menu-home-copy">
+          <h2>나의 구매 목록</h2>
+          <p>선택한 상품과 구매 예정 금액을 확인하세요.</p>
+          <span class="menu-home-action">구매 목록 보기 <span aria-hidden="true">→</span></span>
+        </div>
+      </a>
+      <article class="menu-home-card">
+        <div class="menu-home-visual">
+          <img th:src="@{/images/menu-homes/shopping.webp}" alt="" loading="lazy" decoding="async">
+        </div>
+        <div class="menu-home-copy">
+          <h2>장보기 순서</h2>
+          <p>장보기 목록에서 재료를 골라 가격을 비교하고, 온라인이나 매장에서 구매하세요.</p>
+        </div>
+      </article>
+    </div>
+
+  </div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

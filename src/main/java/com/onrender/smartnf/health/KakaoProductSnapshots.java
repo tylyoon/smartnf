@@ -29,8 +29,21 @@ public final class KakaoProductSnapshots {
   }return List.copyOf(out);
  }
  public static boolean representativeKilogram(String name){return name!=null&&java.util.regex.Pattern.compile("(?i)(?<![0-9.])1\\s*kg\\s*[/／]\\s*2\\s*kg(?![a-z])").matcher(name).find();}
+ private static final java.util.regex.Pattern MASS_OPTIONS = java.util.regex.Pattern.compile(
+     "(?i)(?<![0-9.])\\d+(?:\\.\\d+)?\\s*kg(?:\\s*[/／]\\s*\\d+(?:\\.\\d+)?\\s*kg)+(?![a-z])");
+ public static List<java.math.BigDecimal> packageOptions(String name){
+  var match=MASS_OPTIONS.matcher(name==null?"":name);
+  if(!match.find())return List.of();
+  return java.util.Arrays.stream(match.group().split("[/／]"))
+      .map(part->new java.math.BigDecimal(part.replaceAll("(?i)\\s|kg","")).movePointRight(3).stripTrailingZeros())
+      .filter(value->value.signum()>0&&value.compareTo(new java.math.BigDecimal("10000000"))<=0)
+      .distinct().toList();
+ }
  public static synchronized IngredientProductService.Product require(long member,ShoppingProductService.Save s){
-  Receipt r=entries.get(s.productId());if(r==null||r.member()!=member||r.expires()<System.currentTimeMillis())throw new HealthException(409,"조회 상품이 만료됐습니다. 상품을 다시 조회해 선택하세요.");var p=r.product();boolean option=s.optionPriceConfirmed();if(representativeKilogram(p.name())&&!option)throw new HealthException(400,"1kg 옵션명과 해당 가격을 확인하세요.");if(option&&(!representativeKilogram(p.name())||!"g".equals(s.quantityUnit())||s.packageAmount().compareTo(new java.math.BigDecimal("1000"))!=0||s.optionName()==null||s.optionName().isBlank()))throw HealthException.conflict();if(!option&&!p.quantities().isEmpty()&&!Set.of("DANAWA","ENURI").contains(p.provider())&&p.quantities().stream().noneMatch(q->q.unit().equals(s.quantityUnit())&&q.amount().compareTo(s.packageAmount())==0))throw HealthException.conflict();
+  Receipt r=entries.get(s.productId());if(r==null||r.member()!=member||r.expires()<System.currentTimeMillis())throw new HealthException(409,"조회 상품이 만료됐습니다. 상품을 다시 조회해 선택하세요.");var p=r.product();boolean option=s.optionPriceConfirmed();var options=packageOptions(p.name());
+  if(options.size()>1&&!option)throw new HealthException(400,"판매처에서 확인한 포장 옵션과 가격을 입력하세요.");
+  if(option&&(options.size()<2||!"g".equals(s.quantityUnit())||options.stream().noneMatch(weight->weight.compareTo(s.packageAmount())==0)||s.optionName()==null||s.optionName().isBlank()))throw HealthException.conflict();
+  if(!option&&!p.quantities().isEmpty()&&!Set.of("DANAWA","ENURI").contains(p.provider())&&p.quantities().stream().noneMatch(q->q.unit().equals(s.quantityUnit())&&q.amount().compareTo(s.packageAmount())==0))throw HealthException.conflict();
   if(!p.name().equals(s.productName())||!p.merchant().equals(s.merchant())||(!option&&p.price().compareTo(s.price())!=0)||!p.url().equals(s.url())||!p.checkedAt().equals(s.checkedAt()))throw HealthException.conflict();return p;
  }
 }

@@ -94,3 +94,19 @@
 #rt-list .rt-recipe-panel li+li{margin-top:5px}
 #rt-list .rt-two-column .rt-slider-list{grid-template-columns:minmax(0,1fr)}
 @media(max-width:760px){#rt-list .rt-two-column{grid-template-columns:minmax(0,1fr);gap:18px}#rt-list .rt-two-column>.rt-tools{grid-column:1;grid-row:auto}#rt-list .rt-recipe-panel{padding:16px}}
+
+#rt-list > .recipe-saved:not([open]) > :not(summary) { display: none !important; }
+#rt-list > .recipe-saved > summary { position: relative; padding-inline-end: 2.5rem; }
+#rt-list > .recipe-saved > summary::after {
+    content: "";
+    position: absolute;
+    inset-inline-end: 1rem;
+    inset-block-start: calc(50% - .25rem);
+    width: .5rem;
+    height: .5rem;
+    border-inline-end: 2px solid #176d55;
+    border-block-end: 2px solid #176d55;
+    transform: rotate(45deg);
+}
+#rt-list > .recipe-saved[open] > summary::after { transform: rotate(225deg); }
+#rt-list > .recipe-saved > summary:focus-visible { outline: 2px solid #176d55; outline-offset: -3px; }

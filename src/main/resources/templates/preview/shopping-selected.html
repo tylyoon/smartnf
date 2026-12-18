@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head><script defer src="/js/seller-directory.js"></script>
+ <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="_csrf" th:content="${_csrf.token}"><meta name="_csrf_header" th:content="${_csrf.headerName}">
+ <title th:text="${purchaseView=='online' ? '온라인 구매 | SmartNF' : '나의 구매 목록 | SmartNF'}">나의 구매 목록</title>
+ <link rel="stylesheet" href="/css/site.css"><link rel="stylesheet" href="/css/shopping-services.css?v=inline-purchase">
+ <script defer src="/js/site.js"></script><script type="module" src="/js/shopping-source.mjs?mypage-shopping-summary-20261215"></script>
+<link rel="stylesheet" href="/css/mypage-workspace.css?v=20261215">
+ <link rel="stylesheet" href="/css/shopping-calendar-embed.css?v=20261215">
+<link rel="stylesheet" href="/css/shopping-trends.css?v=mypage-shopping-summary-20261215"></head>
+<body th:classappend="${shoppingCalendarDate != null ? 'shopping-calendar-embed' : (shoppingEmbedded == true ? 'shopping-embedded' : '')}">
+<header th:replace="~{fragments/layout :: header}"></header>
+<main class="container shopping-workspace" id="main" th:with="summaryPage=${purchaseMyPage == true and shoppingCalendarDate == null}" th:attr="data-purchase-history=${purchaseHistory == true},data-shopping-calendar-date=${shoppingCalendarDate}">
+ <div th:class="${shoppingCalendarDate != null ? '' : (purchaseMyPage == true ? 'ui-shell mypage-detail-layout' : 'ui-shell')}">
+  <th:block th:if="${purchaseMyPage == true and shoppingCalendarDate == null}"><aside th:replace="~{fragments/mypage-nav :: navigation}"></aside></th:block>
+  <th:block th:unless="${purchaseMyPage == true}"><aside th:replace="~{fragments/shopping-nav :: navigation(${purchaseView})}"></aside></th:block>
+ <div class="ui-content">
+  <header class="shopping-title" th:if="${shoppingCalendarDate == null}">
+   <h1 th:text="${purchaseView=='online' ? '온라인 구매' : (summaryPage ? '장바구니·구매내역' : '나의 구매 목록')}">나의 구매 목록</h1>
+   <p th:if="${purchaseView=='online'}">쇼핑몰에서 검색하거나 저장한 상품의 판매처로 이동하세요.</p>
+   <p th:if="${purchaseView!='online' and purchaseHistory != true and !summaryPage}">실제 구매일, 수량, 품목별 총금액을 입력하고 저장하세요.</p>
+  </header>
+  <section th:if="${purchaseView=='online'}" class="shopping-sellers" aria-labelledby="shopping-sellers-heading">
+   <h2 id="shopping-sellers-heading">온라인 쇼핑몰 바로가기</h2>
+   <div class="shopping-source-controls"><label>장보기 재료 <select id="seller-ingredient" hidden></select></label>
+    <label>쇼핑몰 검색어 <input id="seller-query" type="search" maxlength="100" placeholder="예: 양파"></label></div>
+   <div id="seller-directory" class="shopping-seller-grid"></div>
+  </section>
+  <nav th:if="${shoppingCalendarDate != null}" class="shopping-calendar-tabs" aria-label="선택 날짜의 구매 정보">
+   <a th:href="@{/mypage/shopping(embed=1,date=${shoppingCalendarDate})}">장보기</a>
+   <a th:href="@{/mypage/shopping(embed=1,date=${shoppingCalendarDate},tab='history')}" aria-current="page">구매내역</a>
+  </nav>
+  <nav th:if="${purchaseView=='lists' and shoppingCalendarDate == null and !summaryPage}" class="shopping-source-controls" aria-label="구매 상태">
+   <a class="ui-button" th:href="${purchaseMyPage == true ? '/mypage/shopping/cart' : '/preview/shopping/lists?tab=cart'}" th:attr="aria-current=${purchaseHistory == true ? null : 'page'}">장바구니</a>
+   <a class="ui-button" th:href="${purchaseMyPage == true ? '/mypage/shopping/history' : '/preview/shopping/lists'}" th:attr="aria-current=${purchaseHistory == true ? 'page' : null}">구매내역</a>
+   <a th:if="${purchaseMyPage == true}" href="/mypage/shopping">장보기 원본 목록</a>
+  </nav>
+  <div th:if="${summaryPage}" class="mypage-shopping-summary">
+   <section th:replace="~{fragments/shopping-source :: source('summary-cart')}"></section>
+   <div id="purchase-history-summary">
+    <section th:replace="~{fragments/shopping-source :: source('summary-history')}"></section>
+   </div>
+  </div>
+  <th:block th:unless="${summaryPage}">
+   <section th:replace="~{fragments/shopping-source :: source(${purchaseView})}"></section>
+  </th:block>
+  <p th:if="${purchaseView=='lists' and shoppingCalendarDate == null and !summaryPage}"><a href="/preview/shopping/groceries">내 장보기에서 품목 고르기</a></p>
+ </div></div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body></html>

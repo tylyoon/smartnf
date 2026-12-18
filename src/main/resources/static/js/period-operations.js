@@ -36,6 +36,18 @@ function criteriaSignature(criteria) {
  };
 }
 const signature=input=>JSON.stringify({meal:input.meal,criteria:criteriaSignature(input.criteria),dishes:input.dishes.map(d=>({name:d.name,servings:Number(d.servings),ingredients:d.ingredients.map(i=>({foodId:i.foodId,grams:Number(i.grams),...(i.quantities?.length?{quantities:i.quantities.map(q=>({...q,amount:Number(q.amount)})).sort((a,b)=>a.unit.localeCompare(b.unit))}:{})}))}))});
+export function appendMealPlans(existing, additions, planInput) {
+ const result = existing.map(planInput);
+ const saved = new Set(result.filter(plan => plan.simulation).map(plan => signature(plan.simulation)));
+ for (const plan of additions) {
+  const fingerprint = signature(plan.simulation);
+  if (saved.has(fingerprint)) continue;
+  saved.add(fingerprint);
+  result.push(plan);
+ }
+ if (result.length > 20) throw Error('이 날짜의 계획이 20개를 초과합니다. MyPage에서 기존 계획을 정리해 주세요.');
+ return result;
+}
 export function verifySavedDay(day,body){
  if(!day||day.date!==body.date||!Array.isArray(day.plans)||day.plans.length!==body.plans.length)throw Error(body.date+' 저장 후 조회 결과가 일치하지 않습니다. 같은 저장 버튼으로 결과를 다시 확인해 주세요.');
  const actual=day.plans.filter(p=>p.simulation).map(p=>signature(p.simulation.input));

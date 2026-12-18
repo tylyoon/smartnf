@@ -1,7 +1,17 @@
-<!DOCTYPE html><html lang="ko" xmlns:th="http://www.thymeleaf.org"><body>
-<section class="smart-personal-nav" th:fragment="navigation" aria-label="MyPage 통합 메뉴">
-  <div class="smart-nav-heading"><a href="/mypage">나의 MyPage</a><span>건강·레시피·식단·기록을 이어가세요.</span></div>
-  <nav aria-label="개인 서비스 메뉴"><a th:each="item : ${smartMyPageLinks}" th:href="${item.href()}" th:text="${item.label()}" th:attr="data-smart-page=${item.id()}"></a></nav>
-  <p class="smart-nav-hint">레시피는 MyRecipe에 보관하고, 날짜별 식단은 식단 계획에서 확인하세요. <a href="/preview/recipes/simulator">식단 구성하기</a> · <a href="/preview/recipes/offers">재료·가격 비교</a></p>
-</section>
-</body></html>
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<body>
+<aside class="ui-sidebar ui-sidebar--service mypage-sidebar" th:fragment="navigation">
+    <nav aria-label="MyPage 메뉴">
+        <a href="/mypage" data-smart-page="dashboard">MyPage 홈</a>
+        <a href="/mypage/health" data-smart-page="health">나의 건강정보</a>
+        <a href="/mypage/daily" data-smart-page="care">실천·측정 기록</a>
+        <a href="/mypage/recipes" data-smart-page="recipes">MyRecipe</a>
+        <a href="/mypage/plans" data-smart-page="plans">식단 계획</a>
+        <a href="/mypage/daily#meals" data-smart-page="meals">식사 기록</a>
+        <a href="/mypage/shopping/cart" data-smart-page="shopping">장바구니·구매내역</a>
+        <a href="/mypage/account" data-smart-page="settings">계정 설정</a>
+    </nav>
+</aside>
+</body>
+</html>

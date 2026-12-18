@@ -1,7 +1,7 @@
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const root=path.join(__dirname,'../../main/resources/static/js');global.window=global;
 for(const file of ['food-categories','food-identity','ingredient-subcategories'])vm.runInThisContext(fs.readFileSync(path.join(root,file+'.js'),'utf8'));
-const U=SmartNFIngredientSubcategories,C=SmartNFFoodCategories,b=path.join(root,'data/food-nutrition'),m=JSON.parse(fs.readFileSync(path.join(b,'manifest.json'))),rows=JSON.parse(fs.readFileSync(path.join(b,m.version,'rda_10_4-index.json'))).filter(r=>SmartNFFoodIdentity.kind(r)==='ingredient');
+const U=SmartNFIngredientSubcategories,C=SmartNFFoodCategories,b=path.join(root,'data/food-nutrition'),m=JSON.parse(fs.readFileSync(path.join(b,'manifest.json'))),rows=JSON.parse(fs.readFileSync(path.join(b,m.version,'rda_10_4-index.json'))).filter(r=>['raw','processed_ingredient'].includes(SmartNFFoodIdentity.foodState(r)));
 test('every existing ingredient remains in exactly one valid subcategory without mutating source',()=>{
  assert.equal(rows.length,1989);const before=JSON.stringify(rows),counts={};for(const row of rows){const category=C.category('rda_10_4',row.group),id=U.classify(row,category);assert.ok(U.groups(category).some(x=>x[0]===id));counts[category+':'+id]=(counts[category+':'+id]||0)+1;}assert.equal(JSON.stringify(rows),before);assert.equal(Object.values(counts).reduce((a,b)=>a+b,0),1989);assert.equal(counts['grain:rice'],91);assert.equal(counts['seafood:fish'],307);
 });

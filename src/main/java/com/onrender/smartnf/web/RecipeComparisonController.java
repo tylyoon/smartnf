@@ -1,11 +1,15 @@
 package com.onrender.smartnf.web;
 
+import com.onrender.smartnf.nutrition.NutritionCatalogVersions;
+import org.springframework.beans.factory.annotation.Autowired;
+
 import com.onrender.smartnf.health.HealthException;
 import com.onrender.smartnf.health.MealCatalog;
 import java.math.BigDecimal;
 import java.math.MathContext;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import org.springframework.http.CacheControl;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -16,6 +20,13 @@ import org.springframework.web.server.ResponseStatusException;
 
 @RestController
 public class RecipeComparisonController {
+    private final NutritionCatalogVersions catalogs;
+
+    public RecipeComparisonController() { this(null); }
+
+    @Autowired
+    public RecipeComparisonController(NutritionCatalogVersions catalogs) { this.catalogs=catalogs; }
+
     private static final String RICE_ID = "rda_10_4:A013000A039a";
     private static final List<String> NUTRIENTS = List.of("energy", "protein", "sodium");
 
@@ -31,19 +42,21 @@ public class RecipeComparisonController {
 
     @PostMapping("/api/recipes/compare-nutrition")
     public ResponseEntity<List<Nutrient>> compare(@RequestBody Request input) {
-        return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(calculate(input));
+        return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(calculate(input, catalogs==null?MealCatalog.bundled():catalogs.foods()));
     }
 
-    static List<Nutrient> calculate(Request input) {
+    static List<Nutrient> calculate(Request input) { return calculate(input, MealCatalog.bundled()); }
+
+    private static List<Nutrient> calculate(Request input, Map<String,MealCatalog.Food> references) {
         if (input == null || input.servings() < 1 || input.servings() > 24
                 || input.ingredients() == null || input.ingredients().isEmpty()
                 || input.ingredients().size() > 25) {
             throw invalid();
         }
-        var current = measured(input.current(), 1, 5000);
-        var rice = measured(new Portion(RICE_ID, input.riceGrams()), 0, 2000);
+        var current = measured(input.current(), 1, 5000, references);
+        var rice = measured(new Portion(RICE_ID, input.riceGrams()), 0, 2000, references);
         var ingredients = input.ingredients().stream()
-                .map(portion -> portion == null ? null : measured(portion, 0.01, 5000)).toList();
+                .map(portion -> portion == null ? null : measured(portion, 0.01, 5000, references)).toList();
 
         var result = new ArrayList<Nutrient>();
         for (String key : NUTRIENTS) {
@@ -61,7 +74,7 @@ public class RecipeComparisonController {
         return result;
     }
 
-    private static Measured measured(Portion portion, double min, int max) {
+    private static Measured measured(Portion portion, double min, int max, Map<String,MealCatalog.Food> references) {
         if (portion == null || portion.foodId() == null || portion.foodId().length() > 100
                 || portion.grams() == null || portion.grams().scale() > 6 || portion.grams().scale() < -6
                 || portion.grams().compareTo(BigDecimal.valueOf(min)) < 0
@@ -70,7 +83,7 @@ public class RecipeComparisonController {
         }
         MealCatalog.Food food;
         try {
-            food = MealCatalog.find(portion.foodId());
+            food = MealCatalog.find(references,portion.foodId());
         } catch (HealthException ex) {
             throw invalid();
         }

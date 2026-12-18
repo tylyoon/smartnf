@@ -1,11 +1,8 @@
 'use strict';
 (()=>{
  if(window.SmartNFDraftState)return;
- const KEY='smartnf.food-selection.v1';let reload=false,resetFailed=false;
+ let reload=false;
  try{reload=performance.getEntriesByType('navigation')[0]?.type==='reload';if(!performance.getEntriesByType('navigation').length)reload=performance.navigation?.type===1;}catch{}
- function clearSelection(){try{sessionStorage.removeItem(KEY);}catch{resetFailed=true;}}
- clearSelection();
- window.addEventListener('pagehide',clearSelection);
  // Only draft forms present in this document are reset; never clear all storage or account forms.
  const controls=reload?[...document.querySelectorAll('#health-state-form input,#health-state-form textarea,#health-state-form select,#fn-search-form input,#fn-search-form select,#fc-search input,#fc-search select')].filter(node=>{
   if(['hidden','button','submit','reset'].includes(node.type)||node.hasAttribute('data-preserve-on-reload'))return false;
@@ -14,9 +11,8 @@
  }):[];
  function resetInputs(){for(const node of controls){if(node.dataset.healthConfirmed==='true')continue;if(node.tagName==='SELECT'){const options=[...node.options];node.selectedIndex=Math.max(0,options.findIndex(o=>o.defaultSelected));}else if(['checkbox','radio'].includes(node.type))node.checked=node.defaultChecked;else node.value=node.defaultValue;}}
  resetInputs();
- window.SmartNFDraftState={isReload:reload,get resetFailed(){return resetFailed;},draftSaved(){resetFailed=false;}};
- window.addEventListener('pageshow',event=>{if(event.persisted){clearSelection();location.reload();return;}if(reload&&!event.persisted){resetInputs();window.dispatchEvent(new Event('smartnf-draft-inputs-reset'));}});
- document.addEventListener('DOMContentLoaded',()=>{if(resetFailed)document.querySelectorAll('[data-flow-status]').forEach(node=>node.textContent='임시 선택을 초기화하는 중 저장소 접근에 실패했습니다. 이전 선택은 표시하지 않으며, 저장 설정 확인 후 다시 선택해 주세요.');});
+ window.SmartNFDraftState={isReload:reload,get resetFailed(){return false;},draftSaved(){}};
+ window.addEventListener('pageshow',event=>{if(event.persisted){location.reload();return;}if(reload&&!event.persisted){resetInputs();window.dispatchEvent(new Event('smartnf-draft-inputs-reset'));}});
 })();
 
 // Shared confirmed care-item contract. Draft UI never writes confirmed selections implicitly.

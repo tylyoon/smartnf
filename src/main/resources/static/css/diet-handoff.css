@@ -1,0 +1,56 @@
+.diet-solution-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    gap: 1rem;
+}
+.diet-solution-grid > section,
+.diet-inputs {
+    border: 1px solid #ceded4;
+    border-radius: .8rem;
+    padding: 1rem;
+    margin-block: 1rem;
+    overflow-wrap: anywhere;
+}
+.diet-solution-grid textarea {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 6rem;
+    font-size:16px;
+    line-height:1.5;
+    margin-block: .5rem;
+}
+[data-preference-options] label,
+[data-input-foods] label {
+    display: block;
+    padding-block: .35rem;
+}
+.diet-inputs button,
+#diet-solution button {
+    border: 1px solid #286348;
+    border-radius: .45rem;
+    padding: .45rem .7rem;
+    margin: .25rem;
+}
+@media (max-width: 700px) {
+    .diet-solution-grid {grid-template-columns: minmax(0, 1fr);}
+}
+
+#diet-solution-title {font-size:clamp(1.65rem,3vw,2.25rem);line-height:1.25;margin:.65rem 0;}
+#diet-interview textarea {border:1px solid #b8cdc3;border-radius:.6rem;padding:.6rem .75rem;font-family:inherit;background:#fff;color:#193c30;}
+#diet-interview button,#diet-confirm button {display:inline-flex;align-items:center;justify-content:center;min-height:44px;background:#19664e;color:#fff;font:inherit;}
+#diet-interview button:enabled:hover,#diet-confirm button:enabled:hover {background:#124b39;}
+#diet-interview button:disabled,#diet-confirm button:disabled {background:#e8ede9;color:#42574e;border-color:#bdcbc2;}
+#diet-solution :is(textarea,button,input,select):focus-visible {outline:2px solid #19664e;outline-offset:2px;}
+[data-diet-messages] {padding:0;list-style:none;max-height:18rem;overflow:auto;}
+[data-diet-messages] li {margin:.35rem 0;padding:.5rem .65rem;background:#f1f7f2;border-radius:.45rem;}
+[data-diet-messages] li {width:fit-content;max-width:92%;margin-inline-end:auto;}
+[data-diet-messages] li[data-speaker=user] {margin-inline-start:auto;margin-inline-end:0;background:#dcefe4;}
+[data-diet-messages]:empty,[data-diet-analysis]:empty {display:none;}
+[data-diet-analysis] dt {font-weight:700;color:#195440;}
+[data-diet-analysis] dd {margin:.2rem 0 .8rem;}
+[data-diet-proposals] {border:1px solid #ceded4;border-radius:.55rem;padding:.45rem .75rem;}
+[data-diet-proposals] input {accent-color:#19664e;}
+.diet-service-links {display:flex;flex-wrap:wrap;gap:.55rem;margin-block:1rem;}
+.diet-service-links a {display:inline-flex;min-height:44px;align-items:center;padding:.4rem .7rem;border:1px solid #ceded4;border-radius:.5rem;color:#195440;}
+.diet-service-links a:hover,.diet-service-links a:focus-visible {background:#edf5ef;}

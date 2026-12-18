@@ -15,7 +15,7 @@ public final class MealModels {
    if(i==null||i.meal()==null||!Set.of("breakfast","lunch","dinner","snack").contains(i.meal())||i.ingredientIds()==null||i.ingredientIds().size()>20)throw HealthException.invalid();
    String name=text(i.name(),120);if(name.isBlank())throw HealthException.invalid();
    String time=text(i.time(),5);if(!time.isEmpty()&&!time.matches("(?:[01][0-9]|2[0-3]):[0-5][0-9]"))throw HealthException.invalid();
-   var ids=new TreeSet<String>();for(String id:i.ingredientIds()){if(id==null||!ids.add(id))throw HealthException.invalid();MealCatalog.find(id);}
+   var ids=new TreeSet<String>();for(String id:i.ingredientIds()){if(id==null||!ids.add(id))throw HealthException.invalid();}
    if(!ids.isEmpty()&&!i.ingredientsConfirmed())throw new HealthException(400,"음식에 들어간 것으로 확인한 재료만 선택하고 확인란을 체크해 주세요.");
    out.add(new Input(i.meal(),name,time,text(i.note(),500),List.copyOf(ids),!ids.isEmpty()&&i.ingredientsConfirmed()));
   }

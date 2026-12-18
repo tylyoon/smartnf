@@ -15,7 +15,8 @@ public final class ShoppingListModels {
  private static String text(String s,int max,boolean required){String v=s==null?"":s.strip();if(v.length()>max||required&&v.isEmpty()||v.chars().anyMatch(Character::isISOControl))throw HealthException.invalid();return v;}
  public static Save validate(Save s){
   if(s==null||s.id()==null||s.requestId()==null||s.expectedRevision()==null||s.expectedRevision()<0||s.expectedRevision()==Long.MAX_VALUE)throw HealthException.invalid();
-  date(s.shoppingDate());date(s.sourceFrom());date(s.sourceTo());if(s.sourceFrom().isAfter(s.sourceTo())||java.time.temporal.ChronoUnit.DAYS.between(s.sourceFrom(),s.sourceTo())>62||!Set.of("WEEK","MONTH").contains(s.sourceKind()==null?"":s.sourceKind()))throw HealthException.invalid();
+  date(s.shoppingDate());date(s.sourceFrom());date(s.sourceTo());if(s.sourceFrom().isAfter(s.sourceTo())||java.time.temporal.ChronoUnit.DAYS.between(s.sourceFrom(),s.sourceTo())>62||!Set.of("MEAL","DAY","WEEK","MONTH","CHOICE","IMPORT").contains(s.sourceKind()==null?"":s.sourceKind()))throw HealthException.invalid();
+  if(Set.of("CHOICE","MEAL","DAY").contains(s.sourceKind())&&!s.sourceFrom().equals(s.sourceTo()))throw HealthException.invalid();
   if(s.items()==null||s.items().isEmpty()||s.items().size()>1000)throw new HealthException(400,"저장할 재료는 1~1000개여야 합니다.");
   var items=new ArrayList<Item>();for(var i:s.items()){
    if(i==null||i.grams()!=null&&!positive(i.grams()))throw HealthException.invalid();

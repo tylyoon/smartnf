@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head><script defer src="/js/seller-directory.js"></script>
+ <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+ <title>매장 구매 | SmartNF</title>
+ <link rel="stylesheet" href="/css/site.css"><link rel="stylesheet" href="/css/shopping-services.css?v=inline-purchase">
+ <script defer src="/js/site.js"></script><script defer src="/js/place-nearby.js"></script>
+ <script defer src="/js/place-search.js"></script><script defer src="/js/shopping-stores.js?v=store-direct-20261215"></script><script type="module" src="/js/shopping-selection-context.mjs"></script>
+</head>
+<body th:classappend="${shoppingEmbedded == true ? 'shopping-embedded' : ''}">
+ <header th:replace="~{fragments/layout :: header}"></header>
+ <main id="main" class="container shopping-workspace">
+  <div class="ui-shell">
+   <aside th:replace="~{fragments/shopping-nav :: navigation('stores')}"></aside>
+   <div class="ui-content shopping-stores-content">
+    <header class="shopping-title"><h1>매장 구매</h1><p>지역을 검색하고 장보기 할 매장을 선택하세요.</p></header><section data-shopping-selection-context="stores" hidden></section>
+    <section th:fragment="mapControls" class="shopping-map-controls">
+    <form id="store-select-form">
+      <label>검색 지역 <input id="store-region" required minlength="2" maxlength="60" placeholder="예: 서울 종로구"></label>
+      <button type="submit">매장 검색</button><button id="store-locate" type="button">내 주변 찾기</button>
+    </form>
+    <details><summary>추가 검색 조건</summary><label>매장 이름 <input id="store-keyword" maxlength="60"></label><p>유형별 네이버 검색 상위 5개 후보를 확인합니다.</p></details>
+    
+    <p id="store-status" role="status"></p>
+    <a id="store-external" hidden target="_blank" rel="noopener noreferrer">네이버 지도에서 검색</a>
+    <div id="store-filters" role="group" aria-label="지도 표시 유형"></div>
+    <div class="shopping-store-layout">
+     <label id="store-marker-control" hidden>지도에서 매장 열기 <select id="store-marker-choice"></select></label>
+     <div class="shopping-map-frame">
+      <div id="store-map" hidden aria-label="확인된 매장 위치"></div>
+      <section id="store-popup" class="store-popup" tabindex="-1" hidden aria-label="선택한 매장 정보"></section>
+     </div>
+     <div class="shopping-source-controls"><p id="store-count"></p><button id="store-search-area" type="button" hidden>지도 중심에서 다시 검색</button></div>
+     <div id="store-results"></div>
+    </div>
+    <p id="store-selection" role="status"></p><a id="store-linked-list" href="/preview/shopping/lists">나의 구매 목록 보기</a>
+    </section>
+   </div>
+  </div>
+ </main>
+ <footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

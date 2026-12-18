@@ -10,3 +10,11 @@ test('zero food is shown at the origin but missing food has no marker',()=>{asse
 test('energy-percentage criteria remain prose on gram axis and never become a second chart',()=>{const {G,root,all}=drawing();G.renderStandards(root,['lipid']);const fat=root.children.find(n=>n.dataset.standardNutrient==='saturated_fat');assert.equal(all(fat).filter(n=>n.className==='ng-position-chart').length,1);assert.equal(all(fat).filter(n=>n.dataset.kind==='managed').length,0);assert.ok(all(fat).some(n=>n.textContent?.includes('7%')));});
 test('food uses one plot with one combined reference and its own marker',()=>{const {G,root,all}=drawing();G.renderFood(root,{name:'test',basis:'100g',kind:'dish',nutrients:{sodium:{status:'numeric',value:453,unit:'mg'}}},['bp']);const sodium=root.children.find(n=>n.dataset.foodNutrient==='sodium');assert.equal(all(sodium).filter(n=>n.className==='ng-position-chart').length,1);const marks=all(sodium).filter(n=>n.dataset.kind);assert.deepEqual(marks.map(n=>n.dataset.kind),['combined','food']);assert.equal(marks[1].dataset.value,'453');});
 test('a food without numeric reference values has no arbitrary comparison axis',()=>{const {G,root,all}=drawing();G.renderFood(root,{name:'test',basis:'100g',kind:'dish',nutrients:{trans_fat:{status:'numeric',value:0.02,unit:'g'}}},['lipid']);const trans=root.children.find(n=>n.dataset.foodNutrient==='trans_fat');assert.equal(all(trans).filter(n=>n.className==='ng-position-chart').length,0);assert.ok(all(trans).some(n=>n.textContent?.includes('함량만 표시')));});
+test('2025 adult fiber references are conditional and keep the age boundary',()=>{
+ assert.equal(G.adultFiberReference('49','여성','일반 성인 참고','해당 없음',''),20);
+ assert.equal(G.adultFiberReference('50','여성','일반 성인 참고','해당 없음',''),25);
+ assert.equal(G.adultFiberReference('65','남성','일반 성인 참고','해당 없음',''),30);
+ assert.equal(G.adultFiberReference('19','남성','일반 성인 참고','미확인',''),null);
+ assert.equal(G.adultFiberReference('30','여성','임신·수유 등 별도 확인','해당 없음',''),null);
+ assert.equal(G.adultFiberReference('30','여성','일반 성인 참고','해당 없음','개인 제한'),null);
+});

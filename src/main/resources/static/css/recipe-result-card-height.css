@@ -1,0 +1,4 @@
+#recipe-cards > .recipe-candidate {
+    align-self: stretch;
+    height: auto;
+}

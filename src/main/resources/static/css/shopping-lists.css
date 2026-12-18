@@ -5,3 +5,10 @@
 .shopping-embed{display:block!important;min-height:0!important}.shopping-embed main{min-height:0!important;flex:initial!important}
 
 .shopping-purchase-price{display:block;margin-top:.5rem;font-weight:600;}
+
+.shopping-page .shopping-item-editor{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;gap:.5rem .9rem}
+.shopping-item-heading{display:flex;align-items:center;gap:.65rem;flex-wrap:wrap}
+.shopping-page .shopping-item-editor>details{grid-column:1/-1}
+.shopping-page .shopping-item-editor>p{margin:0;overflow-wrap:anywhere}
+.shopping-page .shopping-item-editor[hidden]{display:none}
+@media(max-width:680px){.shopping-page .shopping-item-editor{grid-template-columns:minmax(0,1fr)}}

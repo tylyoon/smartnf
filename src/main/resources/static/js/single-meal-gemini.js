@@ -28,9 +28,9 @@ export function prepareSingleMeal({index,anchorKey:chosenKey,recipes,plateSnapsh
 // Uncertain transport outcomes reuse the same UUID while this screen remains open.
 export function createSingleMealRecommender(api,uuid=()=>crypto.randomUUID()){
  let job=null;
- return async({owner,first,meal,criteria,fixedDishes,excludedRecipeNames=[]})=>{
+ return async({owner,first,meal,criteria,sources,fixedDishes,excludedRecipeNames=[]})=>{
   if(!['breakfast','lunch','dinner'].includes(meal))throw Error('아침·점심·저녁 중 끼니를 선택해 주세요.');
-  const data={first,days:1,meals:[meal],criteria:periodCriteria(criteria),usePreferences:false,consent:true,previousNames:[],fixedDishes,excludedRecipeNames},signature=JSON.stringify({owner,data});
+  const data={first,days:1,meals:[meal],criteria:periodCriteria(criteria),usePreferences:false,consent:true,previousNames:[],fixedDishes,excludedRecipeNames,...(sources?{sources}:{})},signature=JSON.stringify({owner,data});
   if(!job||job.signature!==signature)job={signature,requestId:uuid()};
   try{const result=verifyBlock(await api('/api/me/meal-period/generate',{requestId:job.requestId,...data}),first,1,[meal]);job=null;return result.slots[0];}
   catch(error){if(error.terminal)job=null;throw error;}

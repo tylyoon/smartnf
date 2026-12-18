@@ -2,6 +2,7 @@ package com.onrender.smartnf.web;
 
 import java.util.Set;
 import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.server.ResponseStatusException;
@@ -20,6 +21,7 @@ public class PreviewController {
         "recipes/recommend",
         "recipes/detail",
         "recipes/offers",
+        "shopping",
         "business",
         "business/shop",
         "business/orders",
@@ -58,9 +60,29 @@ public class PreviewController {
         "about/contact");
 
     @GetMapping("/preview/{area}")
-    public String section(@PathVariable String area) {
+    public String section(@PathVariable String area, Model model) {
         if ("account".equals(area)) return "redirect:/preview/account/signup";
+        if ("shopping".equals(area)) model.addAttribute("smartnfShoppingHome", true);
         return page(area);
+    }
+
+    @GetMapping("/preview/recipes/offers")
+    public String legacyOffers(@org.springframework.web.bind.annotation.RequestParam(required=false) String view,
+                               jakarta.servlet.http.HttpServletRequest request,
+                               org.springframework.web.servlet.mvc.support.RedirectAttributes redirect) {
+        for (String key : Set.of("ingredient","grams","listId","entryNo","listRevision","date","unit")) {
+            String value = request.getParameter(key);
+            if (value != null && value.length() <= 200) redirect.addAttribute(key,value);
+        }
+        return "redirect:/preview/shopping/" + (view == null || "shopping".equals(view) ? "lists" : "compare");
+    }
+
+    @GetMapping("/preview/shopping/{screen:compare|online|stores}")
+    public String shopping(@PathVariable String screen, Model model) {
+        model.addAttribute("smartnfShoppingHome", true);
+        if ("stores".equals(screen)) return "preview/shopping-stores";
+        model.addAttribute("purchaseView", screen);
+        return "online".equals(screen)?"preview/shopping-selected":"preview/shopping-offers";
     }
 
     @GetMapping("/preview/{area}/{screen}")

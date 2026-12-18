@@ -1,0 +1,12 @@
+#recipe-selection, .recipe-selection-criteria { margin-block: .7rem; }
+#recipe-selection > details, .recipe-selection-criteria { border: 1px solid #d7e5dc; border-radius: .6rem; padding: .65rem .8rem; margin-block: .5rem; }
+#recipe-selection summary, .recipe-selection-criteria summary { cursor: pointer; font-weight: 600; }
+.recipe-selection-inline, #recipe-selection label:has(input[type=checkbox]) { display: flex; align-items: center; flex-wrap: wrap; gap: .45rem; }
+#recipe-selection fieldset { margin-block: .6rem; min-width: 0; }
+#recipe-selection input[type=checkbox] { appearance: auto; width: 1rem; height: 1rem; flex: none; margin: 0; }
+#recipe-selection [data-selection-foods] small { display: block; margin: 0 0 .2rem 1.45rem; overflow-wrap: anywhere; }
+#recipe-selection .recipe-choice-origin { margin: 0 0 .55rem 1.45rem; font-size: .8rem; }
+#recipe-selection .recipe-choice-origin summary { font-weight: 500; }
+#recipe-selection .recipe-choice-origin small { margin-inline-start: 0; }
+.recipe-generation-sources { margin-block: .7rem; overflow-wrap: anywhere; }
+#recipe-selection [hidden] { display: none; }

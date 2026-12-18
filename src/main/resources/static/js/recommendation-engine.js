@@ -65,5 +65,114 @@
   return {foods,excluded};
  }
  function explain(data,food,conditions){return conditions.filter(c=>food.evidence[c]&&food.condition_links?.[c]).map(c=>({condition:c,...food.condition_links[c]}));}
- window.SmartNFRecommendation={plan,validate,match,explain};
+ const metrics={
+  bp:{required:['sodium'],order:[['sodium',1],['fiber',-1]]},
+  diabetes:{required:['carbohydrate','sugars'],order:[['fiber',-1]]},
+  lipid:{required:['saturated_fat','trans_fat'],order:[['saturated_fat',1],['trans_fat',1]]},
+  weight:{required:['energy'],order:[['energy',1],['fiber',-1]]}
+ };
+ const rawRules={
+  bp:[['채소류','과일류','두류'],'kdca-bp-shopping'],
+  diabetes:[['채소류','과일류','두류'],'kdca-diabetes'],
+  lipid:[['채소류','두류','견과류 및 종실류'],'kdca-lipid'],
+  weight:[['채소류','버섯류'],'amc-weight']
+ };
+ function rawSource(row,topic,previous=false){
+  const [groups,source]=rawRules[topic];
+  if(window.SmartNFFoodIdentity.foodState(row)!=='raw')return '';
+  if(groups.includes(row.group))return source;
+  // KDCA: whole or less-refined grain choices, in the context of actual portions.
+  if(!previous&&topic==='diabetes'&&row.group==='곡류 및 그 제품'){
+   const parts=row.name.split(',').map(value=>value.trim());
+   if(parts.includes('현미')||parts.includes('흑미')||['귀리','통밀','현미','흑미'].includes(parts[0]))return source;
+  }
+  return '';
+ }
+ function candidate(row,previous=false){
+  const output={...row,kind:'ingredient',category:row.group,basis:row.basis_raw,evidence:{},condition_links:{}};
+  for(const topic of Object.keys(rawRules)){
+   const source=rawSource(row,topic,previous);
+   if(!source)continue;
+   const first=topic==='diabetes'?'fiber':metrics[topic].required[0];
+   if(previous&&(window.SmartNFNutrientGuide.number(row,first)===null||
+       topic==='diabetes'&&window.SmartNFNutrientGuide.number(row,first)===0))continue;
+   output.evidence[topic]=[source];
+   output.condition_links[topic]={mode:'food_group_application',reason:topic==='diabetes'
+    ?'공식 식품군 선택 방향을 적용했습니다. 탄수화물·총당류와 실제 분량을 함께 확인하세요.'
+    :'공식 자료의 식품군 선택 방향을 적용했습니다.',
+    nutrients_to_check:metrics[topic].required,limit:'원본 분석 기준량입니다. 실제 먹는 양과 원재료를 확인하세요.',
+    sources:[{source_id:source,role:'condition_guidance'}]};
+  }
+  return output;
+ }
+ function evaluate(rows,conditions,allergy,inspect,group,previous=false){
+  const N=window.SmartNFNutrientGuide;
+  const stages={classification:0,evidence:0,allergen:0,composition:0,missing:0,passed:0,secondary:0};
+  const reasons={};
+  const foods=rows.filter(row=>{
+   let reason;
+   if(!row||row.kind==='review')reason='classification';
+   else if(!conditions.every(topic=>row.evidence?.[topic]))reason='evidence';
+   else{
+    const safety=inspect(row,allergy);
+    if(!safety.allowed)reason=safety.status==='match'?'allergen':'composition';
+    else if(!N.baseLabel(row)||conditions.some(topic=>{
+     const required=previous?(topic==='diabetes'?['carbohydrate','fiber']:[metrics[topic].required[0]]):metrics[topic].required;
+     return required.some(key=>N.number(row,key)===null);
+    }))reason='missing';
+   }
+   if(reason){stages[reason]++;reasons[reason]??=[];reasons[reason].push(row?.id);return false;}
+   stages.passed++;
+   if(conditions.some(topic=>metrics[topic].order.some(([key])=>!metrics[topic].required.includes(key)&&N.number(row,key)!==null)))stages.secondary++;
+   return true;
+  });
+  foods.sort((a,b)=>{
+   const basis=N.baseLabel(a).localeCompare(N.baseLabel(b),'ko');
+   if(basis)return basis;
+   if(!previous&&conditions.includes('diabetes')){
+    const groupOrder=group(a).localeCompare(group(b),'ko');
+    if(groupOrder)return groupOrder;
+   }
+   const order=previous
+    ?[...conditions.map(topic=>metrics[topic].order[0]),...conditions.map(topic=>metrics[topic].order.at(-1))]
+    :conditions.flatMap(topic=>metrics[topic].order);
+   for(const [key,direction] of order){
+    const left=N.number(a,key),right=N.number(b,key);
+    if(left===null||right===null){if(left!==right)return left===null?1:-1;}
+    else if(left!==right)return (left-right)*direction;
+   }
+   return a.id<b.id?-1:a.id>b.id?1:0;
+  });
+  return {foods,stages,reasons};
+ }
+ function evaluateClinical(rows,{portion,limits,order,eligible,read,group}){
+  const groups={ingredient:[],dish:[]},excluded={missing:0,limit:0,source:0};
+  for(const row of rows){
+   if(!groups[row.kind]||!eligible(row)){excluded.source++;continue;}
+   const amounts=Object.fromEntries([...new Set([...Object.keys(limits),...order])].map(key=>{
+    const value=read(row,key);
+    return [key,Number.isFinite(value)&&value>=0?value*portion/100:null];
+   }));
+   if(Object.keys(limits).some(key=>amounts[key]===null)){excluded.missing++;continue;}
+   if(Object.entries(limits).some(([key,max])=>amounts[key]>max)){excluded.limit++;continue;}
+   groups[row.kind].push({...row,amounts});
+  }
+  for(const [kind,items] of Object.entries(groups)){
+   items.sort((a,b)=>{
+    for(const key of order){
+     const diff=(a.amounts[key]??Infinity)-(b.amounts[key]??Infinity);
+     if(diff)return diff;
+    }
+    return a.id.localeCompare(b.id);
+   });
+   const grouped=new Set();
+   groups[kind]=items.filter(row=>{
+    const label=group(row);
+    if(grouped.has(label))return false;
+    grouped.add(label);return true;
+   });
+  }
+  return {groups,excluded};
+ }
+ window.SmartNFRecommendation={plan,validate,match,explain,rawSource,candidate,evaluate,evaluateClinical,metrics};
 })();

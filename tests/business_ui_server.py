@@ -29,7 +29,7 @@ class Handler(BaseHTTPRequestHandler):
             file=ROOT/'src/main/resources/templates/preview'/(suffix+'.html')
             if not file.is_file():
                 self.send_error(404);return
-            content=file.read_text().replace('th:content="${_csrf.token}"','content="fixture"').replace('th:content="${_csrf.headerName}"','content="X-CSRF-TOKEN"')
+            content=file.read_text(encoding="utf-8").replace('th:content="${_csrf.token}"','content="fixture"').replace('th:content="${_csrf.headerName}"','content="X-CSRF-TOKEN"')
             content=content.replace('<header th:replace="~{fragments/layout :: header}"></header>','<header data-account-key="fixture"></header>')
             raw=content.encode();mime='text/html'
         else:

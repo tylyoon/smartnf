@@ -1,4 +1,5 @@
 package com.onrender.smartnf.health;
+import com.onrender.smartnf.nutrition.NutritionCatalogVersions;
 import java.util.*;import java.time.*;import java.sql.Date;import java.math.BigDecimal;
 import org.springframework.jdbc.core.JdbcTemplate;import org.springframework.stereotype.Service;import org.springframework.transaction.annotation.Transactional;
 import static com.onrender.smartnf.health.MealModels.*;
@@ -6,7 +7,11 @@ import static com.onrender.smartnf.health.MealModels.*;
 @Transactional
 public class MealService {
  private final JdbcTemplate jdbc;private final HealthRepository health;
- public MealService(JdbcTemplate jdbc,HealthRepository health){this.jdbc=jdbc;this.health=health;}
+ private final NutritionCatalogVersions catalogs;
+ @org.springframework.beans.factory.annotation.Autowired
+ public MealService(JdbcTemplate jdbc,HealthRepository health,NutritionCatalogVersions catalogs){this.jdbc=jdbc;this.health=health;this.catalogs=catalogs;}
+ public MealService(JdbcTemplate jdbc,HealthRepository health){this(jdbc,health,null);}
+ private Map<String,MealCatalog.Food> foods(){return catalogs==null?MealCatalog.bundled():catalogs.foods();}
  private void require(long member,Long event){health.lockMember(member);var c=health.consent(member);if(!c.agreed())throw new HealthException(403,"식사 기록이 포함된 새 건강정보 저장 안내에 동의해 주세요.");if(event!=null&&!event.equals(c.eventId()))throw HealthException.conflict();}
  private record Stored(long id,long revision,boolean deleted){}
  private Stored read(long member,LocalDate date){return jdbc.query("SELECT id,revision,deleted FROM health_meal_days WHERE member_id=? AND record_date=?",(r,n)->new Stored(r.getLong(1),r.getLong(2),r.getBoolean(3)),member,Date.valueOf(date)).stream().findFirst().orElse(null);}
@@ -27,7 +32,7 @@ public class MealService {
   var dates=jdbc.queryForList("SELECT record_date FROM health_meal_days WHERE member_id=? AND record_date BETWEEN ? AND ? AND deleted=FALSE ORDER BY record_date",LocalDate.class,member,Date.valueOf(from),Date.valueOf(to));
   return dates.stream().map(d->view(d,read(member,d))).toList();
  }
- public List<MealCatalog.Food> catalog(long member){require(member,null);return MealCatalog.all();}
+ public List<MealCatalog.Food> catalog(long member){require(member,null);return List.copyOf(foods().values());}
  public Day save(long member,Save request){
   if(request==null)throw HealthException.invalid();return write(member,request.requestId(),request.expectedRevision(),request.consentEventId(),request.date(),validate(request.items()),false);
  }
@@ -39,6 +44,14 @@ public class MealService {
   var prior=jdbc.query("SELECT payload_hash,result_revision FROM health_meal_requests WHERE member_id=? AND request_id=?",(r,n)->new Receipt(r.getString(1),r.getLong(2)),member,request.toString()).stream().findFirst().orElse(null);
   if(prior!=null){if(!prior.hash().equals(hash)||old==null||old.revision()!=prior.revision()||old.deleted()!=remove)throw HealthException.conflict();return view(date,old);}
   if((old==null?0:old.revision())!=revision||(remove&&(old==null||old.deleted())))throw HealthException.conflict();
+  Map<String,MealCatalog.Food> references=remove?Map.of():foods();
+  var retired=new HashMap<String,Ingredient>();
+  if(!remove&&old!=null){
+   boolean missing=items.stream().flatMap(item->item.ingredientIds().stream()).anyMatch(id->!references.containsKey(id));
+   if(missing)for(var row:view(date,old).items())for(var ingredient:row.ingredients()){
+    if("CONFIRMED".equals(ingredient.kind()))retired.putIfAbsent(ingredient.foodId(),ingredient);
+   }
+  }
   long next=revision+1;var now=LocalDateTime.now(ZoneOffset.UTC);
   if(old==null)jdbc.update("INSERT INTO health_meal_days(member_id,record_date,revision,deleted,consent_event_id,updated_at) VALUES (?,?,?,?,?,?)",member,Date.valueOf(date),next,remove,event,now);
   else jdbc.update("UPDATE health_meal_days SET revision=?,deleted=?,consent_event_id=?,updated_at=? WHERE id=? AND member_id=?",next,remove,event,now,old.id(),member);
@@ -49,8 +62,11 @@ public class MealService {
    var i=items.get(n);
    jdbc.update("INSERT INTO health_meal_items(day_id,position_no,meal,food_id,food_name,grams,meal_time,note,source_version,source_name,ingredients_confirmed) VALUES (?,?,?,NULL,?,NULL,?,?,'','',?)",saved.id(),n,i.meal(),i.name(),i.time(),i.note(),i.ingredientsConfirmed());
    int position=0;for(String foodId:i.ingredientIds()){
-    var f=MealCatalog.find(foodId);var values=new ArrayList<Object>(Arrays.asList(saved.id(),n,position++,f.id(),f.name(),"CONFIRMED",f.version(),f.source(),f.basis()));
-    for(String key:MealCatalog.KEYS)values.add(f.nutrients().get(key));
+    var food=references.get(foodId);var snapshot=retired.get(foodId);
+    if(food==null&&snapshot==null)throw HealthException.invalid();
+    if(food==null)food=new MealCatalog.Food(snapshot.foodId(),snapshot.name(),snapshot.version(),snapshot.source(),snapshot.nutrients(),snapshot.basis(),"");
+    var values=new ArrayList<Object>(Arrays.asList(saved.id(),n,position++,food.id(),food.name(),"CONFIRMED",food.version(),food.source(),food.basis()));
+    for(String key:MealCatalog.KEYS)values.add(food.nutrients().get(key));
     jdbc.update("INSERT INTO health_meal_ingredients(day_id,position_no,ingredient_no,food_id,food_name,reference_kind,source_version,source_name,basis_label,energy,protein,carbohydrate,fat,sodium,sugars,fiber,saturated_fat) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",values.toArray());
    }
   }

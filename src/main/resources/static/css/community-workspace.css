@@ -1,0 +1,19 @@
+.community-home { max-width: 74rem; padding-block: 1.6rem 2.5rem; }
+.community-intro {
+    padding: clamp(1.15rem, 4vw, 2.1rem);
+    margin-bottom: .9rem;
+    border: 1px solid #cfe1d8;
+    border-radius: 1rem;
+    background: linear-gradient(110deg,#e5f2eb,#f1f8f4);
+    color: #183e35;
+}
+.community-intro h1 { margin: 0 0 .45rem; font-size: clamp(1.8rem,4vw,2.65rem); }
+.community-intro p, .community-card :is(h2,p) { margin: 0; }
+.community-cards { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,16rem),1fr)); gap: .85rem; }
+.community-card { display: grid; grid-template-rows: auto 1fr auto; gap: .55rem; padding: 1.1rem; border: 1px solid #d7e3db; border-radius: .85rem; background: #fff; }
+.community-card h2 { font-size: 1.13rem; }
+.community-card a { justify-self: start; color: #146650; font-weight: 650; }
+.community-demo-note { margin: .75rem 0 0; color: #466358; font-size: .87rem; }
+.community-details { padding-block: 1.15rem 2.25rem; }
+.community-details .ui-breadcrumb { margin-top: 0; }
+.community-sidebar nav a[aria-current="page"] { background: #163e35; color: #fff; }

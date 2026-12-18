@@ -3,7 +3,6 @@
  const valid=s=>typeof s==='string'&&/^[가-힣a-zA-Z0-9 .·()_-]*$/.test(s)&&s.length<=60;
  const brands={'전통시장':[],'동네마트':[],'대형마트':['이마트','홈플러스','롯데마트','하나로마트'],'창고형 매장':['트레이더스','코스트코'],'백화점·쇼핑센터':['스타필드','롯데백화점','신세계백화점','현대백화점']};
  const category={'전통시장':'전통시장','동네마트':'마트','대형마트':'대형마트','창고형 매장':'창고형매장','백화점·쇼핑센터':'쇼핑센터'};
- const stores=[['네이버 쇼핑','https://search.shopping.naver.com/search/all?query='],['쿠팡','https://www.coupang.com/np/search?q='],['SSG·이마트몰','https://www.ssg.com/search.ssg?query='],['트레이더스몰','https://traders.ssg.com/search.ssg?query='],['코스트코 온라인몰','https://www.costco.co.kr/search?text='],['컬리','https://www.kurly.com/search?sword=']];
  const plainTitle=value=>String(value||'').replace(/<[^>]*>/g,'').replace(/&amp;/gi,'&').replace(/&quot;/gi,'"').replace(/&#39;|&apos;/gi,"'").trim();
  const compact=value=>plainTitle(value).normalize('NFKC').toLowerCase().replace(/[^가-힣a-z0-9]/g,'');
  const brandAliases={'코스트코':['코스트코','costco'],'트레이더스':['트레이더스','이마트트레이더스','traders'],'이마트':['이마트','emart'],'홈플러스':['홈플러스','homeplus'],'롯데마트':['롯데마트','lottemart'],'하나로마트':['하나로마트','농협하나로마트','하나로클럽','농협하나로클럽'],'스타필드':['스타필드','starfield'],'롯데백화점':['롯데백화점'],'신세계백화점':['신세계백화점'],'현대백화점':['현대백화점']};
@@ -74,7 +73,7 @@
    }catch(error){if(token===rev)status.textContent=error.message||'검색을 완료하지 못했습니다. 외부 지도 검색을 이용하세요.';}
   };
   let autoKeyword='',onlineDirty=false;const onlineInput=E('input');onlineInput.maxLength=60;onlineInput.placeholder='구매할 식재료·상품명';online.append(E('h2','온라인 장보기'),label('온라인 장보기 검색어',onlineInput));const onlineStatus=E('p'),links=E('div',undefined,'ps-online-links');onlineStatus.setAttribute('role','status');online.append(onlineStatus,links,E('p','각 쇼핑몰 검색 결과가 새 창으로 열립니다. 가격·재고·배송 지역·회원 조건은 쇼핑몰에서 확인하세요.','fn-muted'));
-  function onlineLinks(){links.replaceChildren();const q=onlineInput.value.trim();onlineStatus.textContent=q?'검색어: '+q:'검색할 식재료·상품명을 입력하세요.';if(!q||q.length>60)return;for(const [name,url]of stores){const a=E('a',name+' 검색 ↗');a.href=url+encodeURIComponent(q);a.target='_blank';a.rel='noopener noreferrer';links.append(a);}}
+  function onlineLinks(){links.replaceChildren();const q=onlineInput.value.trim();onlineStatus.textContent=q?'검색어: '+q:'검색할 식재료·상품명을 입력하세요.';if(!q||q.length>60)return;for(const seller of globalThis.SmartNFSellers.entries(q,true)){const a=E('a',seller.name+' 검색 ↗');a.href=seller.url;a.target='_blank';a.rel='noopener noreferrer';links.append(a);}}
   onlineInput.oninput=()=>{onlineDirty=!!onlineInput.value.trim();onlineLinks();};
   const use=E('button','선택 식품명 가져오기');use.type='button';use.onclick=()=>{if(isOut)keyword.value=autoKeyword;onlineInput.value=autoKeyword;onlineDirty=false;onlineLinks();clear();};if(!isOut)online.append(use);onlineLinks();
   const localUse=E('button','선택 식품명 가져오기');localUse.type='button';localUse.onclick=()=>{keyword.value=autoKeyword;clear();};if(isOut)actions.prepend(localUse);

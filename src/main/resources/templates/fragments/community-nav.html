@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<body>
+<aside class="ui-sidebar community-sidebar" th:fragment="navigation(active)">
+    <nav aria-label="커뮤니티 메뉴">
+        <a th:href="@{/preview/community}">커뮤니티 홈</a>
+        <a th:href="@{/preview/community/notices}" th:attr="aria-current=${active == 'notices' ? 'page' : null}">공지사항</a>
+        <a th:href="@{/preview/community/board}" th:attr="aria-current=${active == 'board' ? 'page' : null}">게시판</a>
+        <a th:href="@{/preview/community/write}" th:attr="aria-current=${active == 'write' ? 'page' : null}">글쓰기</a>
+    </nav>
+</aside>
+</body>
+</html>

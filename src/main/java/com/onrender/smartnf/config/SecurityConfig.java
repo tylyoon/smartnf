@@ -28,11 +28,14 @@ public class SecurityConfig {
         http.authorizeHttpRequests(requests -> requests
                 .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
                 .requestMatchers(HttpMethod.POST, "/api/business-payments/webhook/*").permitAll()
+                .requestMatchers(HttpMethod.GET, "/tutorial/**").permitAll()
+                .requestMatchers(HttpMethod.HEAD, "/tutorial/**").permitAll()
+                .requestMatchers(HttpMethod.GET, "/preview/shopping/lists", "/preview/shopping/groceries").hasAnyRole("USER", "ADMIN")
                 .requestMatchers(HttpMethod.GET, "/preview/**", "/", "/login", "/account/recover", "/signup", "/signup/documents/**", "/signup/kakao", "/oauth2/authorization/kakao", "/login/oauth2/code/kakao", "/signup/naver", "/oauth2/authorization/naver", "/login/oauth2/code/naver", "/signup/google", "/oauth2/authorization/google", "/login/oauth2/code/google", "/css/**", "/js/**", "/images/**",
                         "/policies/privacy", "/policies/terms", "/contact",
                         "/demo/admin", "/api/demo/admin/summary",
                         "/api/places/config", "/api/places/search").permitAll()
-                .requestMatchers(HttpMethod.HEAD, "/demo/admin", "/api/demo/admin/summary").permitAll()
+                .requestMatchers(HttpMethod.HEAD, "/demo/admin", "/api/demo/admin/summary", "/js/data/food-nutrition/**").permitAll()
                  .requestMatchers(HttpMethod.POST, "/account/recover/request", "/account/recover/confirm", "/signup", "/signup/kakao", "/signup/kakao/cancel", "/signup/naver", "/signup/naver/cancel", "/signup/google", "/signup/google/cancel").permitAll()
                 .requestMatchers("/preview", "/preview/**").denyAll()
                 // 체험 경로의 쓰기는 ADMIN이거나 올바른 CSRF 토큰이 있어도 거부합니다.

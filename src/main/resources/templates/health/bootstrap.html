@@ -7,5 +7,5 @@
  </th:block>
  <th:block th:if="${healthBootstrap.care != null}"><div th:each="item : ${healthBootstrap.care.items}" th:attr="data-db-action=${item.id}"><input th:each="scope : ${item.scopes}" type="hidden" th:value="${scope}"></div></th:block>
 </section>
-<script src="/js/health-account-bootstrap.js?v=20261104-confirm1"></script>
+<script src="/js/health-account-bootstrap.js?v=health-mypage"></script>
 </th:block></body></html>

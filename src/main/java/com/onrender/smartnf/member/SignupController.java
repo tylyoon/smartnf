@@ -13,7 +13,7 @@ import org.springframework.web.bind.annotation.*;
 public class SignupController {
     private final MemberService service;
     public SignupController(MemberService service){this.service=service;}
-    @InitBinder("signupForm") void bind(WebDataBinder binder){binder.setAllowedFields("email","displayName","password","passwordConfirm","termsAccepted","privacyAccepted","documentVersion");}
+    @InitBinder("signupForm") void bind(WebDataBinder binder){binder.setAllowedFields("email","displayName","password","passwordConfirm","termsAccepted","privacyAccepted","aiAccepted","documentVersion");}
     @GetMapping("/signup") String signup(Model model){var form=new SignupForm();form.setDocumentVersion(MemberService.DOCUMENT_VERSION);model.addAttribute("signupForm",form);return "account/signup";}
     @PostMapping("/signup") String register(@Valid @ModelAttribute SignupForm signupForm,BindingResult result){
         if(!result.hasErrors())try{service.signup(signupForm);return "redirect:/login?registered";}

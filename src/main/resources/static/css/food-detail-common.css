@@ -1,0 +1,44 @@
+.food-group-buttons,.food-detail-heading {display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;}
+.food-group-buttons {padding-inline:.65rem;}
+.food-group-buttons:empty {display:none;}
+.food-group-toggle {min-height:44px;padding:.35rem .65rem;border:1px solid #b8cdc3;border-radius:.6rem;background:#fff;color:#195440;}
+.food-group-toggle[aria-expanded="true"] {background:#195440;color:#fff;}
+.food-detail-heading {justify-content:space-between;}
+.food-detail-heading :is(h2,h3) {min-width:0;overflow-wrap:anywhere;}
+.food-representative .food-group-buttons > .food-group-toggle {display:inline-flex;align-items:center;justify-content:center;width:auto;flex:0 0 auto;max-width:100%;}
+.food-detail-heading > :is(h2,h3) {flex:0 1 auto;}
+.food-representative-body .food-detail-heading > :is([data-food-select],[data-select-food]) {display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:44px;width:auto;max-width:100%;flex:0 0 auto;color:#fff;background:#19664e;border:1px solid #19664e;border-radius:.5rem;padding:.4rem .65rem;}
+.food-representative-body .food-detail-heading > :is([data-food-select],[data-select-food]):enabled:hover {color:#fff;background:#124b39;}
+.food-representative-body .food-detail-heading > :is([data-food-select],[data-select-food])[aria-pressed=true] {color:#124b39;background:#e5f3eb;}
+.food-representative-body .food-detail-heading > :is([data-food-select],[data-select-food]):focus-visible,.food-group-toggle:focus-visible {outline:2px solid #19664e;outline-offset:2px;}
+.food-representative-body .food-detail-heading > :is([data-food-select],[data-select-food]):disabled {color:#42574e;background:#e8ede9;border-color:#bdcbc2;opacity:1;cursor:default;}
+.food-representative-body .food-major-types:not([hidden]) {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.4rem;}
+.food-major-types button {white-space:normal;overflow-wrap:anywhere;min-height:44px;}
+.food-variant-source button {display:block;margin:.35rem 0;max-width:100%;overflow-wrap:anywhere;}
+.fc-guide-page .fc-explore-layout {grid-template-columns:minmax(0,7fr) minmax(0,3fr);}
+.fc-visible-reason {display:block;overflow-wrap:anywhere;white-space:normal;}
+@media(max-width:760px){
+ .fc-guide-page .fc-explore-layout {grid-template-columns:minmax(0,1fr);}
+ .food-representative-body .food-major-types:not([hidden]) {grid-template-columns:repeat(2,minmax(0,1fr));}
+}
+.food-detail-materials {margin-block:.8rem;}
+.food-detail-materials > summary {min-height:44px;display:list-item;cursor:pointer;padding:.55rem;}
+.food-detail-materials > details {margin:.6rem;}
+#fn-search-form {align-items:end;gap:.65rem;flex-wrap:wrap;}
+#fn-search-form :is(input,button) {min-height:44px;}
+#fn-query:focus-visible {outline:2px solid #176344;outline-offset:2px;}
+#fn-spelling:not(:empty) {margin-top:.8rem;display:flex;flex-wrap:wrap;gap:.5rem;}
+.fn-category-grid button:disabled {opacity:1;cursor:default;}
+.fn-category-grid button:disabled:hover {background:#f8fbf8;}
+@media(max-width:360px){.food-representative-body .food-major-types:not([hidden]) {grid-template-columns:minmax(0,1fr);}}
+
+#fc-clinical-check form {display:flex;align-items:end;flex-wrap:wrap;gap:.65rem;margin-block:.7rem;}
+#fc-clinical-check form[hidden] {display:none;}
+#fc-clinical-check form > p,#fc-clinical-check [data-renal-fields] {flex-basis:100%;}
+#fc-clinical-check [data-renal-fields] {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:.65rem;}
+#fc-clinical-check label {min-width:0;}
+#fc-clinical-check :is(input:not([type=checkbox]),select) {display:block;min-height:44px;max-width:100%;padding:.4rem .55rem;border:1px solid #b8cdc3;border-radius:.5rem;font:inherit;}
+#fc-clinical-check button {min-height:44px;padding:.4rem .65rem;border:1px solid #19664e;border-radius:.5rem;background:#19664e;color:#fff;font:inherit;cursor:pointer;}
+#fc-clinical-check button:enabled:hover {background:#124b39;}
+#fc-clinical-check button:disabled {background:#e8ede9;color:#42574e;border-color:#bdcbc2;cursor:default;}
+#fc-clinical-check :is(button,input,select):focus-visible {outline:2px solid #19664e;outline-offset:2px;}

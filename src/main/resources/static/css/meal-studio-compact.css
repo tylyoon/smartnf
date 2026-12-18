@@ -1,0 +1,16 @@
+[data-period-simulator] #nutrition-auto-status:empty,
+[data-period-simulator] #fs-draft-status:empty,
+[data-period-simulator] #fs-status:empty,
+[data-period-simulator] #fs-library-plate-status:empty,
+[data-period-simulator] .fs-draft-actions:has(> [hidden]):not(:has(> button:not([hidden]))) {
+    display: none;
+}
+
+[data-period-simulator] #fs-library .fs-empty {
+    margin: 0;
+    padding: 6px 0;
+}
+
+[data-period-simulator] .fs-library #fs-library {
+    margin-top: 10px;
+}

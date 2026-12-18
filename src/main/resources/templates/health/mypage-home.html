@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>MyPage | SmartNF</title>
+  <link rel="stylesheet" th:href="@{/css/site.css}">
+  <link rel="stylesheet" th:href="@{/css/menu-service-homes.css(v='guide-copy-20261215')}">
+  <script defer src="/js/mypage-home-links.js?v=20261215"></script>
+</head>
+<body class="menu-home-page">
+<header th:replace="~{fragments/layout :: header}"></header>
+<main id="main" class="menu-service-home menu-service-home--mypage">
+  <section class="menu-home-banner" aria-labelledby="menu-home-title">
+    <div class="container">
+      <h1 id="menu-home-title">MyPage</h1>
+      <p>건강·식사 기록, 저장한 레시피와 식단, 장보기와 구매 추이를 확인하세요.</p>
+
+    </div>
+  </section>
+  <div class="container menu-home-services">
+    <div class="menu-home-grid" aria-label="MyPage 메뉴">
+      <article class="menu-home-card">
+        <div class="menu-home-visual" aria-hidden="true">
+          <img th:src="@{/images/menu-homes/mypage-card-2.webp}" alt="" loading="lazy" decoding="async">
+        </div>
+        <div class="menu-home-copy">
+          <h2>건강관리</h2>
+          <p>건강정보와 실천·측정 기록, 월별 요약을 확인하세요.</p>
+          <div class="menu-home-links">
+            <a href="/mypage/health">나의 건강정보 <span aria-hidden="true">→</span></a>
+            <a href="/mypage/daily">실천·측정 기록 <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </article>
+      <article class="menu-home-card">
+        <div class="menu-home-visual" aria-hidden="true">
+          <img th:src="@{/images/menu-homes/mypage.webp}" alt="" loading="lazy" decoding="async">
+        </div>
+        <div class="menu-home-copy">
+          <h2>MyRecipe·식단 계획</h2>
+          <p>저장한 레시피와 달력의 날짜별 식단을 확인하세요.</p>
+          <div class="menu-home-links">
+            <a href="/mypage/recipes">MyRecipe <span aria-hidden="true">→</span></a>
+            <a href="/mypage/plans">식단 계획 <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </article>
+      <a class="menu-home-card" href="/mypage/daily#meals">
+        <div class="menu-home-visual" aria-hidden="true">
+          <img th:src="@{/images/menu-homes/health.webp}" alt="" loading="lazy" decoding="async">
+        </div>
+        <div class="menu-home-copy">
+          <h2>식사 기록</h2>
+          <p>먹은 식사를 기록하고 날짜별 기록을 확인하세요.</p>
+          <span class="menu-home-action">식사 기록 <span aria-hidden="true">→</span></span>
+        </div>
+      </a>
+      <a class="menu-home-card" href="/mypage/shopping/cart">
+        <div class="menu-home-visual" aria-hidden="true">
+          <img th:src="@{/images/menu-homes/shopping.webp}" alt="" loading="lazy" decoding="async">
+        </div>
+        <div class="menu-home-copy">
+          <h2>장바구니·구매내역</h2>
+          <p>담은 식재료의 구성과 실제 구매 지출을 일별·월별로 확인하세요.</p>
+          <span class="menu-home-action">장바구니·구매내역 보기 <span aria-hidden="true">→</span></span>
+        </div>
+      </a>
+      <article class="menu-home-card">
+        <div class="menu-home-visual" aria-hidden="true">
+          <img th:src="@{/images/menu-homes/mypage-card-3.webp}" alt="" loading="lazy" decoding="async">
+        </div>
+        <div class="menu-home-copy">
+          <h2>계정 설정</h2>
+          <p>회원정보와 건강정보 저장 동의를 관리하세요.</p>
+          <div class="menu-home-links">
+            <a href="/mypage/account">회원정보 <span aria-hidden="true">→</span></a>
+            <a href="/mypage/consent">저장 동의 <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </article>
+      <article class="menu-home-card">
+        <div class="menu-home-visual">
+          <img th:src="@{/images/menu-homes/mypage-card-2.webp}" alt="" loading="lazy" decoding="async">
+        </div>
+        <div class="menu-home-copy">
+          <h2>내 기록 돌아보기</h2>
+          <p>날짜별 식사 기록과 월별 구매 추이를 확인하세요.</p>
+        </div>
+      </article>
+    </div>
+
+  </div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

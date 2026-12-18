@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 서비스 이용 동의 | SmartNF</title><link rel="stylesheet" href="/css/site.css"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<main id="main" class="container">
+ <h1>AI 서비스 이용 동의</h1>
+ <p>선택한 추천 입력은 Google Gemini가 처리합니다. 부족한 영양값의 AI 추정은 공식 자료와 구분하여 저장될 수 있습니다. 건강정보와 개인조건에는 해당 기능의 별도 확인 절차가 적용됩니다.</p>
+ <p>철회하면 이 동의를 사용하는 신규 처리가 중지됩니다. 기존에 저장한 레시피는 MyRecipe에서 관리할 수 있습니다.</p>
+ <p role="status" th:text="${aiAgreed ? '동의함' : '미동의'}">미동의</p>
+ <form th:action="@{/mypage/ai-consent}" method="post">
+  <button class="ui-button" name="agreed" th:value="${!aiAgreed}" th:text="${aiAgreed ? '동의 철회' : '동의하기'}">동의하기</button>
+ </form>
+ <p><a href="/preview/recipes/recommend">AI 레시피 추천으로 돌아가기</a></p>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

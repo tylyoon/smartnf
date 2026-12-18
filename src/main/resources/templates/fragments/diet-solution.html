@@ -1,0 +1,35 @@
+<section th:fragment="solution" id="diet-solution" aria-labelledby="diet-solution-title">
+    <h1 id="diet-solution-title">AI 맞춤 식생활 솔루션</h1>
+    <p>식생활 고민과 바꿀 항목을 정리해 레시피·식단에 전달할 수 있습니다.</p>
+    <div class="diet-solution-grid">
+        <section aria-labelledby="diet-conversation">
+            <h2 id="diet-conversation">AI 식생활 상담</h2>
+            <p>일반 식생활 고민만 적어 주세요. 이름·연락처·진료기록은 입력하지 마세요.</p>
+            <ol data-diet-messages aria-live="polite" aria-label="상담 이력"></ol>
+            <form id="diet-interview">
+                <label for="diet-note">어떤 식생활 고민이 있나요?</label>
+                <textarea id="diet-note" maxlength="240" autocomplete="off" spellcheck="false" required></textarea>
+                <button type="submit">보내기</button>
+            </form>
+        </section>
+        <section aria-labelledby="diet-requirements-title">
+            <h2 id="diet-requirements-title">개선 요구사항</h2>
+            <p role="status" data-solution-status>식생활 점검을 시작하면 여기에 검토할 항목이 표시됩니다.</p>
+            <dl data-diet-analysis></dl>
+            <fieldset data-diet-proposals hidden>
+                <legend>저장할 개선 항목</legend>
+                <div data-preference-options></div>
+            </fieldset>
+            <form id="diet-confirm" hidden>
+                <button type="submit">오늘의 상담에 저장</button>
+            </form>
+            <nav class="diet-service-links" aria-label="상담 기록">
+                <a href="/preview/health/diet">새 상담</a>
+            </nav>
+        </section>
+    </div>
+    <details data-saved-consultations>
+        <summary>저장된 상담 보기</summary>
+        <div th:replace="~{fragments/diet-consultations :: picker}"></div>
+    </details>
+</section>

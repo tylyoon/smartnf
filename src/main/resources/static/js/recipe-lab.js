@@ -1,4 +1,3 @@
-import {stageMealTransfer} from './studio-draft.js';
 import {completeNutrition,automaticNutritionEnabled} from './nutrition-auto.js';
 import { goalInput, conditionInput, normalizedName, simpleIngredient } from './recipe-input-helper.js?v=helper203';
 import { api, element, button, loadCatalog, parseRecipe, resolveIngredientMatches, foodPicker, renderBars, writeDraft, readDraft, addToMealCart } from './food-studio-core.js';
@@ -28,10 +27,11 @@ let helperValue = null;
 let recalculateTimer;
 
 window.addEventListener('smartnf-recipes-ready', event => {
+    if(!Array.isArray(event.detail?.entries))return;
     entries=event.detail.entries;selected=entries.filter(entry=>entry.valid);revision++;panel.open=false;
     showComparison();
 });
-window.addEventListener('smartnf-recipe-updated',()=>{selected=entries.filter(entry=>entry.valid);revision++;showComparison();});
+window.addEventListener('smartnf-recipe-updated',()=>{parsed=[];selected=entries.filter(entry=>entry.valid);revision++;showComparison();});
 window.addEventListener('smartnf-recipes-cleared',()=>{
     entries=[];selected=[];parsed=[];revision++;calculateSequence++;clearTimeout(recalculateTimer);panel.hidden=true;editors.replaceChildren();chart.replaceChildren();
 });
@@ -69,13 +69,37 @@ async function showComparison(){
     } catch (error) { status.textContent = error.message; }
 }
 
+async function analyzeMeals(meals) {
+    const analyses=[];
+    for(let offset=0;offset<meals.length;offset+=5)
+        analyses.push(...await api('/api/recipes/nutrition',{estimate:true,meals:meals.slice(offset,offset+5)}));
+    return analyses;
+}
+
+function renderCardNutrition(entry,analysis){
+    const target=entry.part('recipe-nutrition-snapshot');
+    if(!target)return;
+    const labels={energy:['열량','kcal'],protein:['단백질','g'],carbohydrate:['탄수화물','g'],fat:['지방','g'],sodium:['나트륨','mg']};
+    const rows=[];
+    for(const [key,[label,unit]] of Object.entries(labels)){
+        if(analysis.nutrients[key]==null)continue;
+        const source=analysis.aiCoverage?.[key]?'AI 추정 포함':'식품성분 DB';
+        const partial=analysis.coverage[key]<analysis.total?' · 부분 합계':'';
+        rows.push(element('li',label+' '+Number(analysis.nutrients[key]).toLocaleString('ko-KR',{maximumFractionDigits:2})+
+            ' '+unit+' · '+source+partial));
+    }
+    target.replaceChildren(element('h4','1인분 영양 추정'));
+    if(rows.length){const list=element('ul');list.append(...rows);target.append(list);}
+    else target.append(element('p','연결된 성분 자료와 분량을 확인해 주세요.'));
+}
+
 async function calculate() {
     clearTimeout(recalculateTimer);
     const seq = ++calculateSequence;
     const captured = revision;
     if(automaticNutritionEnabled()){
         try{
-            const preview=await api('/api/recipes/nutrition',{estimate:true,meals:parsed.map(item=>({name:item.entry.recipe.name,servings:item.entry.recipe.servings,ingredients:item.ingredients.map(({foodId,grams})=>({foodId,grams:Number.isFinite(grams)?grams:null}))}))});
+            const preview=await analyzeMeals(parsed.map(item=>({name:item.entry.recipe.name,servings:item.entry.recipe.servings,ingredients:item.ingredients.map(({foodId,grams})=>({foodId,grams:Number.isFinite(grams)?grams:null}))})));
             if(captured===revision&&seq===calculateSequence)renderBars(chart,preview.map(item=>({name:item.name,values:item.nutrients,coverage:item.coverage,aiCoverage:item.aiCoverage,total:item.total})));
         }catch{/* Final calculation reports any persistent error. */}
     }
@@ -86,10 +110,11 @@ async function calculate() {
     chart.setAttribute('aria-busy', 'true');
     calculationNote.textContent = '계산 중 · 그래프는 이전 계산값입니다.';
     try {
-        const analyses = await api('/api/recipes/nutrition', { meals, estimate: true });
+        const analyses = await analyzeMeals(meals);
         if (seq !== calculateSequence || captured !== revision) return;
         const data = analyses.map(item => ({ name: item.name, values: item.nutrients, coverage: item.coverage, aiCoverage:item.aiCoverage, total: item.total }));
         renderBars(chart, data);
+        analyses.forEach((analysis,index)=>renderCardNutrition(parsed[index].entry,analysis));
         const missing = analyses.reduce((sum, item) => sum + item.total - item.matched, 0);
         const assumptions = parsed.flatMap(item => item.ingredients.filter(ingredient => ingredient.matchStatus === 'reference')
             .map(ingredient => `${ingredient.name || ingredient.text} → ${catalog.get(ingredient.foodId)?.name}`));
@@ -108,16 +133,34 @@ async function calculate() {
 }
 document.getElementById('recipe-lab-recalculate').addEventListener('click', calculate);
 window.smartnfMealRegistration={
+ nutrition(entry){
+     const prepared=parsed.find(item=>item.entry===entry);
+     return prepared?.ingredients.map(({foodId,grams})=>({foodId,grams:Number.isFinite(grams)&&grams>0?grams:null}));
+ },
  prepare(chosen){
     const recipes=chosen.map(entry=>{
         const edited=parsed.find(p=>p.entry===entry);
         return edited?{...entry.recipe,ingredientRefs:edited.ingredients.map(i=>i.foodId||''),ingredients:edited.ingredients.map(i=>i.foodId&&i.grams>0?`${catalog.get(i.foodId)?.name||i.name||i.text} ${i.grams}g`:i.text)}:entry.recipe;
     });
-    const names=new Set([...readDraft(),...recipes].map(r=>r.name.normalize('NFKC').replace(/[\s_·]/g,'').toLowerCase()));
-    if(names.size>20)throw new Error('한 끼에는 최대 20개 요리를 담을 수 있습니다. 아래 목록에서 요리를 먼저 빼주세요.');
     return recipes;
  },
- commit(recipes){addToMealCart(recipes);renderCart();}
+ setCartSelection(entry, selected) {
+    if (selected) {
+        const [recipe] = this.prepare([entry]);
+        this.commit([recipe]);
+        entry.cartSnapshot = JSON.stringify(recipe);
+    } else if (entry.cartSnapshot) {
+        const cart = readDraft();
+        const remaining = cart.filter(recipe => JSON.stringify(recipe) !== entry.cartSnapshot);
+        if (remaining.length !== cart.length) writeDraft(remaining);
+        entry.cartSnapshot = undefined;
+    }
+ },
+ commit(recipes){
+    const names=new Set([...readDraft(),...recipes].map(r=>r.name.normalize('NFKC').replace(/[\s_·]/g,'').toLowerCase()));
+    if(names.size>20)throw new Error('한 끼에는 최대 20개 요리를 담을 수 있습니다. 아래 목록에서 요리를 먼저 빼주세요.');
+    addToMealCart(recipes);renderCart();
+ }
 };
 const helperMode = () => document.querySelector('input[name="recipe-mode"]:checked').value;
 const helperHints = {
@@ -178,11 +221,15 @@ helperContext();
 
 function renderCart(){
  const recipes=readDraft(),root=document.getElementById('meal-cart-items');root.replaceChildren();
- document.getElementById('meal-cart-count').textContent=`한 끼에 담은 요리 · ${recipes.length}/20개`;
- document.getElementById('meal-cart-open').disabled=!recipes.length;
+ const count=recipes.length;
+ document.getElementById('meal-cart-count').textContent=`한 끼에 담은 요리 · ${count}/20개`;
  recipes.forEach((recipe,index)=>{const row=element('div',undefined,'fs-cart-row');row.append(element('strong',recipe.name),button('빼기',()=>{const latest=readDraft();latest.splice(index,1);writeDraft(latest);renderCart();}));root.append(row);});
 }
-document.getElementById('meal-cart-open').addEventListener('click',()=>{try{const id=stageMealTransfer();location.assign('/preview/recipes/simulator?transfer='+encodeURIComponent(id));}catch(error){document.getElementById('meal-cart-status').textContent=error.message;}});
+document.getElementById('meal-cart-open').addEventListener('click', () => {
+ location.assign('/preview/recipes/simulator');
+});
+window.addEventListener('smartnf-recipe-selection-changed',renderCart);
+window.addEventListener('smartnf-recipes-cleared',renderCart);
 window.addEventListener('pageshow',renderCart);window.addEventListener('storage',renderCart);
 document.getElementById('meal-cart-clear').addEventListener('click',()=>{writeDraft([]);renderCart();});
 window.addEventListener('smartnf-auto-nutrition-changed',()=>{if(parsed.length&&catalog)calculate();});

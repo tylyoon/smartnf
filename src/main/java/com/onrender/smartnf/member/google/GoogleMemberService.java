@@ -31,6 +31,7 @@ public class GoogleMemberService {
         repository.insertSocial(memberId,"google",pending.providerId(),now);
         repository.grantUser(memberId,now);
         for(long document:documents)repository.recordAgreement(memberId,document,now);
+        if(form.isAiAccepted())repository.changeAiConsent(memberId,true,now);
     }
     private OAuth2AuthenticationException rejected(){return new OAuth2AuthenticationException(new OAuth2Error("google_account_unavailable"));}
 }

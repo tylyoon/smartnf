@@ -1,5 +1,7 @@
 package com.onrender.smartnf.web;
 
+import com.onrender.smartnf.health.MealCatalog;
+import com.onrender.smartnf.nutrition.NutritionCatalogVersions;
 import java.io.IOException;
 import java.net.URI;
 import java.net.http.HttpClient;
@@ -22,7 +24,9 @@ import tools.jackson.databind.json.JsonMapper;
 
 @RestController
 public class RecipeIngredientMatcherController {
-    private final IngredientMatchCatalog catalog;
+    private final NutritionCatalogVersions catalogs;
+    private record MatchSource(Map<String, MealCatalog.Food> foods, IngredientMatchCatalog catalog) {}
+    private volatile MatchSource matchSource;
     private final boolean enabled;
     private final URI endpoint;
     private final HttpClient client = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(3)).build();
@@ -42,23 +46,32 @@ public class RecipeIngredientMatcherController {
             matches 배열의 각 항목에는 index, candidate_id, requires_confirmation만 출력한다.
             """;
     public RecipeIngredientMatcherController(@Value("${SMARTNF_LOCAL_LLM_ENABLED:false}") boolean enabled,
-            @Value("${SMARTNF_LLM_PORT:8091}") int port) throws IOException {
+            @Value("${SMARTNF_LLM_PORT:8091}") int port, NutritionCatalogVersions catalogs) {
         if (port < 1024 || port > 65535) throw new IllegalArgumentException("Invalid local model port");
         this.enabled = enabled;
-        this.catalog = new IngredientMatchCatalog();
+        this.catalogs = catalogs;
         this.endpoint = URI.create("http://127.0.0.1:" + port + "/v1/chat/completions");
+    }
+    private IngredientMatchCatalog currentCatalog() {
+        var foods = catalogs.foods();
+        var cached = matchSource;
+        if (cached != null && cached.foods() == foods) return cached.catalog();
+        var matchCatalog = new IngredientMatchCatalog(foods.values());
+        matchSource = new MatchSource(foods, matchCatalog);
+        return matchCatalog;
     }
     @PostMapping("/api/recipes/match-ingredients")
     public ResponseEntity<List<Match>> match(@RequestBody Input input) {
         if (input == null || input.names() == null || input.names().isEmpty() || input.names().size() > 6
                 || input.names().stream().anyMatch(name -> name == null || name.isBlank() || name.length() > 140))
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST);
+        var catalog = currentCatalog();
         var jobs = new ArrayList<Map<String, Object>>();
         for (int index = 0; index < input.names().size(); index++) {
             String name = input.names().get(index);
             jobs.add(Map.of("index", index, "name", name, "candidates", catalog.candidates(name)));
         }
-        List<Match> unresolved = input.names().stream().map(name -> unresolved(name, "manual")).toList();
+        List<Match> unresolved = input.names().stream().map(name -> unresolved(catalog, name, "manual")).toList();
         if (unresolved.stream().allMatch(item -> !item.foodId().isEmpty())) return ok(unresolved);
         if (!enabled || !slot.tryAcquire()) return ok(unresolved);
         try {
@@ -113,7 +126,7 @@ public class RecipeIngredientMatcherController {
             return ok(unresolved);
         } finally { slot.release(); }
     }
-    private Match unresolved(String name, String status) {
+    private Match unresolved(IngredientMatchCatalog catalog, String name, String status) {
         var reference = catalog.reference(name);
         return reference == null ? new Match(name, "", "", "", status, catalog.candidates(name))
                 : new Match(name, reference.id(), reference.id(), reference.name(), "reference", catalog.candidates(name));

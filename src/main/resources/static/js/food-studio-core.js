@@ -8,6 +8,8 @@ export const nutrients = {
     saturated_fat: { label: '포화지방', unit: 'g' },
     sugars: { label: '당류', unit: 'g' }
 };
+const quantityFormat = new Intl.NumberFormat('ko-KR', { maximumFractionDigits: 2 });
+export const formatQuantity = value => value > 0 && value < 0.01 ? '<0.01' : quantityFormat.format(value);
 export const format = value => value == null ? '자료 부족' : new Intl.NumberFormat('ko-KR', { maximumFractionDigits: 1 }).format(Math.abs(value) < 0.05 ? 0 : value);
 export const accountKey = () => document.querySelector('header[data-account-key]')?.dataset.accountKey;
 export function element(tag, text, className) {
@@ -176,7 +178,7 @@ export function foodPicker(item, catalog, onChange) {
     const sourceName = item.name || (item.text || '').replace(/\s*\d+(?:\.\d+)?\s*g\s*$/i, '').trim();
     let liveSummary;
     function refreshTitle() {
-        const amount = Number.isFinite(item.grams) ? `${format(item.grams)}g` : '분량 확인 필요';
+        const amount = Number.isFinite(item.grams) ? `${formatQuantity(item.grams)}g` : '분량 확인 필요';
         title.textContent = `${sourceName || '재료'} ${amount}`;
         if (Number.isFinite(item.grams)) item.text = `${sourceName} ${item.grams}g`;
         if (liveSummary) {

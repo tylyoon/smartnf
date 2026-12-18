@@ -1,8 +1,18 @@
 'use strict';
 (() => {
   const state = document.querySelector('#health-state-form');
-  if (!state) return;
+  const account = document.querySelector('#health-db-bootstrap');
+  if (!state && !account) return;
   let sample = false;
+
+  function read() {
+    if (state) return new FormData(state);
+    const data = new FormData();
+    for (const field of account.querySelectorAll('[data-db-field]')) data.append(field.name, field.value);
+    return data;
+  }
+
+  window.SmartNFHealthInput = {read, account, isExample: () => state?.dataset.example === 'true'};
   function show(name, focus = true) {
     document.querySelectorAll('[data-hi-panel]').forEach(el => { el.hidden = el.dataset.hiPanel !== name; });
     document.querySelectorAll('[data-hi-tab]').forEach(el => el.setAttribute('aria-pressed', String(el.dataset.hiTab === name)));
@@ -31,7 +41,8 @@
   }
   function updateCare(data, conditions) {
     document.querySelectorAll('[data-hi-disease]').forEach(el => { el.hidden = !conditions.includes(el.dataset.hiDisease); });
-    document.querySelector('#hi-disease-empty').hidden = conditions.length > 0;
+    const empty = document.querySelector('#hi-disease-empty');
+    if (empty) empty.hidden = conditions.length > 0;
     const guides = document.querySelector('#hi-disease-guides');
     guides.replaceChildren();
     if (!conditions.length) {
@@ -46,25 +57,26 @@
     }
     const current = Number(data.get('weight')), target = Number(data.get('targetWeight'));
     const direction = data.get('weightGoal'), start = data.get('goalStart'), end = data.get('goalEnd');
-    const chosen = direction !== '선택하지 않음';
+    const chosen = direction && direction !== '선택하지 않음';
     const text = (chosen ? direction : '방향 미선택') + ' · 현재 ' + (current > 0 ? current + 'kg' : '미입력') + ' → 희망 ' + (target > 0 ? target + 'kg' : '미입력') + ' · 기간 ' + (start || '미입력') + ' ~ ' + (end || '미입력');
     document.querySelector('#hi-diet-context').textContent = text + ' / 희망 목표이며 적절성이 검증된 계획은 아닙니다.';
     const messages=[];
     if(start && end && end < start) messages.push('종료일이 시작일보다 빠릅니다. 기간을 확인해 주세요.');
     if(current > 0 && target > 0 && ((direction === '감량' && target >= current) || (direction === '증량' && target <= current) || (direction === '유지' && target !== current))) messages.push('선택한 관리 방향과 목표 체중을 확인해 주세요.');
     if(conditions.length && chosen) messages.push('만성질환 선택: 일반 다이어트 목표를 그대로 적용하지 않고 질환별 제한·의료진 목표를 먼저 확인합니다.');
-    document.querySelector('#hi-weight-validation').textContent = messages.join(' ');
+    const validation = document.querySelector('#hi-weight-validation');
+    if (validation) validation.textContent = messages.join(' ');
   }
   function update() {
-    const data = new FormData(state);
+    const data = read();
     const conditions = data.getAll('conditions');
     updateCare(data, conditions);
-    document.querySelector('#hi-condition-summary').textContent = (sample ? '가상 예시 · ' : '') + (conditions.length ? '선택한 질환: ' + conditions.join(', ') : '선택한 질환 없음 (질환이 없다는 판정은 아닙니다)') + ' · 치료·복약: ' + data.get('medication') + ' · 운동 제한: ' + data.get('exerciseLimit') + ' / 개인별 식생활·운동 가이드는 연결 전입니다.';
+    document.querySelector('#hi-condition-summary').textContent = (sample ? '가상 예시 · ' : '') + (conditions.length ? '선택한 질환: ' + conditions.join(', ') : '선택한 질환 없음 (질환이 없다는 판정은 아닙니다)') + ' · 치료·복약: ' + (data.get('medication') || '미입력') + ' · 운동 제한: ' + (data.get('exerciseLimit') || '미입력') + ' / 입력한 질환과 개인 제한을 함께 확인하세요.';
   }
-  state.addEventListener('input', event => { if(!event.target.name)return; sample = false; delete state.dataset.example; update(); });
-  state.addEventListener('change', event => { if(!event.target.name)return; sample = false; delete state.dataset.example; update(); });
-  state.addEventListener('submit', event => { event.preventDefault(); update(); renderHabits(); document.querySelector('#hi-input-status').textContent = '현재 화면에서만 확인했습니다. 전송·저장하지 않습니다.'; show('results'); });
-  document.querySelector('[data-hi-sample]').addEventListener('click', () => {
+  state?.addEventListener('input', event => { if(!event.target.name)return; sample = false; delete state.dataset.example; update(); });
+  state?.addEventListener('change', event => { if(!event.target.name)return; sample = false; delete state.dataset.example; update(); });
+  state?.addEventListener('submit', event => { event.preventDefault(); update(); renderHabits(); document.querySelector('#hi-input-status').textContent = '현재 화면에서만 확인했습니다. 전송·저장하지 않습니다.'; show('results'); });
+  document.querySelector('[data-hi-sample]')?.addEventListener('click', () => {
     const retainedHabits = ['breakfast','vegetables','sugary','late','regular'].map(name => [name,state.elements.namedItem(name).value]);
     state.reset();
     retainedHabits.forEach(([name,value]) => {state.elements.namedItem(name).value=value;});
@@ -76,10 +88,10 @@
   });
   function renderHabits() {
     const rows = [['breakfast','아침 식사'],['vegetables','채소 섭취'],['sugary','단 음료'],['late','야식']];
-    const data = new FormData(state), box = document.querySelector('#hi-habit-bars');
+    const data = read(), box = document.querySelector('#hi-habit-bars');
     box.replaceChildren();
     rows.forEach(([key,title]) => {
-      const value = data.get(key), row = document.createElement('div'); row.className='hi-habit-row';
+      const value = data.get(key) || '', row = document.createElement('div'); row.className='hi-habit-row';
       const label = document.createElement('span'); label.textContent = title;
       const track = document.createElement('div'); track.className='hi-habit-track'; track.setAttribute('aria-hidden','true');
       const fill = document.createElement('span');fill.style.width = value === '' ? '0%' : (Number(value)/7*100)+'%';track.append(fill);
@@ -87,7 +99,8 @@
       row.append(label,track,count);box.append(row);
     });
     const note=document.createElement('p');note.className='hi-caption';note.textContent='입력한 빈도를 그대로 표시합니다. 막대 길이는 건강 수준이나 우열이 아닙니다. 전송·저장하지 않습니다.';box.append(note);
-    const regular=document.createElement('p');regular.className='hi-caption';regular.textContent='식사 시간 규칙성: '+data.get('regular');box.append(regular);
+    const regular=document.createElement('p');regular.className='hi-caption';regular.textContent='식사 시간 규칙성: '+(data.get('regular') || '미입력');box.append(regular);
   }
+  if (account) show(location.hash === '#guide' ? 'guide' : 'results', false);
   update(); renderHabits();
 })();

@@ -5,7 +5,7 @@
  const current=header?.dataset.accountKey;
  if(!current)return;
  const marker='smartnf.account-boundary.v1';
- const keys=['smartnf.health-profile.v1','smartnf.food-guide-context.v1','smartnf.food-selection.v1',
+ const keys=['smartnf.health-profile.v1','smartnf.food-guide-context.v1','smartnf.food-selection.v1','smartnf.health-food-selection.v1',
   'smartnf.confirmed-foods.v1','smartnf.allergy-profile.v1','smartnf.month-recommendations.v1','smartnf.meal-journal.v1',
   'smartnf.recipe-reference.v1'];
  // Consent changes are value-free signals. All healthcare tabs drop stale caches.
@@ -13,7 +13,7 @@
   const channel=new BroadcastChannel('smartnf-health-consent-v1');
   channel.addEventListener('message',()=>{
    try{for(const key of keys)sessionStorage.removeItem(key);}finally{
-    if(location.pathname==='/health/info'||location.pathname.startsWith('/mypage')||location.pathname.startsWith('/preview/health')){document.querySelector('main')?.replaceChildren();window.location.reload();}
+    if(location.pathname==='/health/info'||location.pathname==='/preview/shopping'||location.pathname==='/preview/shopping/groceries'||location.pathname.startsWith('/mypage')||location.pathname.startsWith('/preview/health')){document.querySelector('main')?.replaceChildren();window.location.reload();}
    }
   });
  }

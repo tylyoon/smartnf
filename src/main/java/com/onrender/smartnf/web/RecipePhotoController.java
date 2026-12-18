@@ -1,5 +1,9 @@
 package com.onrender.smartnf.web;
 
+import com.onrender.smartnf.health.MealCatalog;
+import com.onrender.smartnf.nutrition.NutritionCatalogVersions;
+import org.springframework.beans.factory.annotation.Autowired;
+
 import java.io.IOException;
 import java.net.URI;
 import java.net.URLEncoder;
@@ -66,6 +70,7 @@ public class RecipePhotoController {
 
     private final JdbcTemplate jdbc;
     private final RecipePhotoProviders providers;
+    private final NutritionCatalogVersions catalogs;
     private final RecipePhotoSearchPlanner planner;
     private final Semaphore discoverySlots = new Semaphore(5);
     private final HttpClient client = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(3)).build();
@@ -74,11 +79,17 @@ public class RecipePhotoController {
     private Instant refreshAfter = Instant.EPOCH;
     private Optional<Photo> cached = Optional.empty();
 
+    public RecipePhotoController(JdbcTemplate jdbc, String mfdsKey, String tourKey, boolean llmEnabled, int llmPort) {
+        this(jdbc, mfdsKey, tourKey, llmEnabled, llmPort, null);
+    }
+
+    @Autowired
     public RecipePhotoController(JdbcTemplate jdbc,
             @Value("${SMARTNF_PHOTO_MFDS_API_KEY:}") String mfdsKey,
             @Value("${SMARTNF_PHOTO_TOUR_API_KEY:}") String tourKey,
             @Value("${SMARTNF_LOCAL_LLM_ENABLED:false}") boolean llmEnabled,
-            @Value("${SMARTNF_LLM_PORT:8091}") int llmPort) {
+            @Value("${SMARTNF_LLM_PORT:8091}") int llmPort, NutritionCatalogVersions catalogs) {
+        this.catalogs = catalogs;
         this.jdbc = jdbc;
         this.providers = new RecipePhotoProviders(mfdsKey, tourKey);
         this.planner = new RecipePhotoSearchPlanner(llmEnabled, llmPort);
@@ -108,9 +119,9 @@ public class RecipePhotoController {
     @PostMapping("/api/foods/photo")
     public ResponseEntity<Photo> foodPhoto(@RequestBody FoodLookup request) {
         if (request == null || request.foodId() == null) return ResponseEntity.noContent().build();
-        com.onrender.smartnf.health.MealCatalog.Food food;
+        MealCatalog.Food food;
         try {
-            food = com.onrender.smartnf.health.MealCatalog.find(request.foodId());
+            food = MealCatalog.find(catalogs==null?MealCatalog.bundled():catalogs.foods(),request.foodId());
         } catch (com.onrender.smartnf.health.HealthException error) {
             return ResponseEntity.noContent().build();
         }
@@ -161,6 +172,9 @@ public class RecipePhotoController {
     public record FoodLookup(String foodId, boolean discover) {}
 
     @GetMapping("/admin/recipe-photos")
+    public String legacyReview() { return "redirect:/admin/health/food-photos"; }
+
+    @GetMapping("/admin/health/food-photos")
     public ModelAndView review() {
         List<ReviewPhoto> candidates = jdbc.query("""
                 SELECT dish_key, dish_name, image_url, source_url, author, search_term, photo_license, photo_license_url, photo_provider, photo_title FROM recipe_photo_candidates
@@ -176,7 +190,7 @@ public class RecipePhotoController {
                 """, (row, index) -> new SearchHistory(row.getString(1), row.getString(2),
                 row.getTimestamp(3), statusLabel(row.getString(4)), row.getString(5),
                 "EXCLUDED".equals(row.getString(4)), row.getString(6)));
-        var view = new ModelAndView("preview/recipes/photo-review", "candidates", candidates);
+        var view = new ModelAndView("admin/food-photos", "candidates", candidates);
         view.addObject("history", history);
         view.addObject("photoSources", providers.statuses());
         view.addObject("openverseStatus", Instant.now().isBefore(openverseRetryAfter) ? "요청 제한 · 잠시 대기" : "검색 사용 · 키 불필요");
@@ -187,7 +201,7 @@ public class RecipePhotoController {
     @Transactional
     public ModelAndView review(@RequestParam("key") String key, @RequestParam("approve") boolean approve, @RequestParam("image") String image) {
         applyDecision(key, image, approve);
-        return new ModelAndView("redirect:/admin/recipe-photos");
+        return new ModelAndView("redirect:/admin/health/food-photos");
     }
 
     public record Decision(String key, boolean changed, boolean approved) {}

@@ -24,6 +24,7 @@ public final class MealCatalog {
   }catch(java.io.IOException e){throw new java.io.UncheckedIOException(e);}
   return Collections.unmodifiableMap(foods);
  }
+ public static Map<String,Food> bundled(){return ALL;}
  public static List<Food> all(){return List.copyOf(ALL.values());}
  public static final List<Food> FOODS=List.of(
  new Food("rda_10_4:A013000A039a","멥쌀, 백미, 밥","v-d82f6ce4b51512872246","농촌진흥청 국가표준식품성분표 10.4",Map.ofEntries(Map.entry("energy",new BigDecimal("152.0")),Map.entry("protein",new BigDecimal("2.61")),Map.entry("fat",new BigDecimal("0.38")),Map.entry("carbohydrate",new BigDecimal("32.86")),Map.entry("sugars",new BigDecimal("0.01")),Map.entry("fiber",new BigDecimal("0.2")),Map.entry("sodium",new BigDecimal("1.0")),Map.entry("saturated_fat",new BigDecimal("0.13")))),
@@ -44,5 +45,6 @@ public final class MealCatalog {
  new Food("rda_10_4:B0010060009b","감자, 대지, 삶은것","v-d82f6ce4b51512872246","농촌진흥청 국가표준식품성분표 10.4",Map.ofEntries(Map.entry("energy",new BigDecimal("77.0")),Map.entry("protein",new BigDecimal("2.07")),Map.entry("fat",new BigDecimal("0.08")),Map.entry("carbohydrate",new BigDecimal("17.39")),Map.entry("sugars",new BigDecimal("0.0")),Map.entry("fiber",new BigDecimal("1.6")),Map.entry("sodium",new BigDecimal("1.0")),Map.entry("saturated_fat",new BigDecimal("0.03")))),
  new Food("rda_10_4:L0030090009f","김, 참김, 구운것","v-d82f6ce4b51512872246","농촌진흥청 국가표준식품성분표 10.4",Map.ofEntries(Map.entry("energy",new BigDecimal("174.0")),Map.entry("protein",new BigDecimal("43.3")),Map.entry("fat",new BigDecimal("0.9")),Map.entry("carbohydrate",new BigDecimal("41.7")),Map.entry("sodium",new BigDecimal("491.0"))))
  );
- public static Food find(String id){var food=ALL.get(id);if(food==null)throw HealthException.invalid();return food;}
+ public static Food find(String id){return find(ALL,id);}
+ public static Food find(Map<String,Food> foods,String id){var food=foods.get(id);if(food==null)throw HealthException.invalid();return food;}
 }

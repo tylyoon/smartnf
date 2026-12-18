@@ -1,0 +1,45 @@
+.shopping-calendar-embed { display: block; min-height: 0; }
+.shopping-calendar-embed > .site-header,
+.shopping-calendar-embed > .site-footer,
+.shopping-calendar-embed #smartnf-chat-root { display: none; }
+.shopping-calendar-embed main.container {
+    max-width: none;
+    width: 100%;
+    min-height: 0;
+    margin: 0;
+    padding: .5rem;
+}
+.shopping-calendar-embed .shopping-calendar-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .45rem;
+    margin: 0 0 1rem;
+}
+.shopping-calendar-tabs a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.5rem;
+    padding: .4rem .85rem;
+    border: 1px solid #cbded4;
+    border-radius: .5rem;
+    color: #16483b;
+    background: #fff;
+    text-decoration: none;
+}
+.shopping-calendar-tabs a[aria-current="page"] { background: #16644f; color: #fff; }
+
+.shopping-records { align-items: start; }
+.shopping-records .shopping-plan-card {
+    min-width: 0;
+    display: grid;
+    gap: .45rem;
+    padding: 1rem;
+}
+.shopping-plan-card h2, .shopping-plan-card p { margin: 0; }
+.shopping-plan-card .shopping-card-source { font-size: .85rem; color: #466358; }
+.shopping-plan-card .shopping-card-preview { overflow-wrap: anywhere; }
+.shopping-card-budget { margin: .2rem 0; color: #16483b; }
+.shopping-card-budget > summary { cursor: pointer; font-weight: 650; }
+.shopping-card-budget > div { margin: .55rem 0 0; font-size: .86rem; line-height: 1.55; }
+.shopping-card-budget > div p + p { margin-top: .45rem; }
+.shopping-plan-card > button { justify-self: start; }

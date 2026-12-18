@@ -197,3 +197,23 @@ body:has(.business-workspace) .site-footer{position:static!important;inset:auto!
 .business-workspace #trade-form,.business-workspace #mail,.business-workspace #checkout-terms,.business-workspace #checkout-order-section,.business-workspace #checkout-payment-section,.business-workspace #checkout-history-section,.business-workspace #checkout-alert-section{scroll-margin-top:110px}
 .business-workspace .business-button.secondary{background:white;color:#146d51;border-color:#a6c4b7}
 @media(max-width:600px){.business-workspace .business-shortcuts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.business-workspace .business-shortcuts a{min-width:0;text-align:center}.business-workspace .workflow-nav a{white-space:normal}}
+
+.business-queue {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: .85rem;
+  margin-top: .75rem;
+}
+.business-queue-lane {
+  min-width: 0;
+  padding: .85rem;
+  background: #f4faf7;
+  border: 1px solid #ccdfd8;
+  border-radius: .5rem;
+}
+.business-queue-lane h4 { margin: 0 0 .4rem; color: #193c34; }
+.business-queue-lane ul { padding-left: 1.2rem; }
+.business-queue-lane li { margin-block: .35rem; overflow-wrap: anywhere; }
+.business-queue-lane a { display: inline-block; padding-block: .25rem; text-decoration: underline; }
+.business-queue-lane button { max-width: 100%; white-space: normal; }
+.business-queue-lane :is(a, button):focus-visible { outline: 2px solid #14756a; outline-offset: 2px; }

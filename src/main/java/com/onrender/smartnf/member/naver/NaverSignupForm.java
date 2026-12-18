@@ -7,6 +7,9 @@ public class NaverSignupForm {
     private String displayName="";
     @AssertTrue(message="개발용 이용 안내 동의가 필요합니다.") private boolean termsAccepted;
     @AssertTrue(message="개발용 개인정보 처리 안내 동의가 필요합니다.") private boolean privacyAccepted;
+    private boolean aiAccepted;
+    public boolean isAiAccepted(){return aiAccepted;}
+    public void setAiAccepted(boolean value){aiAccepted=value;}
     private String documentVersion="";
     public String getDisplayName(){return displayName;} public void setDisplayName(String v){displayName=v;}
     public boolean isTermsAccepted(){return termsAccepted;} public void setTermsAccepted(boolean v){termsAccepted=v;}

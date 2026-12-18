@@ -123,6 +123,7 @@ test('sale comparisons explain missing prices and survey evidence stays separate
             provider:'KAMIS',name:'감자',surveyDate:'2026-11-20',surveyAmount:100,unit:'g',
             estimated:null,sourceUrl:'https://example.test/data'
         }]});
+        window.eval(source('seller-directory.js'));
         window.eval(source('price-reference.js').replace(/^import .*;\n/gm,'').replace(/^export /gm,'')+
             '\nwindow.refreshReference307=refreshReference;');
         await window.refreshReference307();

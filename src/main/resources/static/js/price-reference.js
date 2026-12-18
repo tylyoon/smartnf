@@ -5,9 +5,9 @@ let epoch=0,timer;
 function changed(name,grams,result){setReference(name,grams,result,$('purchase-unit')?.value||'g');window.dispatchEvent(new Event('smartnf:reference-ready'));}
 const source=p=>({KAMIS:'KAMIS 소매 조사',CHAMPRICE:'참가격 판매점 조사'}[p]||'가격 조사');
 const units={g:'g',ml:'mL',ea:'개',pack:'팩',bag:'봉',bottle:'병'};
-function surveyEvidence(result){
+function surveyEvidence(result,unit){
  const details=element('details',undefined,'price-evidence');
- const references=result.references||[];
+ const references=(result.references||[]).filter(quote=>(quote.unit||(quote.surveyGrams>0?'g':''))===unit);
  details.append(element('summary','가격 조사 근거 · '+(references.length?references.length+'건':'자료 없음')));
  details.append(element('p','조사 가격은 장보기 예상금액의 참고 자료입니다. 판매처 결제 가격과 배송비는 상품 페이지에서 확인하세요.'));
  for(const quote of references){
@@ -25,9 +25,16 @@ function surveyEvidence(result){
  return details;
 }
 export function sellerLinks(root,name){
- root.replaceChildren();const q=(name||'').split(',')[0].trim();
- const providers=[['네이버 쇼핑','https://search.shopping.naver.com/search/all?query='+encodeURIComponent(q)],['쿠팡','https://www.coupang.com/np/search?q='+encodeURIComponent(q)],['SSG','https://www.ssg.com/search.ssg?query='+encodeURIComponent(q)],['트레이더스몰','https://traders.ssg.com/search.ssg?query='+encodeURIComponent(q)],['코스트코 온라인몰','https://www.costco.co.kr/search?text='+encodeURIComponent(q)],['컬리','https://www.kurly.com/search?sword='+encodeURIComponent(q)],['다나와에서 비교','https://search.danawa.com/?query='+encodeURIComponent(q)],['에누리에서 비교','https://price.enuri.com/search?keyword='+encodeURIComponent(q)],['오아시스 상품 보기','https://www.oasis.co.kr/product/search?keyword='+encodeURIComponent(q)],['이마트몰 상품 보기','https://emart.ssg.com/search.ssg?query='+encodeURIComponent(q)],['롯데마트 제타 상품 보기','https://lottemartzetta.com/search?q='+encodeURIComponent(q)],['홈플러스 온라인 상품','https://mfront.homeplus.co.kr/search?keyword='+encodeURIComponent(q)],['롯데마트 매장 전단','https://www.mlotte.net/'],['홈플러스 매장 전단','https://m.my.homeplus.co.kr/leaflet']];
- for(const [label,url] of providers){const a=element('a');const logo=element('img'),text=element('span',label),origin=url.split('/').slice(0,3).join('/');logo.src=origin+'/favicon.ico';logo.alt='';logo.width=40;logo.height=40;logo.loading='lazy';logo.referrerPolicy='no-referrer';logo.addEventListener?.('error',()=>{logo.hidden=true;});a.append(logo,text);a.href=q?url:origin+'/';a.target='_blank';a.rel='noopener noreferrer';root.append(a);}
+ root.replaceChildren();
+ const query=(name||'').split(',')[0].trim();
+ for(const seller of globalThis.SmartNFSellers.entries(query)){
+  const link=element('a'),image=element('img'),label=element('span',seller.name);
+  image.src=seller.origin+'/favicon.ico';image.alt='';image.width=40;image.height=40;
+  image.loading='lazy';image.referrerPolicy='no-referrer';
+  image.addEventListener?.('error',()=>{image.hidden=true;});
+  link.append(image,label);link.href=seller.url;link.target='_blank';link.rel='noopener noreferrer';
+  link.title=seller.action;root.append(link);
+ }
 }
 export async function refreshReference(){
  const root=$('price-reference-results');if(!root)return;const token=++epoch,name=$('purchase-name').value,grams=$('purchase-needed').value,unit=$('purchase-unit')?.value||'g';
@@ -36,8 +43,8 @@ export async function refreshReference(){
  try{
   const result=await api('/api/me/price-reference?query='+encodeURIComponent(name)+'&grams='+encodeURIComponent(grams)+'&unit='+encodeURIComponent(unit));if(token!==epoch)return;
   sellerLinks($('purchase-seller-links'),result.searchName||name);const search=$('product-search-query');if(search&&search.value===name.split(',')[0])search.value=result.searchName||search.value;
-  $('price-reference-status').textContent='수집된 판매상품 '+(result.market||[]).length+'개 · 포장가격·동일 단위당 가격을 비교하세요. KAMIS·참가격 예상금액은 내 장보기에서 확인할 수 있습니다.';changed(name,grams,null);
-  root.append(surveyEvidence(result));
+  $('price-reference-status').textContent='수집된 판매상품 '+(result.market||[]).length+'개 · '+[result.message,!result.kamisAvailable?'KAMIS 자료는 아직 확인되지 않았습니다.':'','조사 참고가격은 내 장보기에서 확인하세요.'].filter(Boolean).join(' ');changed(name,grams,null);
+  root.append(surveyEvidence(result,unit));
   for(const p of result.market||[]){
    const card=element('article',undefined,'purchase-card'),quantity=p.surveyAmount??p.surveyGrams;
    card.append(element('strong','정기수집 판매상품 · '+p.provider+' · '+p.name),element('p',p.merchant+' · 판매포장 가격 '+money(p.price)+' · 규격 '+(quantity==null?'미확인':quantity+p.unit)),element('p',p.unitPrice==null?'단위당 가격: 규격 확인 필요':(['g','ml'].includes(p.unit)?'100':'1')+({ea:'개',pack:'팩',bag:'봉',bottle:'병'}[p.unit]||p.unit)+'당 '+money(p.unitPrice)+' · 동일 단위·식품·조건끼리 비교'));
@@ -82,4 +89,4 @@ async function collectionStatus(){
   for(const r of (s.recentRuns||[]).slice(0,7))details.append(element('p',({SCHEDULED:'정기',IMMEDIATE:'즉시',UNKNOWN:'이전 실행·유형 미기록'}[r.mode]||'이전 실행·유형 미기록')+' · '+r.provider+' · '+r.query+' · '+r.state+' · 반환 '+r.fetched+' / 저장 처리 '+r.saved+' · '+koreaTime(r.finished)+(r.message?' · '+r.message:'')));
  }catch{p.textContent+=' · 실행 기록 조회 실패';}
 }
-if(new URLSearchParams(location.search).get('view')==='compare')collectionStatus();
+if($('auto-collection-start'))collectionStatus();

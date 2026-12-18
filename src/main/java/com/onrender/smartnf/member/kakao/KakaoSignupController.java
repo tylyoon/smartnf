@@ -14,7 +14,7 @@ import org.springframework.web.bind.annotation.*;
 public class KakaoSignupController {
     private final KakaoSettings settings;private final KakaoMemberService members;
     public KakaoSignupController(KakaoSettings settings,KakaoMemberService members){this.settings=settings;this.members=members;}
-    @InitBinder("kakaoSignupForm") void bind(WebDataBinder binder){binder.setAllowedFields("displayName","termsAccepted","privacyAccepted","documentVersion");}
+    @InitBinder("kakaoSignupForm") void bind(WebDataBinder binder){binder.setAllowedFields("displayName","termsAccepted","privacyAccepted","aiAccepted","documentVersion");}
     private PendingKakao pending(HttpServletRequest request){
         var session=request.getSession(false);Object value=session==null?null:session.getAttribute(PendingKakao.KEY);
         if(value instanceof PendingKakao pending&&pending.valid())return pending;

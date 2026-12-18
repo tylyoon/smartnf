@@ -1,0 +1,45 @@
+[data-recipe-mode="ingredients"] .recipe-ingredient-label {
+    font-size: 16px;
+    font-weight: 650;
+}
+
+#recipe-choice-calendar {
+    box-sizing: border-box;
+    width: min(440px, calc(100% - 24px));
+    padding: 18px;
+    border: 1px solid #cbded4;
+    border-radius: 14px;
+    color: #253b31;
+}
+#recipe-choice-calendar::backdrop { background: #10241a66; }
+#recipe-choice-calendar .recipe-calendar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+#recipe-choice-calendar .recipe-calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 4px;
+    text-align: center;
+}
+#recipe-choice-calendar .recipe-calendar-grid button {
+    min-height: 36px;
+    border: 1px solid #d9e2dd;
+    border-radius: 6px;
+    background: #f6f7f6;
+    color: inherit;
+    cursor: pointer;
+}
+#recipe-choice-calendar [data-has-choices="true"] {
+    border-color: #b34848;
+    background: #fce6e6;
+    color: #8e2525;
+    font-weight: 700;
+}
+#recipe-choice-calendar button:focus-visible {
+    outline: 2px solid #17634e;
+    outline-offset: 2px;
+}

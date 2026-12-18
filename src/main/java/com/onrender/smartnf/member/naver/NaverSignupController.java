@@ -14,7 +14,7 @@ import org.springframework.web.bind.annotation.*;
 public class NaverSignupController {
     private final NaverSettings settings;private final NaverMemberService members;
     public NaverSignupController(NaverSettings settings,NaverMemberService members){this.settings=settings;this.members=members;}
-    @InitBinder("naverSignupForm") void bind(WebDataBinder binder){binder.setAllowedFields("displayName","termsAccepted","privacyAccepted","documentVersion");}
+    @InitBinder("naverSignupForm") void bind(WebDataBinder binder){binder.setAllowedFields("displayName","termsAccepted","privacyAccepted","aiAccepted","documentVersion");}
     private PendingNaver pending(HttpServletRequest request){
         var session=request.getSession(false);Object value=session==null?null:session.getAttribute(PendingNaver.KEY);
         if(value instanceof PendingNaver pending&&pending.valid())return pending;
