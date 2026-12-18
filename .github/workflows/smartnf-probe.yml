@@ -1,0 +1,60 @@
+name: SmartNF EC2 probe only
+run-name: SmartNF EC2 connection check (no release)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/smartnf-probe.yml']
+
+permissions: {}
+
+jobs:
+  probe:
+    name: Check restricted SSH and live JAR (no release)
+    if: github.repository == 'tylyoon/smartnf' && github.ref == 'refs/heads/main' && vars.SMARTNF_RELEASE_ENABLED != 'true'
+    runs-on: ubuntu-24.04
+    environment: production
+    timeout-minutes: 3
+    steps:
+      - name: Verify receiver and command restrictions
+        shell: bash
+        env:
+          HOST: ${{ secrets.SMARTNF_HOST }}
+          KNOWN: ${{ secrets.SMARTNF_KNOWN_HOSTS }}
+          KEY: ${{ secrets.SMARTNF_DEPLOY_KEY }}
+        run: |
+          set -euo pipefail
+          fail() { echo "::error::$1"; exit 1; }
+          [[ "$HOST" =~ ^[0-9]{1,3}(\.[0-9]{1,3}){3}$ && -n "$KNOWN" && -n "$KEY" ]] || fail 'Check the three production secrets.'
+          umask 077
+          d=$(mktemp -d)
+          trap 'rm -rf -- "$d"' EXIT
+          printf '%s\n' "$KEY" > "$d/key"
+          printf '%s\n' "$KNOWN" > "$d/known"
+          unset KEY KNOWN
+          ssh-keygen -y -P '' -f "$d/key" > /dev/null 2>&1 || fail 'The deployment key could not be read.'
+          ssh-keygen -F "$HOST" -f "$d/known" > /dev/null 2>&1 || fail 'No pinned host key matches the target.'
+          remote_check() {
+            ssh -nT -F /dev/null -i "$d/key" -o BatchMode=yes -o IdentitiesOnly=yes \
+              -o IdentityAgent=none -o StrictHostKeyChecking=yes -o UpdateHostKeys=no \
+              -o GlobalKnownHostsFile=/dev/null -o "UserKnownHostsFile=$d/known" \
+              -o ConnectTimeout=15 -o ServerAliveInterval=10 -o ServerAliveCountMax=2 \
+              "ubuntu@$HOST" "$1" > "$d/out" 2> "$d/err"
+          }
+          if ! remote_check probe; then
+            if grep -Eqi 'timed out|connection refused|no route to host' "$d/err"; then
+              fail 'SSH network connection failed. Review runner access without opening SSH to the public.'
+            elif grep -Eqi 'host key verification failed|host identification has changed' "$d/err"; then
+              fail 'Host key verification failed. Check the pinned identity.'
+            elif grep -qi 'permission denied' "$d/err"; then
+              fail 'SSH authentication failed.'
+            fi
+            fail 'Receiver check failed. Check the service and JAR from the admin PC.'
+          fi
+          grep -Fxq 'RECEIVER READY' "$d/out" || fail 'Receiver readiness was not confirmed.'
+          grep -Eq '^JAR OK \| health home \| [1-9][0-9]* Tutorial files \| V34 and V49$' "$d/out" || fail 'JAR validation was not confirmed.'
+          status=0
+          remote_check smartnf-invalid-request || status=$?
+          [[ "$status" == 64 ]] && grep -Fxq 'SMARTNF DENIED' "$d/err" || fail 'Unexpected command restriction result.'
+          echo 'RUNNER PROBE OK | JAR VERIFIED | OTHER COMMAND DENIED | NO DEPLOY'
