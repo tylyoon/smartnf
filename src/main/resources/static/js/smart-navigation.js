@@ -16,8 +16,19 @@
   const hasChanges = () => [...inputs].some(([element, initial]) => element.isConnected && value(element) !== initial);
   function refreshCurrent() {
     const path = location.pathname, hash = location.hash;
-    let id = hash.slice(1) || (path.startsWith('/mypage/health') || path === '/mypage/consent' ? 'health' : path === '/mypage/plans' ? 'plans' : path === '/mypage/daily' ? 'care' : path === '/mypage/recipes' ? 'recipes' : path === '/mypage/shopping' ? 'shopping' : path === '/mypage/account' ? 'settings' : 'dashboard');
-    if (id === 'daily') id = 'care';
+    let id = hash.slice(1);
+    if (path.startsWith('/mypage/shopping')) id = 'shopping';
+    else if (path === '/mypage/feedback') id = 'feedback';
+    else if (path === '/mypage/privacy/activity') id = 'health';
+    else if (!id) {
+      if (path.startsWith('/mypage/health') || path === '/mypage/consent') id = 'health';
+      else if (path === '/mypage/plans') id = 'plans';
+      else if (path === '/mypage/daily') id = 'care';
+      else if (path === '/mypage/recipes') id = 'recipes';
+      else if (path === '/mypage/account') id = 'settings';
+      else id = 'dashboard';
+    }
+    if (id === 'daily' || id === 'period-summary') id = 'care';
     for (const link of document.querySelectorAll('[data-smart-page]')) {
       if (link.dataset.smartPage === id) link.setAttribute('aria-current', 'page'); else link.removeAttribute('aria-current');
     }

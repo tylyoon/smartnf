@@ -1,6 +1,8 @@
 package com.onrender.smartnf.config;
 
 import com.onrender.smartnf.web.*;
+import com.onrender.smartnf.nutrition.NutritionCatalogVersions;
+import java.nio.file.Path;
 import jakarta.servlet.Filter;
 import java.util.*;
 import org.junit.jupiter.api.Test;
@@ -20,6 +22,7 @@ import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 
 class Navigation306SecurityTests {
+    @org.junit.jupiter.api.io.TempDir Path catalogDirectory;
     @Configuration @EnableWebSecurity static class Config {
         @Bean UserDetailsService users(){return new InMemoryUserDetailsManager(User.withUsername("fixture").password("{noop}unused").roles("USER").build());}
         @Bean SecurityFilterChain chain(HttpSecurity http,org.springframework.context.ApplicationContext context)throws Exception {
@@ -51,4 +54,32 @@ class Navigation306SecurityTests {
             assertEquals(405,mvc.perform(post("/admin/health/reference-data").session(admin).header(csrf.getHeaderName(),csrf.getToken())).andReturn().getResponse().getStatus());
         } finally {SecurityContextHolder.clearContext();}
     }
+    @Test void catalogOperationsRequireSiteAdminAndCsrfIncludingMultipartForm() throws Exception {
+        try(var context=new AnnotationConfigWebApplicationContext()) {
+            context.setServletContext(new MockServletContext());context.register(Config.class);context.refresh();
+            var catalog=new NutritionCatalogVersions(catalogDirectory.toString());
+            var controller=new SmartAdminController(new SmartNavigation(),new org.springframework.jdbc.core.JdbcTemplate(),catalog);
+            var mvc=MockMvcBuilders.standaloneSetup(controller)
+                    .addFilters(context.getBean("springSecurityFilterChain",Filter.class)).build();
+            String page="/admin/health/reference-data";
+            var upload=new MockMultipartFile("package","fixture.zip","application/zip",new byte[]{1,2,3});
+            for(var role:List.of("USER","ADMIN")) {
+                var session=session(role);
+                var first=mvc.perform(get(page).session(session)).andReturn();
+                var csrf=(org.springframework.security.web.csrf.CsrfToken)first.getRequest().getAttribute("_csrf");
+                assertEquals(403,mvc.perform(multipart(page+"/register").file(upload).session(session)).andReturn().getResponse().getStatus());
+                var withToken=mvc.perform(multipart(page+"/register").file(upload).session(session)
+                        .param(csrf.getParameterName(),csrf.getToken())).andReturn();
+                assertEquals(role.equals("ADMIN")?302:403,withToken.getResponse().getStatus());
+
+                var publish=mvc.perform(post(page+"/publish").session(session)
+                        .param(csrf.getParameterName(),csrf.getToken()).param("version","unknown")).andReturn();
+                assertEquals(role.equals("ADMIN")?302:403,publish.getResponse().getStatus());
+                assertEquals(403,mvc.perform(post(page+"/restore").session(session)).andReturn().getResponse().getStatus());
+            }
+            assertEquals(List.of("REJECTED"),catalog.registry().history().stream().map(NutritionCatalogVersions.Event::action).toList());
+            assertTrue(catalog.registry().reviews().isEmpty());
+        } finally {SecurityContextHolder.clearContext();}
+    }
+
 }

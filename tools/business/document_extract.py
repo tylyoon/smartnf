@@ -12,6 +12,7 @@ import re
 import shutil
 import ssl
 import subprocess
+import sys
 import time
 import urllib.error
 import urllib.request
@@ -569,6 +570,11 @@ def gemini(source):
 def gemini_request(body):
     health=capabilities()['ai']
     if not health['configured']:raise ExtractionError('AI_NOT_CONFIGURED','Gemini 키와 문서 모델 설정이 없습니다.')
+    if os.environ.get('SMARTNF_GEMINI_FREE_VERIFIED','false').lower()=='true':
+        sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+        from gemini_quota import reserve as reserve_gemini
+        if health['model']!='gemini-3.5-flash-lite' or not reserve_gemini(len(json.dumps(body).encode())):
+            raise ExtractionError('AI_SHARED_LIMIT','무료 Gemini 모델 또는 공유 한도를 확인해 주세요.')
     request=urllib.request.Request('https://generativelanguage.googleapis.com/v1beta/models/'+health['model']+':generateContent',data=json.dumps(body).encode(),headers={'Content-Type':'application/json','x-goog-api-key':os.environ['GEMINI_API_KEY'].strip()})
     class NoRedirect(urllib.request.HTTPRedirectHandler):
         def redirect_request(self,*args,**kwargs):return None

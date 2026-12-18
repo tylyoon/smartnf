@@ -9,3 +9,16 @@ test('Hangul typo suggestions require user choice and do not force ambiguous mat
 test('preparation derives only visible name labels; unspecified remains unknown',()=>{
  assert.equal(S.preparation({name:'달걀, 삶은것'}),'boiled');assert.equal(S.preparation({name:'갈치구이'}),'grilled');assert.equal(S.preparation({name:'우유'}),'unknown');assert.equal(S.preparation({name:'닭고기, 생것'}),'raw');
 });
+test('beef aliases retain actual meat records and explicit cultivar or cut terms',()=>{
+ const beef={id:'rda_10_4:a',name:'소고기, 한우, 등심, 생것',group:'육류 및 그 제품'};
+ for(const q of ['소고기','쇠고기','우육','한우','쇠고기 등심'])assert.ok(S.matches(beef,q),q);
+ assert.ok(!S.matches({name:'조미료, 쇠고기맛, 가루',group:'조미료류'},'쇠고기'));
+ assert.ok(S.matches({name:'조미료, 쇠고기맛, 가루',group:'조미료류'},'쇠고기맛'));
+});
+test('dish name searches distinguish direct matches from unrelated detail tags',()=>{
+ const rows=['짬뽕_해물','짬뽕밥','닭튀김_짬뽕'].map((name,i)=>({name,id:'mfds_dishes:'+i}));
+ assert.ok(S.exactDishSearch(rows,'짬뽕'));
+ assert.deepEqual(rows.filter(r=>S.matches(r,'짬뽕',true)),[rows[0]]);
+ assert.ok(S.matches(rows[0],'짬뽕 해물'));
+ assert.ok(!S.matches(rows[2],'짬뽕'));
+});

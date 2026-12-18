@@ -1,6 +1,7 @@
 'use strict';
 (() => {
- const form=document.querySelector('#health-state-form'),grid=document.querySelector('#sl-grid');if(!form||!grid)return;
+ const input=window.SmartNFHealthInput,grid=document.querySelector('#sl-grid');if(!input||!grid)return;
+ const form=document.querySelector('#health-state-form');
  const el=(tag,cls,text)=>{const node=document.createElement(tag);if(cls)node.className=cls;if(text!==undefined)node.textContent=text;return node;};
  const selected=new Set(),selectionScopes=new Map(),marked=new Set();let active='bmi';let signature='';let confirmed=null,saveError='',draftChanged=false;
  const sourceRoot='https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=';
@@ -40,12 +41,12 @@
  function refreshMarks(){for(const id of marked)if(!selected.has(id))marked.delete(id);removeMarked.disabled=!marked.size;markCount.hidden=true;removeMarked.textContent='선택 항목 해제'+(marked.size?' ('+marked.size+')':'');}
  removeMarked.addEventListener('click',()=>{const count=marked.size;for(const id of marked){selected.delete(id);selectionScopes.delete(id);}marked.clear();invalidate(true);renderOptions();updateSelection();removeStatus.textContent=count+'개 항목을 목록에서 해제했습니다. MyPage에 저장하면 계정에 반영됩니다.';});
 
- function isDemo(){return document.querySelector('#sl-demo').getAttribute('aria-pressed')==='true'||form.dataset.example==='true';}
+ function isDemo(){return document.querySelector('#sl-demo').getAttribute('aria-pressed')==='true'||input.isExample();}
  function context(){return document.querySelector('#sl-context').textContent;}
  function snapshot(key){const group=catalog[key];if(group.index!==undefined){const card=grid.children[group.index];return card?[...card.querySelectorAll('.sl-metric')].map(row=>({label:[row.querySelector('.sl-metric-head span')?.textContent,row.querySelector('.sl-metric-head strong')?.textContent].filter(Boolean).join(' · '),status:row.querySelector('.sl-badge').textContent,tone:row.querySelector('.sl-badge').className,note:row.querySelector('.sl-meaning')?.textContent||''})):[];}
  if(isDemo())return [{label:'개인 조건·식습관 예시 없음',status:'본인 응답과 구분',tone:'sl-badge sl-pending',note:'가상 건강 수치와 본인의 식습관·개인 조건은 구분합니다. 비교·평가에서 내 입력 결과로 전환해 확인하세요.'}];
- const d=new FormData(form);if(key==='habits')return [['breakfast','아침 식사'],['vegetables','채소'],['sugary','단 음료'],['late','야식']].map(([name,label])=>({label:label+' · '+(d.get(name)===''?'미입력':d.get(name)+' / 7일'),status:'빈도 응답 · 수준 판정 전',tone:'sl-badge sl-pending',note:''}));
- return [{label:'활동 수준: '+d.get('activity'),status:'운동 가능 여부 판정 전',tone:'sl-badge sl-pending',note:'운동 제한: '+d.get('exerciseLimit')+' · 복약: '+d.get('medication')}];
+ const d=input.read();if(key==='habits')return [['breakfast','아침 식사'],['vegetables','채소'],['sugary','단 음료'],['late','야식']].map(([name,label])=>({label:label+' · '+(d.get(name)==null||d.get(name)===''?'미입력':d.get(name)+' / 7일'),status:'빈도 응답 · 수준 판정 전',tone:'sl-badge sl-pending',note:''}));
+ return [{label:'활동 수준: '+(d.get('activity')||'미입력'),status:'운동 가능 여부 판정 전',tone:'sl-badge sl-pending',note:'운동 제한: '+(d.get('exerciseLimit')||'미입력')+' · 복약: '+(d.get('medication')||'미입력')}];
  }
  const store=window.SmartNFCareState;
  function selectionItems(){return [...selected].map(id=>({id,scopes:[...(selectionScopes.get(id)||[])]}));}
@@ -58,7 +59,7 @@
  }
  function actionNote(id,scope=active){
   const action=actionData(id,scope);if(isDemo())return '가상 예시 · 실제 적용 전 개인 조건 확인';
-  const d=new FormData(form),conditions=d.getAll('conditions');
+  const d=input.read(),conditions=d.getAll('conditions');
   if(action.reviewedEvidence){
    const notes=[];
    if(d.get('referenceContext')!=='일반 성인 참고'||Number(d.get('age'))<18)notes.push('연령·임신 등 별도 기준과 개인 적용 조건을 먼저 확인하세요.');
@@ -86,7 +87,7 @@
  if(evidence?.scopes[active])box.append(el('p','hg-source-note',catalog[active].title+' 생활관리 참고 정보 · 본문 확인 '+evidence.checkedAt));
  catalog[active].items.forEach(id=>{const action=actionData(id),detail=el('details','hg-action-reason');detail.dataset.action=id;detail.append(el('summary','',action.title+' · 왜 필요한가요?'),el('p','',action.why));appendEvidence(detail,action,true);box.append(detail);});
  const links=el('div','hg-links');const current=grid.children[catalog[active].index]?.querySelector('.sl-source');if(current){const source=current.cloneNode(true);source.textContent='비교 기준 원문 확인 ↗';links.append(source);}box.append(links,el('p','hi-caption','실천항목을 확정하면 평가 분야와 함께 식품 선택 가이드에 전달합니다.'));}
- function render(){const buttons=document.querySelector('#hg-results');buttons.replaceChildren();Object.entries(catalog).forEach(([key,group])=>{const b=el('button','hg-result');b.type='button';b.setAttribute('aria-pressed',String(key===active));const rows=snapshot(key);b.append(el('strong','',group.title),el('small','',rows.map(row=>row.label+' · '+row.status).join('\n')));b.addEventListener('click',()=>{active=key;render();});buttons.append(b);});document.querySelector('#hg-context').textContent=context()+' / '+(isDemo()?'가상 예시로 관리 항목 선택 흐름을 살펴보세요.':'내 입력을 바탕으로 관심 관리 항목을 선택하세요.');renderReason();renderOptions();updateSelection();}
+ function render(){const buttons=document.querySelector('#hg-results');buttons.replaceChildren();Object.entries(catalog).forEach(([key,group])=>{const b=el('button','hg-result');b.type='button';b.setAttribute('aria-pressed',String(key===active));const rows=snapshot(key);b.append(el('strong','',group.title),el('small','',rows.map(row=>row.label+' · '+row.status).join('\n')));b.addEventListener('click',()=>{active=key;render();});buttons.append(b);});document.querySelector('#hg-context').textContent=context()+' / '+(isDemo()?'가상 예시로 관리 항목 선택 흐름을 살펴보세요.':input.account?'관심 관리 항목을 선택하세요.':'내 입력을 바탕으로 관심 관리 항목을 선택하세요.');renderReason();renderOptions();updateSelection();}
  function renderSummary(focus=false){
   const list=document.querySelector('#hg-summary-list');list.replaceChildren();
   selected.forEach(id=>{
@@ -118,9 +119,11 @@
   if(focus){const title=document.querySelector('#hg-summary-title');title.tabIndex=-1;title.focus({preventScroll:true});summary.scrollIntoView({block:'start'});}
  }
  function confirmCurrent(){
-   const profilePanel=form.querySelector('.hp-confirm-panel');
-   const hasEntered=[...form.elements].some(node=>{if(!node.name||node.disabled||/allerg/i.test(node.name)||node.closest('[data-health-allergy]')||['hidden','button','submit','reset'].includes(node.type))return false;if(['checkbox','radio'].includes(node.type))return node.checked;if(node.tagName==='SELECT'){const initial=[...node.options].find(o=>o.defaultSelected)||node.options[0];return node.value!==initial?.value;}return String(node.value||'').trim()!=='';});
-   if(!isDemo()&&hasEntered&&profilePanel&&profilePanel.dataset.state!=='saved')throw Error('나의 상태에서 입력한 건강정보를 먼저 확정하세요.');
+   if(form){
+    const profilePanel=form.querySelector('.hp-confirm-panel');
+    const hasEntered=[...form.elements].some(node=>{if(!node.name||node.disabled||/allerg/i.test(node.name)||node.closest('[data-health-allergy]')||['hidden','button','submit','reset'].includes(node.type))return false;if(['checkbox','radio'].includes(node.type))return node.checked;if(node.tagName==='SELECT'){const initial=[...node.options].find(o=>o.defaultSelected)||node.options[0];return node.value!==initial?.value;}return String(node.value||'').trim()!=='';});
+    if(!isDemo()&&hasEntered&&profilePanel&&profilePanel.dataset.state!=='saved')throw Error('나의 상태에서 입력한 건강정보를 먼저 확정하세요.');
+   }
    if(!selected.size)return {items:[],demo:isDemo()};
    confirmed=store.confirm(selectionItems(),isDemo());saveError='';draftChanged=false;updateSelection();return confirmed;
  }
@@ -133,6 +136,6 @@
  const observer=new MutationObserver(()=>{const next=context()+grid.textContent;if(next!==signature){signature=next;invalidate(true);render();}});observer.observe(grid,{childList:true,subtree:true,characterData:true});
  window.addEventListener('pageshow',()=>{if(confirmed){try{const current=store.read();if(!current||current.confirmedAt!==confirmed.confirmedAt){confirmed=null;draftChanged=true;render();}}catch(error){confirmed=null;draftChanged=true;saveError=error.message;render();}}});
  window.addEventListener('smartnf-health-confirmed',()=>{invalidate(true);render();});
- ['input','change'].forEach(event=>form.addEventListener(event,e=>{if(!e.target.name)return;invalidate(true);render();}));
+ ['input','change'].forEach(event=>form?.addEventListener(event,e=>{if(!e.target.name)return;invalidate(true);render();}));
  render();
 })();

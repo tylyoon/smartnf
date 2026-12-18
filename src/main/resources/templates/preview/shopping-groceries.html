@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>내 장보기 | SmartNF</title>
+    <link rel="stylesheet" href="/css/site.css">
+    <link rel="stylesheet" href="/css/food-practice.css">
+    <script defer src="/js/site.js"></script>
+    <script defer src="/js/health-api.js"></script>
+    <script type="module" src="/js/shopping-source.mjs?mypage-shopping-summary-20261215"></script><link rel="stylesheet" href="/css/shopping-services.css?v=purchase-groups-20261215">
+    <script type="module" src="/js/grocery-input-helper.mjs?v=20261214"></script>
+    <script defer src="/js/place-nearby.js"></script>
+    <script defer src="/js/place-search.js"></script>
+    <script defer src="/js/shopping-stores.js?v=store-direct-20261215"></script>
+    <meta name="_csrf" th:content="${_csrf.token}">
+    <meta name="_csrf_header" th:content="${_csrf.headerName}">
+<link rel="stylesheet" href="/css/shopping-trends.css?v=20261215"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<main id="main" class="container shopping-workspace">
+    <div class="ui-shell">
+        <aside class="ui-sidebar ui-sidebar--service">
+            <nav aria-label="내 장보기 화면 이동" data-shopping-jump>
+                <a href="#shopping-cart" aria-current="location">장바구니</a>
+                <a href="#purchase-history">구매내역</a>
+            </nav>
+        </aside>
+        <div class="ui-content shopping-home-work">
+            <header class="shopping-title"><h1>내 장보기</h1></header>
+    <div id="shopping-cart">
+    <section th:replace="~{fragments/shopping-source :: source('home')}"></section>
+    <section class="shopping-source" data-inline-store-panel hidden aria-labelledby="inline-store-title">
+        <div class="shopping-source-controls">
+            <h2 id="inline-store-title">매장 구매</h2>
+            <button type="button" data-close-store>닫기</button>
+        </div>
+        <div th:replace="~{preview/shopping-stores :: mapControls}"></div>
+    </section>
+    <section class="shopping-source">
+        <h2>장보기 목록에 새 재료 추가</h2>
+        <details class="purchase-card" data-grocery-input-helper>
+            <summary>입력이 애매할 때 · 입력 도우미</summary>
+            <div class="shopping-source-controls">
+                <label>재료와 필요량 <input type="text" maxlength="240" data-grocery-helper-input placeholder="예: 삼겹살 반 근"></label>
+                <button type="button" data-grocery-helper-prepare>입력 정리</button>
+                <button type="button" data-grocery-helper-apply hidden disabled>입력란에 적용</button>
+            </div>
+            <p data-grocery-helper-preview hidden></p>
+            <p data-grocery-helper-status role="status"></p>
+        </details>
+        <form data-manual-grocery class="shopping-source-controls">
+            <label>재료명 <input name="ingredientName" required maxlength="200"></label>
+            <label>필요량 <input name="amount" type="number" min="0.001" max="10000000" step="0.001" required></label>
+            <label>단위 <select name="unit">
+                <option value="g">g</option><option value="ml">mL</option><option value="ea">개</option>
+                <option value="pack">팩</option><option value="bag">봉</option><option value="bottle">병</option>
+            </select></label>
+            <button type="submit" class="ui-button">새 재료 추가</button>
+        </form>
+        <p data-manual-status role="status"></p>
+    </section>
+    </div>
+    <div id="purchase-history">
+        <section th:replace="~{fragments/shopping-source :: source('history')}"></section>
+    </div>
+    </div>
+    </div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

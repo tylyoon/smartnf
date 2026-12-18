@@ -11,14 +11,15 @@
   ['beans-nuts','🫘','콩·견과류',['두류','견과류 및 종실류']],
   ['seasoning','🧂','양념·당류·유지',['조미료류','당류','유지류']],
   ['drink','☕','차·음료·주류',['차류','음료류','주류']],
-  ['other','🍽️','가공·기타',['조리가공식품류','기타']]
+  ['other','🍽️','가공·기타',['조리가공식품류','기타']],
+  ['review','🔎','분류 확인 필요',['분류 확인 필요']]
  ],
  mfds_dishes:[
   ['rice','🍚','밥·죽·스프',['밥류','죽 및 스프류']],
   ['noodle','🍜','면·만두',['면 및 만두류']],
   ['soup','🥣','국·탕·찌개',['국 및 탕류','찌개 및 전골류']],
   ['side','🥗','반찬',['생채·무침류','나물·숙채류','조림류','볶음류','김치류','장아찌·절임류','젓갈류']],
-  ['cooked','🍳','구이·찜·전·튀김',['구이류','찜류','전·적 및 부침류','튀김류','조리된 식재료']],
+  ['cooked','🍳','구이·찜·전·튀김',['구이류','찜류','전·적 및 부침류','튀김류']],
   ['bakery','🥐','빵·과자',['빵 및 과자류']],
   ['drink','🥤','음료·차',['음료 및 차류']],
   ['dairy','🍦','유제품·빙과',['유제품류 및 빙과류']],
@@ -28,6 +29,19 @@
  function groups(source){return definitions[source]||[];}
  function category(source,group){return groups(source).find(x=>x[3].includes(group))?.[0]||'other';}
  function includes(source,id,group){return !id||category(source,group)===id;}
+ const ingredientAliases={
+  채소:'채소류',버섯:'버섯류',과일:'과일류',곡물:'곡류 및 그 제품',곡류:'곡류 및 그 제품',콩류:'두류'
+ };
+ function rowCategory(source,row){
+  const group=String(row.group||row.category||'').normalize('NFKC').trim();
+  const match=value=>groups(source).find(item=>item[0]===value||item[2]===value||item[3].includes(value))?.[0];
+  if(source==='rda_10_4'){
+   const stripped=group.replace(/(?:조리된\s*|가공\s*)?식\s*재\s*료/g,'').replace(/^[\s·:/-]+|[\s·:/-]+$/g,'');
+   return match(group)||match(stripped)||match(ingredientAliases[stripped])||'review';
+  }
+  if(row.id.startsWith('rda_10_4:'))return window.SmartNFFoodIdentity.kind(row)==='dish'?'cooked':'review';
+  return match(group)||'review';
+ }
  const paths={
   '':['M10 3a7 7 0 1 0 0 14 7 7 0 0 0 0-14','m15 15 6 6'],
   grain:['M5 21 19 3','M8 17C1 17 2 9 9 12','M12 12C6 10 9 3 14 7','M13 13c6 5 10-2 4-4'],
@@ -49,5 +63,5 @@
   other:['M4 2v7c0 5 6 5 6 0V2M7 2v20','M20 2c-6 2-6 10 0 10m0-10v20']
  };
  function icon(id){const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 26 26');svg.setAttribute('width','28');svg.setAttribute('height','28');svg.setAttribute('fill','none');svg.setAttribute('stroke','currentColor');svg.setAttribute('stroke-width','1.6');svg.setAttribute('stroke-linecap','round');svg.setAttribute('stroke-linejoin','round');svg.setAttribute('aria-hidden','true');svg.classList.add('fn-category-icon');for(const d of paths[id]||paths.other){const p=document.createElementNS(ns,'path');p.setAttribute('d',d);svg.append(p);}return svg;}
- window.SmartNFFoodCategories={groups,category,includes,icon};
+ window.SmartNFFoodCategories={groups,category,includes,rowCategory,icon};
 })();

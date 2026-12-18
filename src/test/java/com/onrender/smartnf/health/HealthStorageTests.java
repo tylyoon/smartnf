@@ -121,9 +121,17 @@ class HealthStorageTests {
             .andExpect(status().isForbidden());
         mvc.perform(get("/api/me/health/profile").with(authentication(auth(id)))).andExpect(status().isOk()).andExpect(header().string("Cache-Control",containsString("no-store")));
         mvc.perform(get("/api/me/health/profile").with(authentication(auth(id))).header("X-SmartNF-Account","member:stale-tab")).andExpect(status().isConflict());
-        mvc.perform(get("/health/info").with(authentication(auth(id)))).andExpect(status().isOk()).andExpect(content().string(containsString("health-db-bootstrap"))).andExpect(content().string(containsString("2020-05")));
+        mvc.perform(get("/health/info").with(authentication(auth(id)))).andExpect(redirectedUrl("/mypage/health/edit"));
+        mvc.perform(get("/mypage/health/edit").with(authentication(auth(id))))
+            .andExpect(status().isOk()).andExpect(content().string(containsString("personal-mypage-root")));
+        mvc.perform(get("/mypage/health/manage").with(authentication(auth(id))))
+            .andExpect(status().isOk()).andExpect(content().string(containsString("health-db-bootstrap")))
+            .andExpect(content().string(containsString("2020-05")))
+            .andExpect(content().string(not(containsString("id=\"health-state-form\""))));
         mvc.perform(get("/preview/health/info")).andExpect(status().isOk()).andExpect(content().string(not(containsString("id=\"health-db-bootstrap\""))));
-        mvc.perform(get("/mypage").with(authentication(auth(id)))).andExpect(status().isOk()).andExpect(content().string(containsString("personal-mypage-root")));
+        mvc.perform(get("/mypage").with(authentication(auth(id)))).andExpect(status().isOk())
+            .andExpect(header().string("Cache-Control",containsString("no-store")))
+            .andExpect(content().string(containsString("href=\"/mypage/health\"")));
         jdbc.update("UPDATE members SET status='SUSPENDED' WHERE id=?",id);error(403,()->service.latestProfile(id));
     }
 

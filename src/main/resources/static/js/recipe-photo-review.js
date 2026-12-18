@@ -58,7 +58,7 @@
                 headers: { Accept: 'text/html' }
             });
             const location = new URL(response.url);
-            if (response.redirected && (location.origin !== window.location.origin || location.pathname !== '/admin/recipe-photos')) {
+            if (response.redirected && (location.origin !== window.location.origin || location.pathname !== '/admin/health/food-photos')) {
                 notice('로그인 상태를 확인한 뒤 다시 시도해 주세요.', true);
                 return;
             }

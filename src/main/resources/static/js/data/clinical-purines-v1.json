@@ -1,0 +1,69 @@
+{
+  "version": "Kaneko-2014-table3-v3",
+  "source": "https://www.jstage.jst.go.jp/article/bpb/37/5/37_b13-00967/_html/-char/en",
+  "rows": [
+    {
+      "id": "rda_10_4:F1290000000a",
+      "kind": "ingredient",
+      "name": "양배추",
+      "catalogueName": "양배추, 생것",
+      "assay": "Cabbage",
+      "basis": "mg/100g",
+      "purine": 3.2
+    },
+    {
+      "id": "rda_10_4:F1320000000a",
+      "kind": "ingredient",
+      "name": "양파",
+      "catalogueName": "양파, 생것",
+      "assay": "Onion",
+      "basis": "mg/100g",
+      "purine": 2.3
+    },
+    {
+      "id": "rda_10_4:F1860010000a",
+      "kind": "ingredient",
+      "name": "방울토마토",
+      "catalogueName": "토마토, 방울토마토, 생것",
+      "assay": "Cherry tomato",
+      "basis": "mg/100g",
+      "purine": 3.1
+    },
+    {
+      "id": "rda_10_4:H0640000000a",
+      "kind": "ingredient",
+      "name": "아보카도",
+      "catalogueName": "아보카도, 생것",
+      "assay": "Avocado",
+      "basis": "mg/100g",
+      "purine": 18.4
+    },
+    {
+      "id": "rda_10_4:F0030000000a",
+      "kind": "ingredient",
+      "name": "가지",
+      "catalogueName": "가지, 생것",
+      "assay": "Eggplant",
+      "basis": "mg/100g",
+      "purine": 50.7
+    },
+    {
+      "id": "rda_10_4:F0920000000a",
+      "kind": "ingredient",
+      "name": "브로콜리",
+      "catalogueName": "브로콜리, 생것",
+      "assay": "Broccoli",
+      "basis": "mg/100g",
+      "purine": 70
+    },
+    {
+      "id": "rda_10_4:B0060000000a",
+      "kind": "ingredient",
+      "name": "고구마",
+      "catalogueName": "고구마, 생것",
+      "assay": "Sweet potato",
+      "basis": "mg/100g",
+      "purine": 17
+    }
+  ]
+}

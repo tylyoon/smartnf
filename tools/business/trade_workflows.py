@@ -90,6 +90,7 @@ def dashboard(db, member, org, role):
         '담당자': rows(db, 'SELECT * FROM staff WHERE org=?', (org,)) if role == 'ADMIN' else [],
         '업체 참여 요청': rows(db, 'SELECT * FROM org_join WHERE org=? ORDER BY created DESC', (org,)) if role == 'ADMIN' else [],
         '업체 정보': rows(db, 'SELECT * FROM org_profile WHERE org=?', (org,)),
+        '예약 취소 대기': rows(db, "SELECT ord,reason,created FROM cancel_queue WHERE org=? AND state='PENDING' ORDER BY created DESC", (org,)),
         '정산 명세': rows(db, 'SELECT s.* FROM settlement_statement s JOIN orders o ON o.id=s.ord WHERE o.buyer=? OR o.seller=? ORDER BY s.created DESC', (org, org)),
         '지급 요청': rows(db, 'SELECT p.id,p.statement,p.seller,p.amount,p.state,p.seller_ref,p.external_ref,p.created,p.updated FROM payout p JOIN settlement_statement s ON s.id=p.statement JOIN orders o ON o.id=s.ord WHERE o.buyer=? OR o.seller=?', (org, org)),
         '배송 관리': rows(db, 'SELECT d.* FROM delivery d JOIN shipment s ON s.id=d.shipment JOIN orders o ON o.id=s.ord WHERE o.buyer=? OR o.seller=?', (org, org)),

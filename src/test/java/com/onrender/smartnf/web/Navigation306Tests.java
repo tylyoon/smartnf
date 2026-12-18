@@ -1,6 +1,7 @@
 package com.onrender.smartnf.web;
 
 import java.nio.file.*;
+import com.onrender.smartnf.nutrition.NutritionCatalogVersions;
 import java.util.*;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
@@ -19,12 +20,13 @@ import org.thymeleaf.web.servlet.JakartaServletWebApplication;
 
 class Navigation306Tests {
     static Authentication auth(String role) {return new UsernamePasswordAuthenticationToken("fixture",null,List.of(new SimpleGrantedAuthority("ROLE_"+role)));}
+    @org.junit.jupiter.api.io.TempDir Path catalogDirectory;
     final SmartNavigation navigation=new SmartNavigation();
     SmartAdminController controller(){return new SmartAdminController(navigation,new JdbcTemplate(){
         @Override public <T>T queryForObject(String sql,Class<T> type){return type.cast(3L);}
     });}
     @Test void referenceDataRequiresSiteAdminEvenWhenCalledWithoutSecurityFilter() {
-        var admin=new SmartAdminController(navigation,new JdbcTemplate(){@Override public <T>T queryForObject(String sql,Class<T> type){throw new AssertionError("Read-only static preview must not query DB");}});
+        var admin=new SmartAdminController(navigation,new JdbcTemplate(){@Override public <T>T queryForObject(String sql,Class<T> type){throw new AssertionError("Packaged reference resources must not query DB");}});
         for(Authentication user:Arrays.asList(null,auth("USER"),auth("ORG_ADMIN")))
             assertEquals(403,assertThrows(ResponseStatusException.class,()->admin.referenceData(user,new MockHttpServletResponse(),new ExtendedModelMap())).getStatusCode().value());
         var response=new MockHttpServletResponse();var model=new ExtendedModelMap();
@@ -52,25 +54,41 @@ class Navigation306Tests {
         }
         assertTrue(navigation.allowed(auth("USER")).stream().noneMatch(p->p.id().equals("admin-reference-data")));
     }
+    @Test void navigationUsesACommonOrderRouteAndPersonalSequence() {
+        var user=auth("USER");
+        var allowed=navigation.allowed(user);
+        assertEquals("/mypage/health/edit",navigation.current("/health/info",allowed).href());
+        assertEquals("health-edit",navigation.current("/mypage/health/edit",allowed).id());
+        assertEquals("health-management",navigation.current("/preview/health/info",allowed).id());
+        assertEquals("/mypage/health/manage",navigation.current("/preview/health/info#guide",allowed).href());
+        assertEquals("MY",navigation.current("/mypage/health/manage#guide",allowed).group());
+        assertEquals("발주 관리",navigation.current("/preview/business/orders",allowed).label());
+        assertEquals("재고·입출고 관리",navigation.current("/preview/business/purchase",allowed).label());
+        assertEquals(List.of("health-edit","recommend","recipes","simulator","plans","meals","shopping","feedback"),
+                navigation.personalFlow().stream().map(SmartNavigation.Page::id).toList());
+    }
     @Test void oldDataBookmarkRedirectsAndExistingShopRouteIsRetained() {
         var preview=new PreviewController();assertEquals("redirect:/admin/health/reference-data",preview.screen("business","data"));
         assertEquals("preview/business/shop",preview.screen("business","shop"));
         assertThrows(ResponseStatusException.class,()->preview.screen("business","unknown"));
     }
-    @Test void actualTemplatesRenderMenusAndReadonlyAdminDestination() throws Exception {
+    @Test void actualTemplatesRenderMenusAndPackagedReferenceSources() throws Exception {
         var output=Path.of(System.getProperty("smartnf.verify306.dir","build/verification306"));Files.createDirectories(output);
         var resolver=new FileTemplateResolver();resolver.setPrefix("src/main/resources/templates/");resolver.setSuffix(".html");resolver.setTemplateMode("HTML");resolver.setCharacterEncoding("UTF-8");resolver.setCacheable(false);
         var engine=new SpringTemplateEngine();engine.setTemplateResolver(resolver);
         var servlet=new MockServletContext();var request=new MockHttpServletRequest(servlet,"GET","/admin/health/reference-data");request.setServletPath("/admin/health/reference-data");
         var context=new WebContext(JakartaServletWebApplication.buildApplication(servlet).buildExchange(request,new MockHttpServletResponse()),Locale.KOREAN);
         context.setVariable("_csrf",new DefaultCsrfToken("X-CSRF-TOKEN","_csrf","fixture-token"));context.setVariable("smartnfAccountKey","member:12");context.setVariable("smartnfDisplayName","테스트 관리자");context.setVariable("smartIsSiteAdmin",true);
-        var model=new ExtendedModelMap();controller().referenceData(auth("ADMIN"),new MockHttpServletResponse(),model);model.forEach(context::setVariable);
+        var model=new ExtendedModelMap();
+        var dataController=new SmartAdminController(navigation,new JdbcTemplate(),new NutritionCatalogVersions(catalogDirectory.toString()));
+        dataController.referenceData(auth("ADMIN"),new MockHttpServletResponse(),model);model.forEach(context::setVariable);
         String reference=engine.process("admin/health-reference-data",context);
-        assertTrue(reference.contains("기준 데이터 관리"));assertTrue(reference.contains("읽기 전용 관리 화면 시안"));assertTrue(reference.contains("가상 예시"));
+        assertTrue(reference.contains("기준 데이터 관리"));assertTrue(reference.contains("현재 기준 자료"));assertTrue(reference.contains("selection-guide-20261027.3"));
+        assertTrue(reference.contains("등록 및 검증"));assertTrue(reference.contains("fixture-token"));
         assertFalse(reference.contains("business-alerts.js"));assertFalse(reference.contains("business-events.js"));assertFalse(reference.contains("id=\"alert-org\""));
         Files.writeString(output.resolve("reference-data.html"),reference);
         for(String page:List.of("business","business/shop","business/orders","business/partners","business/purchase","business/documents","business/operations","business/jobs","business/integrations","business/payment")) {
-            String html=engine.process("preview/"+page,context);assertTrue(html.contains("식자재 상품·견적"),page);
+            String html=engine.process("preview/"+page,context);assertTrue(html.contains("href=\"/preview/business/shop\""),page);
             assertFalse(html.contains("href=\"/preview/business/data\""),page);assertFalse(html.contains("헬스케어 데이터 운영"),page);assertFalse(html.contains("식자재 탐색"),page);
             Files.writeString(output.resolve(page.replace('/','_')+".html"),html);
         }

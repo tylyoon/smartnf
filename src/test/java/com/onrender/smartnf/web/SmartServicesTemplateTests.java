@@ -34,12 +34,15 @@ class SmartServicesTemplateTests {
   var sc=new MockServletContext();var request=new MockHttpServletRequest(sc,"GET","/mypage");request.setServletPath("/mypage");
   var app=JakartaServletWebApplication.buildApplication(sc);var context=new WebContext(app.buildExchange(request,new MockHttpServletResponse()),Locale.KOREAN);
   context.setVariable("_csrf",new DefaultCsrfToken("X-CSRF-TOKEN","_csrf","synthetic-token"));context.setVariable("smartnfAccountKey","member:12");context.setVariable("smartnfDisplayName","테스트 회원");
-  var nav=new SmartNavigation();context.setVariable("smartMyPageLinks",nav.myPage());context.setVariable("smartIsSiteAdmin",false);
+  var nav=new SmartNavigation();context.setVariable("smartMyPageLinks",nav.myPage());context.setVariable("smartPersonalFlow",nav.personalFlow());context.setVariable("smartIsSiteAdmin",false);
   var snapshot=new MyRecipeService.Snapshot("두부 반찬",1,10,List.of("두부 100g"),List.of("익힌다"));
   context.setVariable("recipes",List.of(new MyRecipeService.Saved(8,snapshot)));context.setVariable("approvedPhotos",Map.of());
   for(String template:List.of("health/personal-mypage","health/my-recipes")){
-   var html=engine.process(template,context);assertTrue(html.contains("개인 서비스 메뉴"));assertTrue(html.contains("data-smart-page=\"recipes\""));assertFalse(html.contains(">통합 관리자</a>"));
+   var html=engine.process(template,context);
+   assertTrue(html.contains("aria-label=\"MyPage 메뉴\""),template);
+   assertFalse(html.contains(">통합 관리자</a>"),template);
    if(template.endsWith("my-recipes"))assertTrue(html.contains("data-recipe-transfer=\"8\""));
+   else assertTrue(html.contains("id=\"personal-mypage-root\""));
    Files.writeString(output.resolve(template.replace('/','_')+".html"),html);
   }
   String simulator=engine.process("preview/recipes/simulator",context);assertTrue(simulator.contains("type=\"module\" src=\"/js/meal-studio.js?"));
@@ -48,7 +51,9 @@ class SmartServicesTemplateTests {
   var admin=new SmartAdminController(nav,jdbc);context.setVariable("smartIsSiteAdmin",true);
   for(String path:List.of("/admin","/admin/health","/admin/recipes","/admin/business")){
    var model=new ExtendedModelMap();admin.page(SmartServicesTests.auth("ADMIN"),new MockHttpServletRequest("GET",path),new MockHttpServletResponse(),model);model.forEach(context::setVariable);
-   var html=engine.process("admin/hub",context);assertTrue(html.contains("사진 검토 후보"));assertTrue(html.contains(">통합 관리자</a>"));assertFalse(html.contains("th:each="));
+   var html=engine.process("admin/hub",context);assertTrue(html.contains(switch(path){
+    case "/admin/health"->"건강정보 저장 회원";case "/admin/recipes"->"검토할 사진";
+    case "/admin/business"->"내부 결재 대기";default->"등록 회원";}));assertTrue(html.contains(">통합 관리자</a>"));assertFalse(html.contains("th:each="));
    Files.writeString(output.resolve(path.substring(1).replace('/','_')+".html"),html);
   }
   var json=JsonMapper.builder().build();var configured=new SmartAssistantClient("synthetic-never-used","gemini-test",r->{throw new AssertionError("No network");});

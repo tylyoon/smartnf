@@ -12,6 +12,8 @@ def decode(response):
     grounded=bool(sources and meta.get('groundingSupports') and meta.get('webSearchQueries'))
     return {'status':'GROUNDED' if grounded else 'UNVERIFIED','text':text[:15000],'sources':sources[:20],'searchQueries':meta.get('webSearchQueries',[]),'searchEntryPoint':str(meta.get('searchEntryPoint',{}).get('renderedContent',''))[:100000],'checkedAt':dt.datetime.now(KST).isoformat(),'message':'검색된 범위의 가격 안내입니다. 전체 최저가·실시간 재고·배송비 포함 결제가를 보장하지 않습니다. 정기 가격 DB에는 자동 적용하지 않습니다.'}
 def search(query,send=None):
+    if config('SMARTNF_GEMINI_FREE_VERIFIED','false').lower()=='true':
+        return {'status':'DISABLED','message':'현재 무료 모델은 Google 검색 Grounding을 지원하지 않습니다.'}
     if config('SMARTNF_GROUNDING_ENABLED','false').lower()!='true':return {'status':'DISABLED','message':'Google Search Grounding은 아직 꺼져 있습니다. 별도 검색 비용이 발생할 수 있어 명시적으로 켠 뒤 사용할 수 있습니다.'}
     if not query.strip() or len(query)>100 or any(ord(c)<32 for c in query):return {'status':'INVALID','message':'검색할 식재료·규격을 확인하세요.'}
     key=config('GEMINI_API_KEY');model=config('GEMINI_GROUNDING_MODEL',config('GEMINI_PRICE_MODEL',config('GEMINI_RECIPE_MODEL','gemini-3.5-flash-lite')))

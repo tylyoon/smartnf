@@ -1,0 +1,9 @@
+<section th:fragment="reader(mode)" id="saved-foods-reader" th:attr="data-mode=${mode}" aria-labelledby="saved-foods-title">
+    <h2 id="saved-foods-title">나의 선택 식품</h2>
+    <label>저장 날짜 <input type="date" min="1900-01-01" max="2100-12-31" data-saved-date></label>
+    <div data-saved-types aria-label="저장 분류"></div>
+    <p data-saved-status role="status"></p>
+    <ul data-saved-items></ul>
+    <div data-saved-detail hidden></div>
+    <a href="/mypage/plans">MyPage에서 저장 기록 관리</a>
+</section>

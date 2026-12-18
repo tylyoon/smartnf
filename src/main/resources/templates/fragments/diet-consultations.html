@@ -1,0 +1,9 @@
+<section th:fragment="picker" data-consultations>
+    <h3>오늘의 상담</h3>
+    <form>
+        <label>상담 날짜 <input type="date" required></label>
+        <button type="submit">오늘의 상담 불러오기</button>
+    </form>
+    <p data-consultation-status role="status"></p>
+    <div data-consultation-list></div>
+</section>

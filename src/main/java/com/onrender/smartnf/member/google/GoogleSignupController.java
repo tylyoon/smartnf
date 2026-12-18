@@ -14,7 +14,7 @@ import org.springframework.web.bind.annotation.*;
 public class GoogleSignupController {
     private final GoogleSettings settings;private final GoogleMemberService members;
     public GoogleSignupController(GoogleSettings settings,GoogleMemberService members){this.settings=settings;this.members=members;}
-    @InitBinder("googleSignupForm") void bind(WebDataBinder binder){binder.setAllowedFields("displayName","termsAccepted","privacyAccepted","documentVersion");}
+    @InitBinder("googleSignupForm") void bind(WebDataBinder binder){binder.setAllowedFields("displayName","termsAccepted","privacyAccepted","aiAccepted","documentVersion");}
     private PendingGoogle pending(HttpServletRequest request){
         var session=request.getSession(false);Object value=session==null?null:session.getAttribute(PendingGoogle.KEY);
         if(value instanceof PendingGoogle pending&&pending.valid())return pending;

@@ -29,7 +29,13 @@ before(async()=>{
    res.setHeader('content-type','text/javascript');res.end('/* Existing component intentionally isolated in integration test. */');return;
   }
   if(!fs.existsSync(file)){res.writeHead(404).end();return;}
-  res.setHeader('content-type',file.endsWith('.js')?'text/javascript':file.endsWith('.css')?'text/css':file.endsWith('.json')?'application/json':file.endsWith('.html')?'text/html':'application/octet-stream');res.end(fs.readFileSync(file));
+  if(file.endsWith('.html')){
+   res.setHeader('content-type','text/html');
+   // The fixture renderer lacks the Spring Security dialect. These cases are signed in.
+   res.end(fs.readFileSync(file,'utf8').replace(/<a[^>]+sec:authorize="isAnonymous\(\)"[^>]*>[^<]*<\/a>/g,''));
+   return;
+  }
+  res.setHeader('content-type',file.endsWith('.js')?'text/javascript':file.endsWith('.css')?'text/css':file.endsWith('.json')?'application/json':'application/octet-stream');res.end(fs.readFileSync(file));
  });
  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));origin='http://127.0.0.1:'+server.address().port;
  browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||'/usr/bin/chromium',headless:true,args:['--no-sandbox','--disable-dev-shm-usage']});
@@ -39,16 +45,17 @@ async function boot(route='/mypage',options={}){
  const context=await browser.newContext({viewport:options.mobile?{width:390,height:844}:{width:1280,height:900}});const page=await context.newPage();const errors=[];
  page.on('pageerror',error=>errors.push(error.message));
  if(options.admin)await context.addCookies([{name:'fixtureAdmin',value:'1',url:origin}]);
- await page.goto(origin+route);await page.waitForSelector('.smart-chat-message');
+ await page.goto(origin+route);await page.waitForSelector('.smart-chat-toggle');
  return {context,page,errors};
 }
 async function send(page,message){await page.locator('.smart-chat-toggle').click();await page.locator('#smart-chat-message').fill(message);await page.getByRole('button',{name:'보내기',exact:true}).click();}
-test('common actual MyPage menu links to MyRecipe and preserves all nine entries',async()=>{
+test('common actual MyPage menu links to MyRecipe and includes ten entries',async()=>{
  const {context,page,errors}=await boot();
- assert.equal(await page.locator('[data-smart-page]').count(),9);
- assert.equal(await page.locator('[data-smart-page="dashboard"]').getAttribute('aria-current'),'page');
- await page.locator('[data-smart-page="recipes"]').click();await page.waitForURL('**/mypage/recipes');
- assert.equal(await page.locator('[data-smart-page="recipes"]').getAttribute('aria-current'),'page');assert.deepEqual(errors,[]);await context.close();
+ assert.equal(await page.locator('.smart-personal-nav [data-smart-page]').count(),10);
+ assert.equal(await page.locator('.personal-journey [data-journey-step]').count(),8);
+ assert.equal(await page.locator('.smart-personal-nav [data-smart-page="dashboard"]').getAttribute('aria-current'),'page');
+ await page.locator('.smart-personal-nav [data-smart-page="recipes"]').click();await page.waitForURL('**/mypage/recipes');
+ assert.equal(await page.locator('.smart-personal-nav [data-smart-page="recipes"]').getAttribute('aria-current'),'page');assert.deepEqual(errors,[]);await context.close();
 });
 test('explicit chat navigation reaches actual MyRecipe and explains the destination',async()=>{
  const {context,page,errors}=await boot();await send(page,'내 레시피 열어줘');await page.waitForURL('**/mypage/recipes');
@@ -75,19 +82,21 @@ test('declining a navigation confirmation retains changed input',async()=>{
  assert.equal(dialogs,0);assert.equal(new URL(page.url()).pathname,'/mypage');assert.equal(await page.locator('#edited').inputValue(),'아직 저장하지 않은 입력');await context.close();
 });
 test('same-page hash tab navigation reloads into the selected tab',async()=>{
- const {context,page}=await boot();await page.locator('[data-smart-page="meals"]').click();await page.waitForURL('**/mypage#meals');
- await page.waitForSelector('[data-smart-page="meals"][aria-current="page"]');assert.equal(new URL(page.url()).hash,'#meals');await context.close();
+ const {context,page}=await boot();await page.locator('.smart-personal-nav [data-smart-page="meals"]').click();await page.waitForURL('**/mypage#meals');
+ await page.waitForSelector('.smart-personal-nav [data-smart-page="meals"][aria-current="page"]');assert.equal(new URL(page.url()).hash,'#meals');await context.close();
 });
 test('MyRecipe transfer stages only the saved recipe and keeps the existing basket',async()=>{
  const {context,page,errors}=await boot('/mypage/recipes');
  await page.evaluate(()=>sessionStorage.setItem('sentinel-basket','keep'));
+ await page.locator('[data-recipe-number="8"] > summary').click();
  await page.locator('[data-recipe-transfer="8"]').click();await page.waitForURL('**/preview/recipes/simulator?transfer=*');
  const state=await page.evaluate(()=>({sentinel:sessionStorage.getItem('sentinel-basket'),transfers:Object.keys(sessionStorage).filter(k=>k.startsWith('smartnf.studio-transfer.v1:')).map(k=>JSON.parse(sessionStorage.getItem(k)))}));
  assert.equal(state.sentinel,'keep');assert.equal(state.transfers.length,1);assert.equal(state.transfers[0].source,'myrecipe');assert.equal(state.transfers[0].recipes[0].name,'두부 반찬');assert.deepEqual(errors,[]);await context.close();
 });
 test('admin catalogue exposes existing photo review and mobile panel stays in viewport',async()=>{
  const {context,page,errors}=await boot('/admin/recipes',{admin:true,mobile:true});
- assert.equal(await page.getByRole('link',{name:'화면 열기'}).count(),5);assert.equal(await page.locator('a[href="/admin/recipe-photos"]').count(),1);
+ assert.equal(await page.getByRole('link',{name:'화면 열기'}).count(),5);assert.equal(await page.locator('.smart-admin-grid a[href="/admin/recipe-photos"]').count(),1);
+ assert.equal(await page.getByRole('link',{name:'대기 사진 검토'}).getAttribute('href'),'/admin/recipe-photos');
  await page.locator('.smart-chat-toggle').click();const box=await page.locator('.smart-chat-panel').boundingBox();assert(box.x>=0&&box.x+box.width<=391);
  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);assert.deepEqual(errors,[]);await context.close();
 });

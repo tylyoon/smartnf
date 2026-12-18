@@ -19,6 +19,9 @@ public class SignupForm {
     private boolean termsAccepted;
     @AssertTrue(message="개발용 개인정보 처리 안내 동의가 필요합니다.")
     private boolean privacyAccepted;
+    private boolean aiAccepted;
+    public boolean isAiAccepted(){return aiAccepted;}
+    public void setAiAccepted(boolean value){aiAccepted=value;}
     private String documentVersion = "";
     public String getEmail(){return email;} public void setEmail(String v){email=v;}
     public String getDisplayName(){return displayName;} public void setDisplayName(String v){displayName=v;}

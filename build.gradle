@@ -50,3 +50,40 @@ tasks.named('test') {
 
 // Keep Korean source text independent of the Windows compiler locale.
 tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+
+tasks.named('processResources') {
+	from('tutorial/player') {
+		include 'index.html', 'player.css', 'player.js', 'chapters.js', 'smartnf-logo.png'
+		into 'static/tutorial'
+	}
+	from('tutorial/slides/01.png') {
+		rename { 'poster.png' }
+		into 'static/tutorial'
+	}
+	from(['tutorial/final/smartnf.mp4', 'tutorial/subtitles/ko.vtt']) {
+		into 'static/tutorial/media'
+	}
+}
+
+// SmartNF Tutorial resource selection v2
+def smartnfV2ResourceRoot = layout.projectDirectory.dir('src/main/resources').asFile
+def smartnfV2Trace = providers.gradleProperty('smartnfTutorialTrace').isPresent()
+tasks.named('processResources').configure { copyTask ->
+    copyTask.eachFile { entry ->
+        String destination = entry.path
+        if (destination.startsWith('static/tutorial/')) {
+            File primary = new File(smartnfV2ResourceRoot, destination)
+            if (smartnfV2Trace && destination == 'static/tutorial/index.html') {
+                System.out.println('[Tutorial source] ' + entry.file.absolutePath)
+            }
+            if (primary.isFile()) {
+                if (entry.file.canonicalFile != primary.canonicalFile) {
+                    entry.exclude()
+                } else {
+                    entry.duplicatesStrategy = org.gradle.api.file.DuplicatesStrategy.EXCLUDE
+                }
+            }
+        }
+    }
+}
+// End SmartNF Tutorial resource selection v2

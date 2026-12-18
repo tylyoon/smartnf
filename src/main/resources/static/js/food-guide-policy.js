@@ -15,6 +15,10 @@
   const general=!base.allowed,conditions=general?['bp']:[...base.conditions];
   return {...base,allowed:true,code:general?'general_browse':base.code,conditions,general,warnings:general?['일반 정보 둘러보기입니다. 개인 질환·목표에 맞는 추천으로 확인한 결과가 아닙니다.']:[...new Set(warnings)]};
  }
- const kind=food=>food.scope==='ingredient_linked_recipe_not_therapeutic'?'recipe':food.kind==='dish'?'dish':'ingredient';
+ function kind(food){
+  if(food.scope==='ingredient_linked_recipe_not_therapeutic')return 'recipe';
+  const kind=window.SmartNFFoodIdentity?.kind(food);
+  return kind&&kind!=='review'?kind:food.kind==='dish'?'dish':'ingredient';
+ }
  window.SmartNFFoodGuidePolicy={resolve,kind,purposes,holdPurposes};
 })();

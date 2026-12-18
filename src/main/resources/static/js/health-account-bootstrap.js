@@ -4,7 +4,6 @@
  const root=document.querySelector('#health-db-bootstrap');if(!root)return;
  const stamp=Date.now();
  try{
-  if(!root.dataset.profileId)window.SmartNFUnstoredHealthDraft=sessionStorage.getItem('smartnf.health-profile.v1');
   sessionStorage.removeItem('smartnf.health-profile.v1');sessionStorage.removeItem('smartnf.food-guide-context.v1');
   if(root.dataset.profileId){
    const fields=new Map();for(const input of root.querySelectorAll('[data-db-field]')){const key=input.name;if(!fields.has(key))fields.set(key,{name:key,kind:input.dataset.kind,values:[]});fields.get(key).values.push(input.value);}

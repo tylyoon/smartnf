@@ -74,9 +74,11 @@ try {
     await buyer.goto(base+'/preview/business/documents');
     await buyer.locator('#upload').setInputFiles({name:'test.txt',mimeType:'text/plain',buffer:Buffer.from('테스트 농장 양송이 1kg 2포장 18000원')});
     await buyer.click('#submit');
+    await buyer.locator('#lines details summary').first().click();
     await buyer.locator('#lines input[data-key=supplier]').waitFor();
     for(const [key,value] of Object.entries({supplier:'테스트 농장',item:'양송이 1kg',sku,qty:'2',unitPrice:'9000',tax:'0',total:'18000',line:'1'}))
         await buyer.locator('#lines input[data-key='+key+']').fill(value);
+    await buyer.locator('.document-advanced:has(#save) summary').click();
     await buyer.click('#save');
     await buyer.waitForFunction(()=>document.querySelector('#message').textContent.includes('v2'));
     await buyer.click('#approve');

@@ -1,7 +1,6 @@
 package com.onrender.smartnf.web;
 
-import java.io.IOException;
-import java.nio.charset.StandardCharsets;
+import com.onrender.smartnf.health.MealCatalog;
 import java.text.Normalizer;
 import java.util.*;
 
@@ -14,13 +13,12 @@ public final class IngredientMatchCatalog {
             "장류, 양념류", "김치류", "젓갈류", "장아찌·절임류", "조리가공식품류", "수·조·어·육류",
             "곡류, 서류 제품", "채소, 해조류", "두류, 견과 및 종실류");
     private final List<Food> foods;
-    IngredientMatchCatalog() throws IOException {
-        try (var stream = IngredientMatchCatalog.class.getResourceAsStream("/static/js/data/food-nutrition/meal-references.tsv")) {
-            if (stream == null) throw new IOException("Nutrition catalog missing");
-            foods = new String(stream.readAllBytes(), StandardCharsets.UTF_8).lines().map(line -> line.split("\t", -1))
-                    .filter(row -> row.length >= 6 && row[4].matches("100g(?: .*)?") && INGREDIENT_GROUPS.contains(row[5]))
-                    .map(row -> new Food(row[0], row[1])).toList();
-        }
+    IngredientMatchCatalog() { this(MealCatalog.bundled().values()); }
+
+    IngredientMatchCatalog(Collection<MealCatalog.Food> references) {
+        foods = references.stream()
+                .filter(food -> food.basis().startsWith("100g") && INGREDIENT_GROUPS.contains(food.group()))
+                .map(food -> new Food(food.id(), food.name())).toList();
     }
     static String key(String text) {
         return Normalizer.normalize(text, Normalizer.Form.NFKC).toLowerCase(Locale.ROOT).replaceAll("[^\\p{L}\\p{N}]", "");

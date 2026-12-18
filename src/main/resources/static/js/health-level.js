@@ -1,6 +1,7 @@
 'use strict';
 (() => {
- const form=document.querySelector('#health-state-form');if(!form)return;
+ const input=window.SmartNFHealthInput;if(!input)return;
+ const form=document.querySelector('#health-state-form');
  const root='https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=';
  const sources={bmi:root+'6774',bp:'https://www.amc.seoul.kr/health/personal/checkInformation.do?checkno=44',glucose:root+'5305',lipid:root+'6715',lab:root+'5531',lowbp:root+'5259',lowglucose:root+'6900'};
  const make=(tag,cls,text)=>{const el=document.createElement(tag);if(cls)el.className=cls;if(text!==undefined)el.textContent=text;return el;};
@@ -39,7 +40,7 @@
  }
  function card(title,source,date){const el=make('article','sl-card');el.append(make('h3','',title),make('p','sl-date',date));const a=make('a','sl-source','기준·출처 확인 ↗');a.href=sources[source];a.target='_blank';a.rel='noopener noreferrer';el.append(a);return el;}
  function add(card,row){card.insertBefore(row,card.lastChild);}
- let view='demo';
+ let view=input.account?'input':'demo';
  const example={age:'45',height:'170',weight:'69',sex:'남성',referenceContext:'일반 성인 참고',sys:'118',dia:'76',glucose:'94',hba1c:'5.4',postGlucose:'126',postType:'일반 식사 후',postHours:'2',totalChol:'195',ldl:'120',hdl:'48',tg:'132',measured:'2026-10-22',labMeasured:'2026-10-22',fasting:'8시간 이상 공복 확인',glucoseMethod:'검사실 혈장',bpContext:'진료실',labSource:'가상 검진기관',ast:'24',alt:'21',ggt:'28',creatinine:'0.9',egfr:'95',hemoglobin:'14.2'};
  function renderOverview(d,demo){
   const host=document.querySelector('#sl-overview');if(!host)return;
@@ -47,11 +48,14 @@
   else{host.replaceChildren();host.append(make('h3','','종합평가'),make('p','','비교 차트 파일을 불러오지 못했습니다. 새로고침 후 다시 확인하세요.'));}
  }
  function render(){
-  const d=view==='demo'?new FormData():new FormData(form);if(view==='demo')Object.entries(example).forEach(([key,value])=>d.set(key,value));
-  const age=num(d,'age'),sex=d.get('sex')||'성별 미선택',demo=view==='demo'||form.dataset.example==='true';
+  const d=view==='demo'?new FormData():input.read();if(view==='demo')Object.entries(example).forEach(([key,value])=>d.set(key,value));
+  const age=num(d,'age'),sex=d.get('sex')||'성별 미선택',demo=view==='demo'||input.isExample();
   document.querySelector('#sl-demo').setAttribute('aria-pressed',String(view==='demo'));document.querySelector('#sl-input').setAttribute('aria-pressed',String(view==='input'));
   document.querySelector('#sl-context').textContent=(demo?'가상 예시 · ':'현재 입력 · ')+(age?age+'세':'연령 미입력')+' · '+sex+' · '+(d.get('referenceContext')||'기준 미확인')+' / 출처: '+(d.get('labSource')||'미입력');
-  const grid=document.querySelector('#sl-grid');grid.replaceChildren();
+  if(input.account&&!demo)document.querySelector('#sl-context').textContent=input.account.dataset.profileId
+    ? 'MyPage 저장 정보 · '+document.querySelector('#sl-context').textContent.replace('현재 입력 · ','')
+    : '저장한 건강정보가 없습니다. MyPage에서 입력할 수 있습니다.';
+ const grid=document.querySelector('#sl-grid');grid.replaceChildren();
   const body=card('BMI 지수','bmi','측정일: '+(d.get('measured')||'미입력'));
   const h=num(d,'height'),w=num(d,'weight'),bmi=h>0&&w>0?w/(h/100)**2:null;
   let b=gate(d,['height','weight']);
@@ -89,8 +93,8 @@
   renderOverview(d,demo);
  }
  function addExtra(card,row){card.append(row);}
- const showInput=()=>{view='input';render();};form.addEventListener('input',showInput);form.addEventListener('change',showInput);form.addEventListener('submit',showInput);
- document.querySelector('[data-hi-sample]').addEventListener('click',showInput);
+ const showInput=()=>{view='input';render();};form?.addEventListener('input',showInput);form?.addEventListener('change',showInput);form?.addEventListener('submit',showInput);
+ document.querySelector('[data-hi-sample]')?.addEventListener('click',showInput);
  document.querySelector('#sl-demo').addEventListener('click',()=>{view='demo';render();});
  document.querySelector('#sl-input').addEventListener('click',showInput);
  const box=document.querySelector('#sl-sources');Object.entries({bmi:'BMI: 국가건강정보포털 / 대한비만학회 2022 참고',bp:'혈압: 서울아산병원 / 대한고혈압학회 2018 참고',glucose:'혈당: 국가건강정보포털 당뇨병',lipid:'혈중 지질: 국가건강정보포털 이상지질혈증',lab:'추가 검사: 국가건강정보포털 임상 화학 검사',lowbp:'낮은 혈압: 국가건강정보포털 저혈압',lowglucose:'낮은 혈당: 국가건강정보포털 저혈당'}).forEach(([key,title])=>{const a=make('a','sl-source',title+' ↗');a.href=sources[key];a.target='_blank';a.rel='noopener noreferrer';box.append(a);});

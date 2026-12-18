@@ -7,19 +7,39 @@
     const calories = document.querySelector("#recipe-calories");
     const submit = document.querySelector("#recipe-submit");
     const rerollStatus=document.getElementById("recipe-reroll-status");const rerollButton=document.getElementById("recipe-reroll");let requestedReroll=false;
-    rerollButton.addEventListener("click",()=>{if(saving||pendingSave||pending||!entries.length)return;requestedReroll=true;form.requestSubmit();requestedReroll=false;});
+    rerollButton.addEventListener("click",()=>{if(saving||pendingSave||pending||!entries.length||entries.some(entry=>entry.source))return;requestedReroll=true;form.requestSubmit();requestedReroll=false;});
     const feedback = document.querySelector("#recipe-feedback");
     const consent = document.querySelector("#recipe-ai-consent");
-    const consentText = document.querySelector("#recipe-consent-text");
+    const accountStatus = document.getElementById("recipe-ai-account-status");
+    const accountNotice = document.getElementById("recipe-ai-account-notice");
+    const sensitiveConsent = document.getElementById("recipe-sensitive-consent");
+    let aiAgreed = false;
+    const needsExtraConsent = () => ["consultation","conditions"].includes(selectedMode()) ||
+        Boolean(dietProfileField.value && !dietProfileField.disabled) ||
+        Boolean(window.SmartNFDietGenerationRef) || Boolean(window.SmartNFRecipeSelection?.requiresSensitiveConsent()) ||
+        Boolean(document.getElementById("smartnf-use-food-conditions")?.checked);
+    function refreshSensitiveConsent() {
+        sensitiveConsent.hidden = !aiAgreed || !needsExtraConsent();
+    }
+    async function loadConsent() {
+        if(!accountStatus)return false;
+        aiAgreed=false;
+        try{
+            const response=await fetch("/api/me/ai-consent",{cache:"no-store",headers:{Accept:"application/json"}});
+            if(response.redirected||!response.ok)throw new Error();
+            aiAgreed=(await response.json()).agreed===true;
+            accountStatus.textContent = aiAgreed ? "" : "AI 추천을 이용하려면 계정에서 동의해 주세요.";
+        }catch{accountStatus.textContent="AI 이용 동의 상태를 확인할 수 없습니다.";}
+        accountNotice.hidden = aiAgreed;
+        refreshSensitiveConsent();
+        if(!aiAgreed)try{sessionStorage.removeItem("smartnf.nutrition-auto-consent.v2:"+account);}catch{}
+        return aiAgreed;
+    }
     const results = document.querySelector("#recipe-results");
     const cards = document.querySelector("#recipe-cards");
     const template = document.querySelector("#recipe-card-template");
     const save = document.querySelector("#recipe-save");
     const actionFeedback = document.querySelector("#recipe-action-feedback");
-    const recipePhotos = [
-        { name: /^(?:돼지고기)?김치찌[개게]$/, file: "kimchi-jjigae.png" },
-        { name: /^(?:(?:노릇노릇한|노릇하게구운|바삭한|집에서굽는|돼지고기|돼지|팬에굽는|팬으로굽는|기본|통|대패))*삼겹살(?:팬)?(?:구이)?(?:\(팬구이\))?$/, file: "samgyeopsal-gui.png" }
-    ];
     const parameters = new URLSearchParams(location.search);
     const initialChoice = [...modes].find(choice => choice.value === parameters.get("mode"));
     if (initialChoice) initialChoice.checked = true;
@@ -43,10 +63,12 @@
     }
 
     function updateSave() {
+        rerollButton.hidden=entries.some(entry=>entry.source);
         const count=entries.filter(entry=>entry.selection.checked&&entry.valid).length;
+        window.dispatchEvent(new Event("smartnf-recipe-selection-changed"));
         save.disabled=saving||Boolean(pending)||(!pendingSave&&!count);
-        save.textContent=pendingSave?'등록 결과 다시 확인':`선택한 요리 등록 · ${count}개`;
-        for(const entry of entries){const selected=entry.selection.checked;const control=entry.part('recipe-compare');control.textContent=selected?'담기 선택됨 · 해제':'한 끼에 담기';control.setAttribute('aria-pressed',String(selected));entry.card.classList.toggle('recipe-chosen',selected);}
+        save.textContent=pendingSave?'등록 결과 다시 확인':`레시피 확정 · ${count}개`;
+        for(const entry of entries){const selected=entry.selection.checked;const control=entry.part('recipe-compare');control.textContent=selected?'선택됨 · 해제':'요리 선택';control.setAttribute('aria-pressed',String(selected));entry.card.classList.toggle('recipe-chosen',selected);}
     }
     async function stableKey(recipe){
         const bytes=new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(recipe)))).slice(0,16);
@@ -73,32 +95,31 @@
     const otherConditionInput = document.querySelector("#recipe-other-condition");
 
     function updateConditionFields() {
-        const isOther = selectedMode() === "conditions" && dietProfileField.value === "other";
+        const isOther = !dietProfileField.disabled && dietProfileField.value === "other";
         otherConditionField.hidden = !isOther;
         otherConditionInput.disabled = !isOther;
         otherConditionInput.required = isOther;
-        if (selectedMode() === "conditions") {
-            consentText.textContent = isOther
-                ? "입력한 질환명과 제외 조건으로 Gemini 추천을 요청하고, 음식·재료명으로 부족한 영양값을 자동 추정·저장하는 데 동의합니다."
-                : "식사 기준과 제외 조건으로 Gemini 추천을 요청하고, 음식·재료명으로 부족한 영양값을 자동 추정·저장하는 데 동의합니다.";
-        }
+
     }
 
-    let previousMode = null;
     function showMode() {
         const mode = selectedMode();
-        const fieldFor = key => key === "ingredients" ? ingredients : key === "food-name" ? foodName : null;
-        const previous = fieldFor(previousMode), next = fieldFor(mode);
-        if (previousMode !== mode && previous && next && !next.value.trim() && previous.value.trim().length <= next.maxLength) next.value = previous.value.trim();
-        previousMode = mode;
+        const legacy = mode === "goal" || mode === "conditions";
+        const extra = document.getElementById("recipe-extra-criteria-check");
+        const inputsWithExtra = !legacy && extra?.checked;
+        if (document.getElementById("recipe-extra-criteria")) document.getElementById("recipe-extra-criteria").hidden = legacy;
+        if (legacy) document.getElementById("recipe-criteria").open=true;
         for (const panel of form.querySelectorAll("[data-recipe-mode]")) {
-            const active = panel.dataset.recipeMode === mode;
+            const active = panel.dataset.recipeMode === mode || inputsWithExtra && ["goal","conditions"].includes(panel.dataset.recipeMode);
             panel.hidden = !active;
             for (const field of panel.querySelectorAll("input, select")) field.disabled = !active;
+            if(inputsWithExtra&&panel.dataset.recipeMode==="goal")calories.required=false;
+            if(inputsWithExtra&&panel.dataset.recipeMode==="conditions")dietProfileField.required=false;
+            if(legacy){calories.required=mode==="goal";dietProfileField.required=mode==="conditions";}
         }
-        const inputs = { ingredients: "재료 목록", "food-name": "음식명", goal: "열량 상한", conditions: "식사 기준과 재료 제외 조건" };
-        consentText.textContent = `${inputs[mode]} 정보로 Gemini 추천을 요청하고, 음식·재료명으로 부족한 영양값을 자동 추정·저장하는 데 동의합니다.`;
         updateConditionFields();
+        refreshSensitiveConsent();
+        window.SmartNFRecipeSelection?.mode(mode);
         consent.checked = false;
         clearResults();
     }
@@ -125,14 +146,15 @@
             if (status) status.hidden = true;
             credit.hidden = !credit.querySelector("a[href]");
         }, { once: true });
-        const key = name.normalize("NFKC").replace(/\s+/g, "").replace(/[.!。]+$/, "");
-        const local = recipePhotos.find(item => item.name.test(key));
+        const local = window.SmartNFRecipePhoto.bundledUrl(name);
         if (local) {
-            image.src = `/images/recipes/${local.file}`;
+            image.src = local;
             return;
         }
+        const timer=setTimeout(()=>show("승인된 참고 사진 확인 중"),250);
         try {
-            const response = await request("/api/recipes/commons-photo", { name, discover: true }, { signal });
+            const photoSignal=AbortSignal.any([signal,AbortSignal.timeout(8000)]);
+            const response = await request("/api/recipes/commons-photo", { name, discover: true }, { signal:photoSignal });
             if (signal.aborted) return;
             if (response.status === 204) { show(window.SmartNFPhotoStatus?.(response) || "승인된 참고 사진 없음"); return; }
             if (!response.ok || response.redirected) { show("참고 사진 조회 실패"); return; }
@@ -146,8 +168,8 @@
             license.textContent = photo.license;
             image.src = photo.image;
         } catch {
-            if (!signal.aborted) show("참고 사진 조회 실패");
-        }
+            if (!signal.aborted) show("참고 사진을 불러오지 못했습니다.");
+        } finally {clearTimeout(timer);}
     }
 
     save.addEventListener("click", async () => {
@@ -172,52 +194,50 @@
                     const baseRecipe=selected[index].baseRecipe||selected[index].recipe;
                     return {key:await stableKey({recipe,baseRecipe}),recipe,baseRecipe};
                 }));
-                pendingSave = { selected, items, recipes };
+                const sourced=selected.every(entry=>entry.source);
+                const confirmation=sourced?{combineShopping:false,items:items.map(({recipe},index)=>({
+                    recipe:{...selected[index].source,edited:recipe},
+                    shoppingIndices:[],
+                    nutritionIngredients:window.smartnfMealRegistration.nutrition?.(selected[index])
+                }))}:null;
+                pendingSave = { selected, items, confirmation };
             }
             const { items } = pendingSave;
-            const response = await request("/api/me/recipes/batch", { items }, { headers: { "X-SmartNF-Account": account } });
-            const failureMessages = {
-                400: "레시피 이름, 분량 또는 조리법 형식이 올바르지 않아 등록하지 못했습니다.",
-                401: "로그인한 뒤 다시 시도해 주세요.",
-                403: "로그인 상태 또는 권한을 확인하고 페이지를 다시 열어 주세요.",
-                404: "일괄 등록 기능을 서버에서 찾지 못했습니다. 최신 파일 적용과 서버 재시작을 확인해 주세요.",
-                405: "일괄 등록 기능이 서버에 적용되었는지 확인해 주세요.",
-                409: "로그인 계정이 바뀌었거나 이전 등록 요청과 충돌했습니다. 현재 계정의 MyRecipe를 확인해 주세요."
-            };
-            if (response.redirected || failureMessages[response.status]) {
-                // A later rejection does not establish what happened to an earlier request.
-                if (!pendingSave.uncertain) pendingSave = undefined;
-                actionFeedback.textContent = response.redirected
-                    ? "로그인이 필요합니다. 로그인한 뒤 MyRecipe를 확인해 주세요."
-                    : failureMessages[response.status];
-                return;
+            const workflow=window.SmartNFRecipeSelection;
+            const sourced=Boolean(pendingSave.confirmation);
+            let numbers;
+            if(sourced){
+                const receipt=await workflow.confirm(pendingSave.confirmation);
+                numbers=receipt.numbers;
+                if(!Array.isArray(receipt.shoppingLists))throw new Error("Missing shopping receipt");
+            }else{
+                const response=await request("/api/me/recipes/batch",{items});
+                if (response.redirected||!response.ok) throw new Error("Save failed");
+                ({numbers}=await response.json());
             }
-            if (!response.ok) throw new Error("Save failed");
-            const { numbers } = await response.json();
-            if (!Array.isArray(numbers) || numbers.length !== selected.length
-                    || !numbers.every(number => Number.isSafeInteger(number) && number > 0)) {
-                throw new Error("Missing numbers");
-            }
-            window.smartnfMealRegistration.commit(pendingSave.recipes);
+            if(!Array.isArray(numbers)||numbers.length!==selected.length||
+                !numbers.every(number=>Number.isSafeInteger(number)&&number>0))throw new Error("Missing numbers");
             pendingSave = undefined;
             selected.forEach(entry => {
                 entry.saved = true;
                 entry.selection.checked = false;
-                entry.selection.disabled = false;
-                entry.part("recipe-card-feedback").textContent = `‘${entry.recipe.name}’을(를) 한 끼 목록과 MyRecipe에 등록했습니다.`;
+                entry.selection.disabled = true;
+                entry.part("recipe-compare").disabled=true;
+                entry.part("recipe-card-feedback").textContent = `‘${entry.recipe.name}’ 확정 · MyRecipe 저장 완료`;
             });
-            actionFeedback.textContent = selected.length === 1
-                ? `‘${selected[0].recipe.name}’을(를) 한 끼 목록과 MyRecipe에 등록했습니다.`
-                : `선택한 레시피 ${selected.length}개를 한 끼 목록과 MyRecipe에 등록했습니다.`;
+            actionFeedback.textContent = "MyRecipe에 레시피를 저장했습니다.";
         } catch (error) {
-            if (pendingSave) {
+            if (pendingSave && !pendingSave.uncertain && [400,401,403,404,409,422].includes(error.status)) {
+                pendingSave=undefined;
+                actionFeedback.textContent=error.message;
+            } else if (pendingSave) {
                 pendingSave.uncertain = true;
-                actionFeedback.textContent = "서버 응답을 확인하지 못했습니다. ‘등록 결과 다시 확인’을 누르면 같은 요청으로 확인합니다.";
+                actionFeedback.textContent = "저장 결과를 확인하지 못했습니다. 같은 요청으로 다시 확인할 수 있습니다.";
             } else {
                 actionFeedback.textContent = error.message || "등록 요청을 만들지 못했습니다. 페이지를 다시 열어 주세요.";
             }
         } finally {
-            saving = false;rerollButton.disabled=Boolean(pendingSave)||!entries.length;
+            saving = false;rerollButton.disabled=Boolean(pendingSave)||!entries.length||entries.some(entry=>entry.source);
             form.inert = Boolean(pendingSave);
             cards.inert = Boolean(pendingSave);
             save.textContent = pendingSave ? "등록 결과 다시 확인" : "선택한 레시피 등록";
@@ -337,13 +357,26 @@
         } };
         entry.baseRecipe=JSON.parse(JSON.stringify(entry.recipe));
         part("recipe-generated-name").textContent = recipe.name;
-        part("recipe-generated-meta").textContent = `${recipe.servings}인분 · 약 ${recipe.minutes}분`;
+        const renderMeta=()=>{part("recipe-generated-meta").textContent =
+            (entry.provider ? entry.provider+" · " : "")+entry.recipe.servings+"인분 · "+
+            (recipe.minutes ? "약 "+recipe.minutes+"분" : "조리시간 미제공");};
+        entry.renderMeta=renderMeta;
+        renderMeta();
         selection.setAttribute("aria-label", `${recipe.name} 담기 선택 상태`);
         selection.addEventListener("change", updateSave);
         part("recipe-compare").addEventListener("click", () => {
-            if(!entry.valid||saving||pendingSave)return;
-            selection.checked=!selection.checked;updateSave();
-            part('recipe-card-feedback').textContent=selection.checked?'선택했습니다. 아래 ‘선택한 요리 등록’을 눌러 저장하세요.':'';
+            if(!entry.valid||entry.saved||saving||pendingSave)return;
+            const selecting = !selection.checked;
+            const feedback = part("recipe-card-feedback");
+            try {
+                if (!window.smartnfMealRegistration) throw Error("한 끼 목록을 불러오지 못했습니다.");
+                window.smartnfMealRegistration.setCartSelection(entry, selecting);
+                selection.checked = selecting;
+                updateSave();
+                feedback.textContent = selecting ? "한 끼 목록에 담았습니다." : "선택을 해제했습니다.";
+            } catch (error) {
+                feedback.textContent = error.message;
+            }
         });
 
         if (mode === "ingredients") {
@@ -364,22 +397,141 @@
             part("recipe-candidate-summary").textContent =
                 `추천에 요청한 식사 기준 · ${dietRule}${exclusions} 조리 순서와 실제 제품 성분은 확인해 주세요.`;
         }
+        const purchasable=/^(.+?)\s*(\d+(?:\.\d{1,3})?)\s*(kg|g|ml|mL|L|l|개|팩|봉|병)(?:\s*\([^)]*\))?$/;
+        const details=part("recipe-generated-steps").closest("details");
+        const servingLabel=document.createElement("label"),servings=document.createElement("input");
+        servings.type="number";servings.min="1";servings.max="24";servings.step="1";
+        servings.value=recipe.servings;
+        servingLabel.append("인분",servings);
+        details.prepend(servingLabel);
+        servings.addEventListener("change",()=>{
+            const amount=servings.valueAsNumber;
+            if(!servings.checkValidity()||!Number.isInteger(amount)){
+                servings.value=entry.recipe.servings;
+                return;
+            }
+            entry.recipe.servings=amount;
+            entry.recipe.ingredients=recipe.ingredients.map(original=>{
+                const ingredient=original.trim();
+                const match=ingredient.match(purchasable);
+                const scaled=match ? match[1].trim()+" "+Number((Number(match[2])*amount/recipe.servings).toFixed(3))+match[3] : original;
+                return scaled;
+            });
+            part("recipe-all-ingredients").hidden=false;
+            renderList(part("recipe-generated-ingredients"),entry.recipe.ingredients);
+            renderMeta();
+            window.dispatchEvent(new Event("smartnf-recipe-updated"));
+        });
         renderList(part("recipe-generated-steps"), recipe.steps);
         return entry;
     }
 
+    window.addEventListener("smartnf-recipe-scope-change", () => {
+        consent.checked = false;
+        refreshSensitiveConsent();
+    });
     form.addEventListener("input", event => {
-        if (event.target !== consent) consent.checked = false;
+        if (event.target !== consent){consent.checked=false;refreshSensitiveConsent();}
         clearResults();
     });
     dietProfileField.addEventListener("change", () => {
         updateConditionFields();
+        refreshSensitiveConsent();
         consent.checked = false;
     });
+    document.getElementById("recipe-extra-criteria-check")?.addEventListener("change",showMode);
     for (const mode of modes) mode.addEventListener("change", showMode);
+
+    async function generateSelection(input, controller, workflow, useAi) {
+        const preview=await workflow.preview(input);
+        if(controller.signal.aborted)return;
+        const batch=crypto.randomUUID();
+        const showAlternatives = preview.units.length === 1 && preview.units[0].kind !== "consultation";
+        const rows=preview.units.map((unit,index)=>{
+            const row=document.createElement("article");
+            row.className="ui-card";
+            const status=document.createElement("p");
+            status.setAttribute("role","status");
+            status.textContent=(unit.names.join(" + ")||"상담 추천 "+(index+1))+" · 생성 대기";
+            row.append(status);
+            cards.append(row);
+            return {unit,index,row,status};
+        });
+        results.hidden=false;
+        let issued=0;
+        async function run(record) {
+            const {unit,index,row,status}=record;
+            const target=unit.names.join(" + ")||"상담 추천 "+(index+1);
+            status.textContent=target+" · 생성 중";
+            const retry=row.querySelector("button");
+            if(retry)retry.disabled=true;
+            try {
+                const query={batch,unit:index,input,sensitiveConsent:consent.checked};
+                const add=result=>{
+                    if(controller.signal.aborted||!row.isConnected || showAlternatives && issued >= 5)return;
+                    const key=result.recipe.name.normalize("NFKC").replace(/[^\p{L}\p{N}]/gu,"").toLowerCase();
+                    if(entries.some(entry=>entry.key===key))return;
+                    const entry=makeCard(result.recipe,unit.kind==="ingredients"?"ingredients":"food-name",[],"");
+                    entry.key=key;
+                    entry.source={batch,unit:result.unit};
+                    entry.provider=result.provider==="SMARTNF"?"SmartNF 추천":"Gemini 추천";
+                    entry.renderMeta();
+                    const details=workflow.sources(unit,preview);
+                    if(result.referenceId){
+                        const source=document.createElement("p");
+                        source.textContent="식품안전나라 레시피 원문 ID: "+result.referenceId+" · 영양값은 별도 근거 확인";
+                        details.append(source);
+                    }
+                    entry.card.append(details);
+                    row.before(entry.card);
+                    entries.push(entry);
+                    issued++;
+                    window.dispatchEvent(new CustomEvent("smartnf-recipes-ready",{detail:{entries}}));
+                    updateSave();
+                    loadPhoto(entry,controller.signal);
+                };
+                try{(await workflow.recommendations(query)).forEach(add);}catch{/* AI remains available if stored lookup fails. */}
+                if(!useAi){
+                    if(entries.length)row.remove();
+                    else status.textContent=target+" · Gemini 추천은 계정의 AI 이용 동의 후 사용할 수 있습니다.";
+                    return;
+                }
+                const candidates = showAlternatives ? await workflow.alternatives(query) : [await workflow.generate(query)];
+                if(controller.signal.aborted||!row.isConnected)return;
+                candidates.forEach(add);
+                row.remove();
+                sessionStorage.setItem(`smartnf.nutrition-auto-consent.v2:${account}`,'yes');
+            }catch(error){
+                if(!row.isConnected)return;
+                const checkIngredients = unit.kind === "ingredients" && input.ingredients.length > 0 && error.status === 422;
+                const message = checkIngredients
+                    ? "식재료를 입력하세요. 요리명이 섞여 있다면 빼고, 찾으려는 요리는 ‘음식명으로 찾기’에 입력해 주세요."
+                    : error.message;
+                status.textContent=target+" · "+message;
+                const again=retry||document.createElement("button");
+                again.type="button";
+                again.textContent="이 항목 다시 시도";
+                again.disabled=false;
+                again.onclick=()=>{
+                    if(needsExtraConsent()&&!consent.checked){
+                        status.textContent=target+" · 같은 조건으로 다시 시도하려면 Gemini 전송 동의를 확인해 주세요.";
+                        return;
+                    }
+                    void run(record);
+                };
+                if(!retry)row.append(again);
+            }
+        }
+        for(const row of rows) {
+            if(controller.signal.aborted)break;
+            await run(row);
+        }
+        feedback.textContent=issued+"개 레시피를 찾았습니다."+
+            (useAi&&cards.querySelector('article > p[role=status]')?" Gemini에서 받지 못한 항목은 다시 시도할 수 있습니다.":"");
+    }
     form.addEventListener("submit", async event => {
         event.preventDefault();
-        if (saving || pendingSave) return;
+        if (saving || pendingSave || submit.disabled || pending && !requestedReroll) return;
         const reroll=requestedReroll;
         const excludedRecipeNames=reroll?entries.map(e=>e.recipe.name):[];
         const mode = selectedMode();
@@ -398,7 +550,12 @@
             feedback.textContent = "로그인 상태를 확인하고 페이지를 다시 열어 주세요.";
             return;
         }
-        if (!consent.checked) {
+        submit.disabled=true;
+        const useAi=await loadConsent();
+        submit.disabled=false;
+        if(selectedMode()!==mode)return;
+        refreshSensitiveConsent();
+        if (useAi && needsExtraConsent() && !consent.checked) {
             feedback.textContent = "레시피 추천을 위해 Gemini 전송에 동의해 주세요.";
             consent.focus();
             return;
@@ -411,7 +568,7 @@
             if (personal?.checked) {
                 if (!window.SmartNFFoodConditions) throw Error("개인조건 기능을 불러오지 못했습니다. 화면을 다시 열어 주세요.");
                 foodConditions = await window.SmartNFFoodConditions.forRecipe();
-                if (!consent.checked) throw Error("변경된 개인조건을 확인하고 Gemini 전송을 다시 선택해 주세요.");
+                if (useAi && !consent.checked) throw Error("변경된 개인조건을 확인하고 Gemini 전송을 다시 선택해 주세요.");
             }
         }
         catch (error) { feedback.textContent = error.message; return; }
@@ -429,7 +586,28 @@
         // Keep consent for retrying the same conditions; edits revoke it.
         feedback.textContent = "레시피 5개를 찾고 있습니다. 부족하면 한 번 더 요청하므로 시간이 더 걸릴 수 있습니다.";
         try {
-            const response = await request("/api/recipes/generate-candidates", { ...data, ...tastePreferences, ...foodConditions, consent: true, ...(reroll?{excludedRecipeNames}:{}) }, { signal });
+            const requirement = window.SmartNFDietGenerationRef;
+            const workflow=window.SmartNFRecipeSelection;
+            if(workflow&&!["goal","conditions"].includes(mode)){
+                const useExtra=document.getElementById("recipe-extra-criteria-check")?.checked;
+                const settings={...tastePreferences,...foodConditions,consent:true,
+                    ...(useExtra&&Number.isFinite(calories.valueAsNumber)?{calorieLimit:calories.valueAsNumber}:{}),
+                    ...(useExtra?{conditions,dietProfile,...(dietProfile==="other"?{conditionName}:{})}:{})};
+                const input=workflow.payload(settings);
+                if(!input.consultation&&requirement?.id){
+                    const saved=await window.SmartNFHealthAPI.request('/diet-requirements/consultations/'+encodeURIComponent(requirement.id)+'/'+requirement.version);
+                    input.consultation={...requirement,preferences:saved.requirement.preferences};
+                }
+                if(!input.keys.length&&!input.ingredients.length&&!input.dishes.length&&!input.consultation)
+                    throw new Error("생성할 식품이나 확정된 상담 요구사항을 선택해 주세요.");
+                feedback.textContent="선택한 단위별로 레시피를 생성하고 있습니다.";
+                form.inert=true;
+                try { await generateSelection(input,controller,workflow,useAi); }
+                finally { form.inert=false; }
+                return;
+            }
+            if(!useAi){feedback.textContent="AI 이용 동의 후 다시 추천해 주세요.";return;}
+            const response = await request("/api/recipes/generate-candidates", { ...data, ...tastePreferences, ...foodConditions, consent: true, ...(requirement ? {requirement} : {}), ...(reroll?{excludedRecipeNames}:{}) }, { signal });
             if (signal.aborted) return;
             if (response.redirected || response.status === 401 || response.status === 403) {
                 feedback.textContent = "로그인 상태를 확인하고 페이지를 다시 열어 주세요.";
@@ -488,12 +666,14 @@
                     cards.append(...entries.map(entry => entry.card));
                 });
             }
-        } catch {
-            if (!signal.aborted) feedback.textContent = "레시피를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.";
+        } catch (error) {
+            if (!signal.aborted) feedback.textContent = error.message || "레시피를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.";
         } finally {
-            if (pending === controller){if(reroll)rerollStatus.textContent=feedback.textContent;pending=undefined;submit.disabled=false;rerollButton.disabled=!entries.length;cards.inert=Boolean(pendingSave);updateSave();}
+            if (pending === controller){if(reroll)rerollStatus.textContent=feedback.textContent;pending=undefined;submit.disabled=false;rerollButton.disabled=!entries.length||entries.some(entry=>entry.source);cards.inert=Boolean(pendingSave);updateSave();}
         }
     });
 
     showMode();
+    void loadConsent();
+    window.addEventListener("pageshow",()=>{void loadConsent();});
 })();

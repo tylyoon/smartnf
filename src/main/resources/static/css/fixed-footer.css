@@ -6,7 +6,7 @@ body{padding-bottom:calc(var(--smartnf-footer-height) + 16px);min-height:100dvh}
 .ui-chat-launch{bottom:calc(var(--smartnf-footer-height) + 16px)!important}
 .ui-chat{bottom:calc(var(--smartnf-footer-height) + 12px)!important;height:min(650px,calc(100dvh - var(--smartnf-footer-height) - 28px))!important}
 @media(min-width:1101px){:root{--smartnf-footer-height:44px}}
-@media(max-width:600px){.site-footer.compact-footer .compact-footer-row{gap:0 12px;padding-block:4px}.site-footer.compact-footer .compact-footer-row nav{flex-wrap:nowrap;overflow-x:auto;gap:0 18px;width:100%;overscroll-behavior-x:contain}.site-footer.compact-footer .compact-footer-row nav a{flex-shrink:0}.site-footer.compact-footer .compact-footer-row small{font-size:9px}.ui-chat{border-radius:14px 14px 0 0!important}}
+@media(max-width:600px){.site-footer.compact-footer .compact-footer-row{gap:0 12px;padding-block:4px}.site-footer.compact-footer .compact-footer-row nav{flex-wrap:wrap;gap:0 18px;width:100%}.site-footer.compact-footer .compact-footer-row nav a{max-width:100%;white-space:normal;overflow-wrap:anywhere}.site-footer.compact-footer .compact-footer-row small{font-size:9px}.ui-chat{border-radius:14px 14px 0 0!important}}
 
 /* Narrow layouts: contain footer navigation and retain all header actions. */
 .site-footer.compact-footer .compact-footer-row{min-width:0}

@@ -514,7 +514,7 @@ CREATE TABLE `b2b_sku` (
   `protein` BIGINT,
   `sodium` BIGINT,
   PRIMARY KEY (`id`),
-  `barcode_unique` VARCHAR(255) GENERATED ALWAYS AS (NULLIF(`barcode`,'')) STORED,
+  `barcode_unique` VARCHAR(255) GENERATED ALWAYS AS (CASE WHEN `barcode` = '' THEN NULL ELSE `barcode` END) STORED,
   UNIQUE (`seller`,`barcode_unique`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
 

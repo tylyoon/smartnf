@@ -1,0 +1,47 @@
+.practice-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: 1rem;
+}
+
+.practice-grid > *,
+#diet-practice,
+#saved-foods-reader {
+    border: 1px solid #dbe5df;
+    border-radius: .75rem;
+    padding: 1rem;
+    overflow-wrap: anywhere;
+}
+
+#diet-practice,
+#saved-foods-reader {
+    margin-block: 1rem;
+}
+
+#diet-practice details {
+    padding-block: .55rem;
+}
+
+[data-saved-types],
+.purchase-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    margin-block: 1rem;
+}
+
+[data-saved-types] button[aria-pressed="true"] {
+    background: #185844;
+    color: white;
+}
+
+[data-saved-items] {
+    display: grid;
+    gap: .5rem;
+    padding: 0;
+    list-style: none;
+}
+
+[data-saved-items] button {
+    text-align: start;
+}

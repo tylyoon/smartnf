@@ -22,11 +22,19 @@
 
     async function showPhoto(image) {
         const name = image.dataset.dishName;
-        const key = name.normalize("NFKC").replace(/\s+/g, "").replace(/[.!。]+$/, "");
-        if (!requests.has(key)) requests.set(key, loadPhoto(name));
-        const { photo, message } = await requests.get(key);
         const status = image.closest(".recipe-saved").querySelector("[data-recipe-photo-status]");
         const show = text => { status.textContent = text; status.hidden = false; };
+        const local = window.SmartNFRecipePhoto.bundledUrl(name);
+        if (local) {
+            image.addEventListener("load", () => { image.hidden = false; }, { once: true });
+            image.addEventListener("error", () => show("참고 사진 로드 실패"), { once: true });
+            image.src = local;
+            return;
+        }
+
+        const key = window.SmartNFRecipePhoto.key(name);
+        if (!requests.has(key)) requests.set(key, loadPhoto(name));
+        const { photo, message } = await requests.get(key);
         if (!photo) { show(message); return; }
 
         const credit = image.closest(".recipe-saved").querySelector("[data-recipe-photo-credit]");

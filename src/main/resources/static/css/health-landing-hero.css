@@ -1,5 +1,99 @@
-/* Healthcare landing hero, scoped to the existing four-service landing. */
+/* Hero and service cards for the healthcare home. */
 .health-intro.hlh-hero{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:24px 30px;margin:24px auto 20px;border:1px solid #cce4da;border-radius:18px;background:linear-gradient(115deg,#eaf6ef 0%,#f5fbf7 58%,#e5f2ef 100%);box-sizing:border-box}
-.hlh-hero::before{content:'';position:absolute;right:-25px;top:-80px;width:280px;height:280px;border:1px solid #c8e1d4;border-radius:50%;pointer-events:none}.hlh-copy{position:relative;z-index:1;min-width:0}.hlh-hero .eyebrow{font-size:10px;letter-spacing:2px;color:#34765d;margin:0 0 8px}.hlh-hero h1{font-size:clamp(24px,2.6vw,34px);line-height:1.35;letter-spacing:-1px;color:#173f36;margin:0 0 10px}.hlh-hero .hlh-copy>p:last-child{font-size:13px;line-height:1.8;color:#45695a;margin:0;max-width:620px}.hlh-art{position:relative;z-index:1;flex:0 0 220px;width:220px;height:114px}.health-landing-main{padding-top:0}
+.hlh-hero::before{content:'';position:absolute;right:-25px;top:-80px;width:280px;height:280px;border:1px solid #c8e1d4;border-radius:50%;pointer-events:none}.hlh-copy{position:relative;z-index:1;min-width:0}.hlh-hero h1{font-size:clamp(24px,2.6vw,34px);line-height:1.35;letter-spacing:-1px;color:#173f36;margin:0 0 10px}.hlh-hero .hlh-copy>p:last-child{font-size:13px;line-height:1.8;color:#45695a;margin:0;max-width:620px}.hlh-art{position:relative;z-index:1;flex:0 0 220px;width:220px;height:114px}.health-landing-main{padding-top:0}
 @media(max-width:900px){.health-intro.hlh-hero{padding:22px;width:calc(100% - 40px)}.hlh-art{flex-basis:160px;width:160px;height:96px}}
 @media(max-width:520px){.health-intro.hlh-hero{padding:22px 18px;gap:8px;margin:18px auto;width:calc(100% - 32px)}.hlh-art{display:none}.hlh-hero h1{font-size:25px}.hlh-hero .hlh-copy>p:last-child{font-size:12px}}
+
+.health-landing .health-services {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    padding-bottom: 24px;
+}
+
+.health-landing .health-service-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: clamp(18px, 2.3vw, 28px);
+}
+
+.health-landing .health-service-card h2 {
+    margin: 0 0 8px;
+    font-size: clamp(19px, 2vw, 22px);
+    line-height: 1.4;
+    word-break: keep-all;
+}
+
+.health-landing .health-service-card p {
+    margin-bottom: 18px;
+    word-break: keep-all;
+}
+
+.health-landing .health-card-link {
+    display: inline-flex;
+    align-self: flex-start;
+    align-items: center;
+    gap: 0.45em;
+    margin-top: auto;
+}
+
+.health-service-card:is(:hover, :focus-visible) .health-card-link {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+
+@media (max-width: 800px) {
+    .health-landing .health-services { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+    .health-landing .health-service-card p { margin-bottom: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .health-landing .health-service-card { transition: none; }
+}
+
+.recipe-service-home .service-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    padding-bottom: 24px;
+}
+
+.recipe-service-home .service-card {
+    display: flex;
+    flex-direction: column;
+    padding: clamp(18px, 2.3vw, 28px);
+    border-radius: 16px;
+}
+
+.recipe-service-home .service-card h2 {
+    margin: 0 0 8px;
+    font-size: clamp(19px, 2vw, 22px);
+    letter-spacing: normal;
+}
+
+.recipe-service-home .service-card p {
+    margin: 0 0 16px;
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+.recipe-service-home .service-card > span {
+    margin-top: auto;
+    font-size: .875rem;
+    font-weight: 700;
+    color: var(--green);
+}
+
+.recipe-service-home .service-card:is(:hover, :focus-visible) {
+    border-color: var(--green);
+}
+
+.recipe-service-home .service-card:is(:hover, :focus-visible) > span {
+    text-decoration: underline;
+}
+
+@media (max-width: 800px) {
+    .recipe-service-home .service-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+    }
+}

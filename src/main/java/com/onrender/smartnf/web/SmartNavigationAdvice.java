@@ -15,5 +15,6 @@ public class SmartNavigationAdvice {
         if(value instanceof org.springframework.security.web.csrf.CsrfToken token)token.getToken();
     }
     @ModelAttribute("smartMyPageLinks") public List<SmartNavigation.Page> myPageLinks() {return navigation.myPage();}
+    @ModelAttribute("smartPersonalFlow") public List<SmartNavigation.Page> personalFlow() {return navigation.personalFlow();}
     @ModelAttribute("smartIsSiteAdmin") public boolean isSiteAdmin(org.springframework.security.core.Authentication auth) {return navigation.isAdmin(auth);}
 }

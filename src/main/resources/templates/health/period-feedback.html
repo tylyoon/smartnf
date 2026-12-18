@@ -5,11 +5,14 @@
   <title>기간별 기록·피드백 | SmartNF</title>
   <link rel="stylesheet" href="/css/site.css"><link rel="stylesheet" href="/css/smart-services.css?v=297">
   <link rel="stylesheet" href="/css/record-feedback.css?v=308">
+<link rel="stylesheet" href="/css/mypage-workspace.css?v=20261215">
 </head>
 <body>
 <header th:replace="~{fragments/layout :: header}"></header>
 <main id="main" class="container record-feedback">
-  <section th:replace="~{fragments/mypage-nav :: navigation}"></section>
+  <div class="mypage-detail-layout">
+    <aside th:replace="~{fragments/mypage-nav :: navigation}"></aside>
+    <div class="mypage-detail-content">
   <h1>기간별 기록·피드백</h1>
   <form method="get" th:action="@{/mypage/feedback}">
     <label>시작일 <input name="from" type="date" th:value="${from}" th:attr="max=${latestRecordDate}" min="1900-01-01" required></label>
@@ -46,6 +49,8 @@
       <p th:text="|집계 기준 ${summary.evidenceVersion}|"></p>
       <a href="/health/info">내 건강정보·관리항목 확인</a>
     </section>
+  </div>
+  </div>
   </div>
 </main>
 <footer th:replace="~{fragments/layout :: footer}"></footer>

@@ -7,52 +7,48 @@
   <meta name="_csrf" th:content="${_csrf.token}">
   <meta name="_csrf_header" th:content="${_csrf.headerName}">
   <title>AI 레시피 추천 | SmartNF</title>
+  <link rel="stylesheet" href="/css/recipe-choice-calendar.css?v=2">
+  <link rel="stylesheet" href="/css/recipe-consultation-and-shopping.css?v=1">
+  <link rel="stylesheet" href="/css/recipe-result-card-height.css?v=1">
   <link rel="stylesheet" href="/css/site.css">
   <link rel="stylesheet" href="/css/recipe-finder.css?v=cardlayout2">
   <link rel="stylesheet" href="/css/recipe-card-layout-v3.css?v=candidates1">
   <link rel="stylesheet" th:href="@{/css/recipe-form-alignment.css}">
-  <script defer src="/js/site.js"></script>
+  <script defer src="/js/site.js"></script><script defer src="/js/choice-recipe-import.js?v=20261202"></script>
   <link rel="stylesheet" href="/css/food-studio.css?v=studio1">
   <link rel="stylesheet" href="/css/recipe-preference.css?v=draft206">
   <script defer src="/js/recipe-preference.js?v=draft206"></script>
   <script defer src="/js/photo-status.js?v=307"></script>
-  <script defer src="/js/recipe-finder.js?v=integrated307"></script>
+  <script defer src="/js/bundled-recipe-photo.js?v=1"></script>
+  <script defer src="/js/recipe-finder.js?v=20261211-photo"></script>
   <script type="module" src="/js/recipe-lab.js?v=draft206"></script>
   <link rel="stylesheet" href="/css/recipe-flow.css?v=draft206">
   <link rel="stylesheet" href="/css/ai-nutrition.css?v=draft206">
-</head>
+<link rel="stylesheet" href="/css/personal-journey.css">
+<link rel="stylesheet" href="/css/diet-handoff.css"><link rel="stylesheet" href="/css/recipe-selection.css"><script type="module" src="/js/recipe-selection.mjs?v=consult-calendar-20261211"></script><script defer src="/js/health-api.js"></script><link rel="stylesheet" href="/css/ai-recipe-refine.css"></head>
 <body>
 <header th:replace="~{fragments/layout :: header}"></header>
-<main id="main" class="ui-workspace recipe-workspace">
-  <div class="ui-area-hero">
-    <div class="container">
-      <p class="eyebrow">SMARTNF / RECIPES</p>
-      <h1>있는 재료로, 나에게 맞는 한 끼.</h1>
-      <p>재료로 찾고, 영양을 비교하고, 나만의 한 끼로 이어가세요.</p>
-      <div class="fs-steps"><span>01 요리 찾기</span><span>02 영양 비교</span><span>03 한 끼 구성</span></div>
-    </div>
-  </div>
+<main id="main" class="ui-workspace recipe-workspace recipe-refine">
   <div class="container">
-    <p class="ui-notice">조건에 맞는 후보를 최대 5개 비교하고 원하는 레시피를 MyRecipe에 저장하세요.</p>
     <nav class="ui-breadcrumb" aria-label="현재 위치">
       <a href="/">홈</a><span>/</span><a href="/preview/recipes">AI 레시피·식단</a><span>/</span><span aria-current="page">AI 레시피 추천</span>
     </nav>
     <div class="ui-shell">
       <aside th:replace="~{preview/recipes/sidebar :: navigation('recommend')}"></aside>
-      <div class="ui-content">
-        <div class="ui-content-title"><h2>AI 레시피 추천</h2><span class="ui-tag">개발 미리보기</span></div>
+      <div class="ui-content" data-diet-target="recipe">
+        <h1>AI 레시피 추천</h1>
         <section class="ui-card recipe-search">
-          <h3>레시피 검색 조건</h3>
           <form id="recipe-finder">
             <fieldset class="recipe-modes">
-              <legend>검색 기준</legend>
+              <legend>추천 기준 및 입력</legend>
               <div class="recipe-mode-grid">
-                <label><input type="radio" name="recipe-mode" value="ingredients" checked><span>재료로 찾기</span></label>
-                <label><input type="radio" name="recipe-mode" value="food-name"><span>음식명으로 찾기</span></label>
-                <label><input type="radio" name="recipe-mode" value="goal"><span>다이어트 목표로 찾기</span></label>
-                <label><input type="radio" name="recipe-mode" value="conditions"><span>질환별 식사 조건으로 찾기</span></label>
+                <label><input type="radio" name="recipe-mode" value="ingredients" checked><span>식재료</span></label>
+                <label><input type="radio" name="recipe-mode" value="food-name"><span>음식명</span></label>
+                <label><input type="radio" name="recipe-mode" value="choice"><span>오늘의 선택</span></label>
+                <label><input type="radio" name="recipe-mode" value="consultation"><span>오늘의 상담</span></label>
               </div>
             </fieldset>
+
           <details class="fs-name-helper">
             <summary>입력이 애매할 때 · 자체 입력 도우미</summary>
             <label><span id="recipe-normalize-label">정리할 재료·분량</span><input id="recipe-normalize-input" maxlength="500" placeholder="김치찌게 돼지고기 조금 두부 반 모"></label>
@@ -61,15 +57,60 @@
             <p id="recipe-normalize-status" role="status">로컬 모델을 준비한 뒤 사용할 수 있어요. 직접 입력도 가능합니다.</p>
           </details>
             <div class="ui-fields" data-recipe-mode="ingredients">
-              <label>쓸 재료 <input id="recipe-ingredients" type="text" maxlength="200" placeholder="예: 두부 반 모 브로콜리 현미밥" aria-describedby="recipe-ingredient-help" required></label>
-              <small id="recipe-ingredient-help">쉼표 없이 적어도 됩니다. 분량을 함께 적어도 됩니다. 필요한 양은 조리법에서 확인하세요.</small>
+              <label class="recipe-ingredient-label">식재료 입력 <input id="recipe-ingredients" type="text" maxlength="200" placeholder="예: 두부 반 모 브로콜리 현미밥" aria-describedby="recipe-ingredient-help" required></label>
+              <small id="recipe-ingredient-help">식재료를 쉼표로 구분해 입력하세요. 요리명은 ‘음식명으로 찾기’에 입력해 주세요.</small>
             </div>
             <div class="ui-fields" data-recipe-mode="food-name" hidden>
               <label>음식명
-                <input id="recipe-food-name" type="text" maxlength="60" placeholder="예: 김치찌개" required disabled>
+                <input id="recipe-food-name" type="text" maxlength="200" placeholder="예: 김치찌개, 된장찌개" required disabled>
               </label>
             </div>
-            <div data-recipe-mode="goal" hidden>
+            <section id="recipe-selection" aria-label="저장된 검색 조건">
+              <div data-selection-choice hidden>
+                <input type="hidden" data-selection-date>
+                <p data-selection-choice-status role="status"></p><div data-selection-foods></div>
+              </div>
+              <dialog id="recipe-choice-calendar" aria-labelledby="recipe-choice-calendar-title">
+                <div class="recipe-calendar-header">
+                  <h3 id="recipe-choice-calendar-title">오늘의 선택 날짜</h3>
+                  <button type="button" class="ui-button ui-secondary" data-calendar-close>닫기</button>
+                </div>
+                <div class="recipe-calendar-header">
+                  <button type="button" class="ui-button ui-secondary" data-calendar-move="-1">이전 달</button>
+                  <strong data-calendar-month></strong>
+                  <button type="button" class="ui-button ui-secondary" data-calendar-move="1">다음 달</button>
+                </div>
+                <p data-calendar-legend>빨간색 날짜에 저장한 기록이 있습니다.</p>
+                <p data-calendar-status role="status"></p>
+                <div class="recipe-calendar-grid" data-calendar-days></div>
+              </dialog>
+              <details data-selection-consultation>
+                <summary hidden>오늘의 상담 불러오기</summary>
+                <section data-consultations>
+                  <div data-consultation-read class="recipe-selection-inline" hidden>
+                    <label>상담 날짜 <input type="date"></label><button class="ui-button ui-secondary" type="button">조회</button>
+                  </div>
+                  <p data-consultation-status role="status"></p><div data-consultation-list></div>
+                </section>
+                <fieldset data-selection-preferences hidden><legend>적용할 확정 개선 요구사항</legend>
+                  <div data-selection-options></div>
+                  <div class="recipe-selection-inline"><button type="button" data-selection-apply>적용</button>
+                    <button type="button" data-selection-clear>해제</button></div>
+                </fieldset>
+                <p data-selection-applied role="status"></p>
+              </details>
+              <label data-selection-count-field hidden>상담 자동 추천 건수 <select data-selection-count><option>1</option><option>2</option><option>3</option><option>5</option></select></label>
+              <p data-selection-summary role="status"></p>
+            </section>
+          <details id="recipe-criteria" class="recipe-selection-criteria">
+            <summary>맞춤 추천 조건</summary>
+            <fieldset class="recipe-selection-inline">
+              <legend>조건만으로 추천</legend>
+              <label><input type="radio" name="recipe-mode" value="goal"> 열량 상한</label>
+              <label><input type="radio" name="recipe-mode" value="conditions"> 질환별 식사 조건</label>
+            </fieldset>
+            <label id="recipe-extra-criteria"><input type="checkbox" id="recipe-extra-criteria-check"> 현재 검색에 아래 조건 추가</label>
+                      <div data-recipe-mode="goal" hidden>
               <div class="ui-fields">
                 <label>원하는 1인분 열량 상한 (kcal)
                   <input id="recipe-calories" type="number" min="1" max="5000" placeholder="예: 600" required disabled>
@@ -108,7 +149,8 @@
               </fieldset>
               <p>레시피는 일반적인 식사 기준을 참고한 후보입니다. 개인별 영양 제한과 알레르기 적합성은 별도로 확인하세요.</p>
             </div>
-            <section id="recipe-preference" class="recipe-preference" aria-label="내 맛 취향">
+</details>
+            <details id="recipe-preference" class="recipe-preference"><summary>맛 취향</summary>
               <label class="recipe-preference-title"><input id="recipe-use-preferences" type="checkbox"> 내 취향 반영</label>
               <small>선택하면 맛 강도 요약만 Google Gemini에 전달합니다. 저장한 레시피 이름·평가 이력은 전달하지 않습니다. 기존 식사 기준과 제외 재료 조건을 우선합니다.</small>
               <div id="recipe-preference-panel" hidden>
@@ -121,17 +163,18 @@
                 </div>
                 <small>직접 선택은 이번 추천에만 사용합니다. 맛 일치를 보장하지 않으며 건강·영양 적합성은 별도로 확인하세요.</small>
               </div>
-            </section>
+            </details>
             <div id="recipe-consent-panel" class="ui-fields">
-              <label class="recipe-consent">
-                <input id="recipe-ai-consent" type="checkbox" required>
-                <span id="recipe-consent-text">추천 조건을 Google Gemini로 보내는 데 동의합니다.</span>
+              <label class="recipe-consent" id="recipe-sensitive-consent" hidden>
+                <input id="recipe-ai-consent" type="checkbox">
+                <span>이번 추천에 선택한 건강·상담 조건을 Gemini로 보내는 데 동의합니다.</span>
               </label>
-              <small>내 취향 반영을 선택하면 선택된 맛 선호 요약도 Gemini 전송 동의에 포함됩니다.</small>
-              <small>참고 사진 확보를 위해 추천된 음식명으로 공공데이터와 공개 라이선스 사진 출처를 검색합니다.</small>
-              <small>로그인이 필요합니다. 개인정보나 건강정보는 입력하지 마세요.</small>
+              <div id="recipe-ai-account-notice" hidden>
+                <p id="recipe-ai-account-status" role="status"></p>
+                <a href="/mypage/ai-consent">AI 서비스 이용 동의 관리</a>
+              </div>
             </div>
-            <button id="recipe-submit" class="ui-button" type="submit">레시피 추천받기</button>
+            <button id="recipe-submit" class="ui-button" type="submit">레시피 추천</button>
           </form>
           <p id="recipe-feedback" role="status"></p>
         </section>
@@ -139,7 +182,7 @@
 
 
         <section id="recipe-results" aria-label="추천 레시피" hidden>
-<div class="recipe-registration-buttons"><h3>추천 레시피 · 담을 요리를 선택하세요</h3><button id="recipe-reroll" class="ui-button ui-secondary" type="button" disabled>전체 다시 추천</button></div><p class="fs-muted">현재 나온 음식은 제외하고 같은 조건으로 다시 추천합니다. 등록한 요리는 유지됩니다.</p><p id="recipe-reroll-status" class="fs-muted" role="status"></p><div id="recipe-cards"></div>
+<div class="recipe-registration-buttons"><h2>추천 결과</h2><button id="recipe-reroll" class="ui-button ui-secondary" type="button" disabled>전체 다시 추천</button></div><p id="recipe-reroll-status" class="fs-muted" role="status"></p><div id="recipe-cards"></div>
           <details id="recipe-lab" class="fs-panel" hidden aria-labelledby="recipe-lab-title">
             <summary id="recipe-lab-title" class="fs-compare-heading">추천 음식 영양 비교 <span>펼치기 / 접기</span></summary><p id="nutrition-auto-status" class="fs-muted" role="status"></p>
             <p>1인분 추정값 · 영양소별 같은 척도로 비교합니다. 실제 조리법과 제품에 따라 달라져요.</p>
@@ -151,16 +194,15 @@
 </div>
           </details>
           <div class="recipe-registration">
-            <div class="recipe-registration-buttons"><button id="recipe-save" class="ui-button" type="button" disabled>선택한 요리 등록 · 0개</button><a class="ui-link" href="/mypage/recipes">MyRecipe 보기</a></div>
-            <p class="recipe-registration-help">선택한 요리를 아래 목록과 MyRecipe에 저장합니다.</p>
+            <div class="recipe-registration-buttons"><button id="recipe-save" class="ui-button" type="button" disabled>레시피 확정 · 0개</button><a class="ui-link" href="/mypage/recipes">MyRecipe 보기</a></div>
+            <p class="recipe-registration-help">확정한 레시피는 MyRecipe에 저장합니다. 장볼 재료는 식단 시뮬레이터의 한 끼 장보기에서 고르세요.</p>
             <p id="recipe-action-feedback" class="recipe-registration-status" role="status"></p>
           </div>
         </section>
-<section class="fs-panel meal-cart-panel" aria-labelledby="meal-cart-count"><h3 id="meal-cart-count">한 끼에 담은 요리 · 0/20개</h3><p class="fs-muted">최대 20개 요리를 보관합니다. 한 끼 구성 화면에서 실제로 먹을 요리와 양을 골라 주세요.</p><div id="meal-cart-items"></div><button id="meal-cart-open" type="button" class="fs-button">한 끼 구성하기 →</button><button id="meal-cart-clear" type="button" class="fs-button fs-secondary">모두 비우기</button><p id="meal-cart-status" role="status"></p></section>
+<section class="fs-panel meal-cart-panel" aria-labelledby="meal-cart-count"><h3 id="meal-cart-count">한 끼에 담은 요리 · 0/20개</h3><p class="fs-muted">요리 선택을 누르면 이 목록에 담깁니다.</p><div id="meal-cart-items"></div><button id="meal-cart-open" type="button" class="fs-button">한 끼 구성하기 →</button><button id="meal-cart-clear" type="button" class="fs-button fs-secondary">모두 비우기</button><p id="meal-cart-status" role="status"></p></section>
         <template id="recipe-card-template">
         <article class="ui-card recipe-result recipe-candidate">
           <div class="recipe-generated-heading">
-            <span class="recipe-result-label">AI 생성 레시피</span>
             <div class="recipe-title-line">
               <h3 data-part="recipe-generated-name"></h3>
               <figure data-part="recipe-generated-photo" class="recipe-generated-photo" hidden>
@@ -176,7 +218,7 @@
             </small>
           </div>
           <details class="recipe-generated-details">
-            <summary>조리법 보기</summary>
+            <summary>레시피 상세보기</summary>
             <div class="recipe-detail-columns">
               <div>
                 <dl data-part="recipe-ingredient-summary" class="recipe-ingredient-summary" hidden>
@@ -191,6 +233,7 @@
               <div>
                 <h4>조리 순서</h4>
                 <ol data-part="recipe-generated-steps"></ol>
+                <section data-part="recipe-nutrition-snapshot" aria-label="영양정보"></section>
               </div>
             </div>
           </details>
@@ -205,7 +248,7 @@
           </details>
           <div class="recipe-result-actions recipe-generated-actions">
             <input type="checkbox" data-part="recipe-select" hidden aria-hidden="true" tabindex="-1">
-            <button data-part="recipe-compare" class="ui-button ui-secondary" type="button" aria-pressed="false">한 끼에 담기</button>
+            <button data-part="recipe-compare" class="ui-button ui-secondary" type="button" aria-pressed="false">요리 선택</button>
             <p data-part="recipe-card-feedback" role="status"></p>
           </div>
         </article>

@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org"><body>
+<nav th:fragment="journey(current)" class="personal-journey" aria-label="건강·식단·기록 이용 순서">
+  <ol>
+    <li th:each="step : ${smartPersonalFlow}">
+      <a th:href="${step.href()}" th:text="${step.label()}"
+         th:attr="data-smart-page=${step.id()},data-journey-step=true,aria-current=${step.id() == current ? 'step' : null}"></a>
+    </li>
+  </ol>
+</nav>
+</body></html>

@@ -64,3 +64,92 @@
 
 /* 2026-11-04: thicker rail; all markers share its exact vertical center. */
 .ng-position-rail{top:50%;height:10px;transform:translateY(-50%);background:#cfdfd5}.ng-position-mark,.ng-point-managed,.ng-point-food{top:50%}.ng-position-mark{transform:translate(-50%,-50%)}.ng-point-food{transform:translate(-50%,-50%) rotate(45deg)}
+
+/* UI-010: the topic cards and the page-local allergy form. */
+.fc-topic-step .fc-purpose-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.fc-topic-step .fc-purpose-grid button { min-height: 54px; line-height: 1.45; overflow-wrap: anywhere; }
+.fc-topic-step #fc-allergy-toggle[aria-expanded="true"] { outline: 2px solid #174e3d; outline-offset: 2px; }
+.fc-topic-step #fc-purpose-status:empty { margin: 0; }
+.fc-topic-step .fc-temporary-allergy { padding: 12px; border: 1px solid #bcd5c6; border-radius: 12px; }
+.fc-topic-step fieldset { min-inline-size: 0; margin: 0 0 8px; }
+.fc-topic-step #fc-allergy-options { display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr));gap:4px 12px; }
+.fc-topic-step #fc-allergy-options label { display: flex; align-items: center; gap: 5px; }
+.fc-topic-step #fc-allergy-options input {inline-size:1rem;block-size:1rem;flex:none;margin:0;}
+.fc-topic-step #fc-allergy-other { display: block; max-width: 100%; }
+.fc-topic-step .fc-allergy-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.fc-topic-step .fc-allergy-actions button { min-height: 44px; }
+@media (max-width: 760px) {
+    .fc-topic-step .fc-purpose-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .fc-topic-step .fc-purpose-grid button { padding: 8px; }
+}
+
+.fc-topic-criteria { display: grid; gap: 14px; min-width: 0; }
+.fc-topic-criteria .fc-topic-criterion { min-width: 0; }
+.fc-topic-criterion > details a { display: block; overflow-wrap: anywhere; }
+.fc-topic-checks { margin: 12px 0 6px; }
+.ng-topic-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.ng-topic-nutrient {
+    --nutrient-color: #31694f;
+    display: grid;
+    grid-template-rows: auto auto minmax(2.6em, auto) auto;
+    align-content: start;
+    gap: 4px;
+    min-width: 0;
+    padding: 10px 6px;
+    border: 1px solid #d6e5da;
+    border-radius: 12px;
+    background: #fff;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+.ng-topic-nutrient h4, .ng-topic-nutrient p { margin: 0; }
+.fc-topic-criterion .ng-topic-grid {grid-template-columns:repeat(3,minmax(0,1fr));}
+.fc-topic-criterion .ng-topic-grid[data-count="2"] {grid-template-columns:repeat(2,minmax(0,1fr));}
+.fc-topic-criterion .ng-topic-nutrient {grid-template-rows:auto auto auto;min-width:0;}
+.fc-topic-criterion .food-gauge {display:grid;justify-items:center;width:100%;min-width:0;height:auto;}
+.fc-topic-criterion .food-gauge svg {position:static;display:block;width:min(100%,8rem);height:auto;aspect-ratio:160/83;}
+.fc-topic-criterion .food-gauge-label {position:static;transform:none;display:grid;justify-items:center;gap:.25rem;line-height:1.15;}
+.fc-topic-criterion .food-gauge-label strong {font-size:clamp(.95rem,2.1vw,1.3rem);}
+.fc-topic-criterion .food-gauge-label small {font-size:.75rem;}
+@media(max-width:700px){
+ .fc-topic-criterion .ng-topic-grid {grid-template-columns:repeat(2,minmax(0,1fr));}
+}
+.fc-topic-step #fc-allergy-options label {min-height:44px;gap:.5rem;padding:.25rem .35rem;}
+.fc-topic-step #fc-allergy-other {box-sizing:border-box;width:100%;min-height:44px;border:1px solid #81988b;border-radius:.65rem;padding:.6rem;}
+.fc-topic-step .fc-allergy-actions {justify-content:flex-end;}
+.fc-topic-step .fc-allergy-actions button {border:1px solid #286348;border-radius:.6rem;padding:.45rem .9rem;font:inherit;}
+.fc-topic-step .fc-allergy-actions button[type="submit"] {background:#286348;color:#fff;}
+.fc-topic-step .fc-allergy-actions button[type="reset"] {background:#fff;color:#185844;}
+.ng-topic-nutrient h4 { color: var(--nutrient-color); }
+.ng-topic-reference, .ng-topic-direction { font-size: .78rem; line-height: 1.3; }
+.ng-topic-nutrient[data-standard-nutrient="sodium"] { --nutrient-color: #3a6385; }
+.ng-topic-nutrient[data-standard-nutrient="carbohydrate"] { --nutrient-color: #795e20; }
+.ng-topic-nutrient[data-standard-nutrient="sugars"] { --nutrient-color: #9a4a48; }
+.ng-topic-nutrient[data-standard-nutrient="fiber"] { --nutrient-color: #286348; }
+.ng-topic-nutrient[data-standard-nutrient="potassium"] { --nutrient-color: #467349; }
+.ng-topic-nutrient[data-standard-nutrient="energy"] { --nutrient-color: #965323; }
+.ng-topic-nutrient[data-standard-nutrient="protein"] { --nutrient-color: #446b77; }
+.ng-topic-nutrient[data-standard-nutrient$="fat"] { --nutrient-color: #725282; }
+.ng-semicircle { position: relative; width: min(100%, 128px); aspect-ratio: 2 / 1; margin: 4px auto; }
+.ng-semicircle-plot { position: absolute; inset: 0; }
+.ng-semicircle-rail {
+    position: absolute;
+    inset: 0 0 2px;
+    border: 5px solid #dde9e0;
+    border-bottom: 0;
+    border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+}
+.ng-semicircle-mark {
+    position: absolute;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--nutrient-color);
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 0 2px #fff;
+}
+.ng-semicircle-mark.ng-point-managed { border-radius: 2px; }
+.ng-semicircle-value { position: absolute; inset: auto 8px 5px; font-size: clamp(.78rem, 2vw, 1.02rem); color: var(--nutrient-color); }
+@media (max-width: 760px) {
+    .ng-topic-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

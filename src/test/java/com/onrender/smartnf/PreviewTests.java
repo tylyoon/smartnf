@@ -44,18 +44,22 @@ class PreviewTests {
                     .andExpect(content().string(containsString("/js/food-nutrition.js")));
             } else if (path.equals("/preview/health/diet")) {
                 response.andExpect(view().name("preview/health/diet"))
-                    .andExpect(content().string(containsString("건강 식생활 관리 가이드")))
-                    .andExpect(content().string(containsString("/mypage/plans")))
-                    .andExpect(content().string(containsString("id=\"living-plan-workspace\"")));
+                    .andExpect(content().string(containsString("AI 맞춤 식생활 솔루션")))
+                    .andExpect(content().string(containsString("/preview/health/diet?legacy=1")))
+                    .andExpect(content().string(containsString("id=\"diet-solution\"")));
+            } else if (path.equals("/preview/health")) {
+                response.andExpect(content().string(containsString("aria-label=\"나에게 맞는 건강한 식생활 메뉴\"")));
             } else if (path.equals("/preview/recipes")) {
                 response.andExpect(content().string(containsString("/preview/recipes/simulator")))
-                    .andExpect(content().string(containsString("/preview/recipes/recommend?mode=ingredients")));
+                        .andExpect(content().string(containsString("/preview/recipes/recommend")));
             } else if (path.equals("/preview/business")) {
                 response.andExpect(content().string(containsString("/preview/business/documents")))
-                    .andExpect(content().string(containsString("/preview/business/orders")));
+                        .andExpect(content().string(containsString("/preview/business/orders")));
+            } else if (path.equals("/preview/community")) {
+                response.andExpect(content().string(containsString("커뮤니티는 예시 데이터를 보여주는 체험 화면")));
             } else if (path.equals("/preview/business/documents")) {
                 response.andExpect(content().string(containsString("문서 전체 금액 대조")))
-                    .andExpect(content().string(containsString("<option value=\"KRW\">")));
+                        .andExpect(content().string(containsString("<option value=\"KRW\">")));
             } else {
                 response.andExpect(content().string(containsString("프론트엔드 검토본")));
             }
@@ -82,7 +86,8 @@ class PreviewTests {
             .andExpect(status().isOk())
             .andExpect(content().string(containsString("식재료·식품 영양정보")))
             .andExpect(content().string(containsString("건강별 식품 선택 가이드")))
-            .andExpect(content().string(containsString("/preview/mypage/feedback")));
+            .andExpect(content().string(containsString("/preview/health/diet")));
+        mvc.perform(get("/mypage/feedback")).andExpect(status().is3xxRedirection());;
         mvc.perform(get("/preview/health/profile"))
             .andExpect(redirectedUrl("/preview/mypage/state"));
         mvc.perform(get("/preview/health/meals"))

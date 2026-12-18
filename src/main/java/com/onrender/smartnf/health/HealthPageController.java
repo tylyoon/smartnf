@@ -11,14 +11,25 @@ public class HealthPageController {
     public HealthPageController(CurrentHealthMember current,HealthService service){this.current=current;this.service=service;}
     @GetMapping("/preview/health/info") String healthEntry(Authentication auth,Model model){
         if(auth==null||auth instanceof org.springframework.security.authentication.AnonymousAuthenticationToken)return "preview/health/info";
-        return editor(auth,model);
+        return "redirect:/mypage/health/manage";
     }
-    @GetMapping("/health/info") String editor(Authentication auth,Model model){
+    @GetMapping("/mypage/health/manage") String manage(Authentication auth,Model model){
         model.addAttribute("healthBootstrap",service.bootstrap(current.id(auth)));model.addAttribute("healthAccountMode",true);
         var kinds=new java.util.LinkedHashMap<String,String>();HealthFields.ALL.forEach((name,field)->kinds.put(name,field.kind().equals("select")?"select-one":field.kind()));model.addAttribute("healthFieldKinds",kinds);
         return "preview/health/info";
     }
-    @GetMapping({"/mypage","/mypage/examples","/mypage/daily","/mypage/health","/mypage/health/history","/mypage/consent"})
+    @GetMapping("/health/info")
+    String legacyEditor() {
+        return "redirect:/mypage/health/edit";
+    }
+
+    @GetMapping("/mypage")
+    String home(Authentication auth) {
+        current.id(auth);
+        return "health/mypage-home";
+    }
+
+    @GetMapping({"/mypage/examples","/mypage/daily","/mypage/health","/mypage/health/edit","/mypage/health/history","/mypage/consent"})
     String dashboard(Authentication auth){service.consent(current.id(auth));return "health/personal-mypage";}
     @GetMapping("/mypage/consent/document") String document(Authentication auth,Model model){
         current.id(auth);model.addAttribute("title","개발용 건강정보 저장 안내 · "+HealthService.DOCUMENT_VERSION);

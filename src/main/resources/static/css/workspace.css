@@ -136,3 +136,50 @@
 .hi-summary-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:6px 0 26px}.hi-summary-grid article{background:white;border:1px solid #dbe7de;border-radius:14px;padding:20px;min-width:0}.hi-summary-grid article>span{display:block;color:#61766c;font-size:12px}.hi-summary-grid strong{display:block;font-size:26px;letter-spacing:-.7px;line-height:1.4;margin:8px 0;color:#176d53;overflow-wrap:anywhere}.hi-summary-grid small{font-size:11px;color:#74847b}.hi-topic-card summary{cursor:pointer;font-size:15px;font-weight:700;color:#24644e;min-height:44px;line-height:1.7;padding:8px 0}.hi-topic-card[open] summary{margin-bottom:10px}.hi-topic-card summary:focus-visible{outline:2px solid #167257;outline-offset:3px}.hi-guide-icon{display:inline-grid;place-items:center;width:34px;height:34px;background:#edf6ef;border-radius:10px;font-size:20px;vertical-align:middle}.hi-tailored-grid .hi-card h3{font-size:21px}.hi-main .hi-scale{height:18px}.hi-main .hi-metric-head strong{font-variant-numeric:tabular-nums}
 @media(max-width:1000px){.hi-summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.hi-summary-grid{gap:10px;margin-bottom:22px}.hi-summary-grid article{padding:16px}.hi-summary-grid strong{font-size:22px}.hi-summary-grid small{line-height:1.5;display:block}}
+
+/* 식재료 구매와 AI 레시피·식단 상세 화면의 공통 사이드 메뉴 */
+.ui-shell > .ui-sidebar.ui-sidebar--service {
+    padding: 7px;
+    border-radius: 14px;
+}
+.ui-shell > .ui-sidebar.ui-sidebar--service nav {
+    display: grid;
+    gap: 5px;
+    padding: 0;
+    overflow: visible;
+}
+.ui-shell > .ui-sidebar.ui-sidebar--service nav a {
+    display: flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 7px 10px;
+    border-radius: 8px;
+    color: var(--ink);
+    font-size: .875rem;
+    font-weight: 600;
+    line-height: 1.45;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+.ui-shell > .ui-sidebar.ui-sidebar--service nav a:hover {
+    background: #eef5ef;
+    color: #17463b;
+}
+.ui-shell > .ui-sidebar.ui-sidebar--service nav a[aria-current="page"] {
+    background: #173f36;
+    color: #fff;
+    font-weight: 700;
+}
+@media (min-width: 801px) {
+    .ui-shell:has(> .ui-sidebar--service) {
+        grid-template-columns: 190px minmax(0, 1fr);
+        gap: 22px;
+    }
+}
+@media (max-width: 800px) {
+    .ui-shell > .ui-sidebar.ui-sidebar--service { margin-bottom: 12px; }
+    .ui-shell > .ui-sidebar.ui-sidebar--service nav {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .ui-shell > .ui-sidebar.ui-sidebar--service nav a { min-height: 44px; }
+}

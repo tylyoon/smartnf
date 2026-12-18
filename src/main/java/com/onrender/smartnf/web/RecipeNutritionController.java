@@ -1,5 +1,8 @@
 package com.onrender.smartnf.web;
 
+import com.onrender.smartnf.nutrition.NutritionCatalogVersions;
+import org.springframework.beans.factory.annotation.Autowired;
+
 import com.onrender.smartnf.health.HealthException;
 import com.onrender.smartnf.health.CurrentHealthMember;
 import org.springframework.security.core.Authentication;
@@ -21,7 +24,14 @@ import org.springframework.web.server.ResponseStatusException;
 @RestController
 public class RecipeNutritionController {
     private final AiNutritionService ai; private final CurrentHealthMember current;
-    public RecipeNutritionController(AiNutritionService ai,CurrentHealthMember current){this.ai=ai;this.current=current;}
+    private final NutritionCatalogVersions catalogs;
+
+    public RecipeNutritionController(AiNutritionService ai,CurrentHealthMember current){this(ai,current,null);}
+
+    @Autowired
+    public RecipeNutritionController(AiNutritionService ai,CurrentHealthMember current,NutritionCatalogVersions catalogs){
+        this.ai=ai;this.current=current;this.catalogs=catalogs;
+    }
     private record NutritionFood(Map<String,BigDecimal> nutrients,java.util.Set<String> aiKeys) {}
     private static final List<String> KEYS = List.of(
             "energy", "carbohydrate", "protein", "fat", "sodium", "fiber", "saturated_fat", "sugars");
@@ -42,16 +52,22 @@ public class RecipeNutritionController {
         var ids=new java.util.HashSet<String>();
         for(var meal:request.meals())if(meal!=null&&meal.ingredients()!=null)for(var ingredient:meal.ingredients())if(ingredient!=null&&ingredient.foodId()!=null&&ingredient.foodId().startsWith("ai:"))ids.add(ingredient.foodId());
         if(ids.size()>600)throw invalid();
+        var references=catalogs==null?MealCatalog.bundled():catalogs.foods();
         Map<String,AiNutritionService.Estimate> confirmed=Map.of();
-        if(!ids.isEmpty())try{confirmed=ai.confirmed(current.id(auth),ids);}catch(HealthException e){throw new ResponseStatusException(org.springframework.http.HttpStatusCode.valueOf(e.status()),e.getMessage());}
+        if(!ids.isEmpty())try{confirmed=ai.confirmed(current.id(auth),ids,references);}catch(HealthException e){throw new ResponseStatusException(org.springframework.http.HttpStatusCode.valueOf(e.status()),e.getMessage());}
         var sources=confirmed;
-        return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(request.meals().stream().map(meal->calculate(meal,Boolean.TRUE.equals(request.estimate()),sources)).toList());
+        return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(request.meals().stream().map(meal->calculate(meal,Boolean.TRUE.equals(request.estimate()),sources,references)).toList());
     }
 
     static Analysis calculate(Meal meal) { return calculate(meal, false); }
 
     static Analysis calculate(Meal meal, boolean estimate) {return calculate(meal,estimate,Map.of());}
     static Analysis calculate(Meal meal, boolean estimate,Map<String,AiNutritionService.Estimate> aiFoods) {
+        return calculate(meal,estimate,aiFoods,MealCatalog.bundled());
+    }
+
+    static Analysis calculate(Meal meal, boolean estimate,Map<String,AiNutritionService.Estimate> aiFoods,
+                              Map<String,MealCatalog.Food> references) {
         if (meal == null || meal.name() == null || meal.name().isBlank() || meal.name().length() > 120
                 || meal.servings() < 1 || meal.servings() > 24 || meal.ingredients() == null
                 || meal.ingredients().isEmpty() || meal.ingredients().size() > 600) throw invalid();
@@ -72,7 +88,7 @@ public class RecipeNutritionController {
                     if(ai==null){foods.add(null);continue;}
                     foods.add(new NutritionFood(ai.nutrients(),new java.util.HashSet<>(ai.aiKeys())));matched++;continue;
                 }
-                var food = MealCatalog.find(ingredient.foodId());
+                var food = MealCatalog.find(references,ingredient.foodId());
                 if (!food.basis().matches("100g(?: .*)?")) throw invalid();
                 foods.add(new NutritionFood(food.nutrients(),java.util.Set.of()));
                 matched++;

@@ -1,0 +1,12 @@
+<details th:fragment="sources(target)" class="diet-inputs" th:attr="data-diet-target=${target}">
+    <summary>입력 출처 확인</summary>
+    <p>직접 입력은 아래 기존 작성 화면에서 계속 이용할 수 있습니다.</p>
+    <form data-input-read>
+        <label>오늘의 선택 저장 날짜 <input type="date" required min="1900-01-01" max="2100-12-31"></label>
+        <button type="submit">저장 식품 조회</button>
+    </form>
+    <div data-input-foods></div>
+    <div th:replace="~{fragments/diet-consultations :: picker}"></div>
+    <div data-input-solution></div>
+    <p data-input-status role="status"></p>
+</details>

@@ -122,6 +122,7 @@ public class HealthRepository {
     }
     void erase(long member){
         FoodConditionService.erase(jdbc,member);
+        RenalFoodPreferences.erase(jdbc,member);
         jdbc.update("DELETE FROM health_tracking_selection WHERE member_id=?",member);
         jdbc.update("DELETE FROM health_meal_ingredients WHERE day_id IN (SELECT id FROM health_meal_days WHERE member_id=?)",member);
         jdbc.update("DELETE FROM health_meal_items WHERE day_id IN (SELECT id FROM health_meal_days WHERE member_id=?)",member);

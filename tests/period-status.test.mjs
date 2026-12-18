@@ -1,8 +1,8 @@
 import fs from 'node:fs';import vm from 'node:vm';import assert from 'node:assert/strict';
 const root=new URL('../src/main/resources/',import.meta.url),source=fs.readFileSync(new URL('static/js/meal-studio.js',root),'utf8');
-const nodes=new Map(),$=id=>{if(!nodes.has(id))nodes.set(id,{textContent:'',replaceChildren(){},setAttribute(){}});return nodes.get(id);};
+const nodes=new Map(),$=id=>{if(!nodes.has(id))nodes.set(id,{value:'2026-12-07',textContent:'',replaceChildren(){},setAttribute(){}});return nodes.get(id);};
 const week={dataset:{view:'week'},id:'week',setAttribute(){}},month={dataset:{view:'month'},id:'month',setAttribute(){}};
-const c={pendingSave:null,saving:false,building:false,view:'month',period:[{month:true}],periods:{week:[{week:true}],month:[]},periodMessages:{week:'주간 추천 완료',month:'1/5구간 월간 오류'},criteriaFor:{},baseline:new Map(),tabs:[week,month],$,renderCalendar(){},renderCriteriaReport(){},persistStudio(){}};
+const c={pendingSave:null,saving:false,building:false,view:'month',period:[{month:true}],periods:{week:[{week:true}],month:[]},periodMessages:{week:'주간 추천 완료',month:'1/5구간 월간 오류'},criteriaFor:{},updateGenerationCount(){},baseline:new Map(),tabs:[week,month],$,renderCalendar(){},renderCriteriaReport(){},persistStudio(){}};
 vm.createContext(c);vm.runInContext(source.slice(source.indexOf('function switchView('),source.indexOf('tabs.forEach((tab, index)'))+';this.switchView=switchView;',c);
 c.switchView(week);assert.equal($('fs-period-status').textContent,'주간 추천 완료');assert.equal($('fs-build').textContent,'주간 식단 추천받기');c.switchView(month);assert.equal($('fs-period-status').textContent,'1/5구간 월간 오류');
 c.periodMessages.week='';c.switchView(week);assert.equal($('fs-period-status').textContent,'','monthly error never leaks into an untouched weekly tab');

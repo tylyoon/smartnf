@@ -67,7 +67,7 @@ class HomeCsrfTimingTests {
         var sc=new MockServletContext();var response=new MockHttpServletResponse();var request=new StrictRequest(sc,response);deferred(request,response);
         assertNull(request.getSession(false));new SmartNavigationAdvice(new SmartNavigation()).prepareHtmlCsrf(request);
         assertNotNull(request.getSession(false));assertFalse(response.isCommitted());render(request,response,Map.of());
-        var html=response.getContentAsString();assertTrue(html.contains("건강한 선택부터"));assertTrue(html.contains("smartnf-chat-root"));assertTrue(html.contains("name=\"_csrf\""));
+        var html=response.getContentAsString();assertTrue(html.contains("건강한 식생활부터"));assertTrue(html.contains("smartnf-chat-root"));assertTrue(html.contains("name=\"_csrf\""));
     }
     @Test void controllerAdviceRunsBeforeActualSecurityHomeViewAndKeepsCsrfEnforcement()throws Exception {
         try(var context=new AnnotationConfigWebApplicationContext()){

@@ -17,3 +17,8 @@
 /* Keep the heading row independent from explanatory text; list each raw ingredient once. */
 .fn-classification-heading{align-items:center}.fn-classification-heading .fn-cuisine-wrap{flex:0 1 auto;align-items:center;gap:0}.fn-classification-heading h3{margin:0;line-height:1.4}.fn-classification-heading .fn-cuisine-wrap label{margin:0}.fn-classification-heading .fn-cuisine-wrap select{margin:0;box-sizing:border-box}#fn-cuisine-note{margin:8px 0 0}.fn-recipe-chips{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0;min-width:0}.fn-recipe-group .fn-recipe-chip{min-height:40px;max-width:100%;padding:7px 10px;white-space:normal;overflow-wrap:anywhere;text-align:left;font-size:12px;font-weight:400;background:#fff;border-color:#b5cdbf}.fn-recipe-group .fn-recipe-chip[aria-pressed=true]{background:#dbeee1;border:2px solid #19674b;color:#124830;font-weight:700;padding:6px 9px}.fn-recipe-group-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.fn-recipe-group-actions button:disabled{opacity:.5;cursor:default}.fn-recipe-group-actions .fn-recipe-exclude:not(:disabled){background:#19674b;color:#fff;border-color:#19674b}@media(max-width:760px){.fn-classification-heading{align-items:stretch}.fn-classification-heading .fn-cuisine-wrap{flex:0 1 auto}.fn-recipe-group .fn-recipe-chip{min-height:44px}}
 #fn-category-heading{margin:0}
+
+.fn-nutrition-page :is(#fn-status, #fn-query-note, #plan-save-status, [data-flow-status], [data-registration-status]):empty { margin: 0; }
+.fn-nutrition-page #plan-save-status:empty { display: none; }
+.fn-nutrition-page .plan-save-form { padding-block: 0; }
+.fn-nutrition-page .fn-save-warning { margin-block: 8px; }

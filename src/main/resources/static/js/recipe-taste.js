@@ -15,12 +15,14 @@ async function api(url,body){
  if(!r.ok)throw Error(r.status===409?'다른 화면에서 수정되었습니다. 새로고침 후 다시 시도해 주세요.':'요청을 완료하지 못했습니다. 잠시 후 다시 시도해 주세요.');return r.json();
 }
 let state,matched=null;const cards=new Map();
-const country=select('나라·문화권',['전체',...cuisines],'전체'),role=select('한 끼 역할',['전체',...roles],'전체'),sort=select('정렬',['최근 저장순','취향순'],'최근 저장순');
+const country=select('나라·문화권',['전체',...cuisines],'전체'),role=select('한 끼 역할',['전체',...roles],'전체'),sort=select('정렬',['최근 저장순','취향순','가나다순'],'최근 저장순');
 const query=el('input');query.placeholder='예: 두부 들어간 한식, 돼지고기 없는 요리';query.maxLength=200;query.setAttribute('aria-label','저장 레시피 자연어 검색');
 const status=$('rt-status');
 function order(){
  if(!state)return;let visible=0;
- const list=[...state.recipes];if(sort.s.value==='취향순')list.sort((a,b)=>(a.distance??Infinity)-(b.distance??Infinity)||b.number-a.number);
+ const list=[...state.recipes];
+ if(sort.s.value==='취향순')list.sort((a,b)=>(a.distance??Infinity)-(b.distance??Infinity)||b.number-a.number);
+ if(sort.s.value==='가나다순')list.sort((a,b)=>a.recipe.name.trim().localeCompare(b.recipe.name.trim(),'ko')||b.number-a.number);
  for(const item of list){const card=cards.get(item.number);if(!card)continue;const f=item.features;
  card.hidden=!(country.s.value==='전체'||country.s.value===f.cuisine)||!(role.s.value==='전체'||role.s.value===f.role||f.role==='겸용'&&['메인','사이드'].includes(role.s.value))||matched!==null&&!matched.has(item.number);
  if(!card.hidden)visible++;const root=$('rt-list'),ordered=[...root.querySelectorAll(':scope > [data-recipe-number]')],at=list.indexOf(item);if(ordered[at]!==card)root.insertBefore(card,ordered[at]||null);}
@@ -57,7 +59,7 @@ function tasteSlider(label){
  wrap.append(caption,input,value,clear);paint();return {wrap,input,set,paint};
 }
 function featureEditor(item,card){
- const root=card.querySelector('.rt-tools');root.replaceChildren();card.open=true;
+ const root=card.querySelector('.rt-tools');root.replaceChildren();
  let baseline=structuredClone(item.features.source==='RULE'&&item.prediction?item.prediction:item.features),dirty=false,saving=false,fieldsDirty=false,metadataDirty=false;
  const heading=card.querySelector('summary');
  const badge=card.querySelector('.rt-badge')||el('span',null,'rt-badge');badge.textContent=`${baseline.cuisine} · ${baseline.role}`;heading.append(badge);
@@ -85,7 +87,7 @@ function featureEditor(item,card){
  }
  display();section.addEventListener('input',event=>{dirty=true;if(event.target!==tasted)fieldsDirty=true;if(event.target===countryField.s||event.target===roleField.s)metadataDirty=true;updateSliders();});
  tasted.addEventListener('change',()=>{dirty=true;note.textContent=tasted.checked?'현재 입력값을 먹어본 뒤의 평가로 저장합니다.':'현재 입력값을 예상값으로 저장합니다.';});
- const changed=()=>{dirty=true;message.textContent='변경한 내용을 분류 및 평가 저장으로 저장해 주세요.';};liking.onChange(changed);again.onChange(changed);
+ const changed=()=>{dirty=true;card.open=true;message.textContent='변경한 내용을 분류 및 평가 저장으로 저장해 주세요.';};liking.onChange(changed);again.onChange(changed);
  const read=()=>Object.fromEntries(Object.entries(tasteInputs).filter(([,input])=>input.dataset.known==='true').map(([key,input])=>[key,Number(input.value)]));
  const save=btn('분류 및 평가 저장',async()=>{
   if(saving)return;saving=true;save.disabled=true;message.textContent='저장 중…';

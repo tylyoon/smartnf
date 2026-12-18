@@ -17,7 +17,14 @@ import tools.jackson.databind.json.JsonMapper;
 public class GeminiPeriodService {
  public record Criteria(boolean general,boolean special,boolean lowerSodium,boolean fiber,Double energy,Double sodium,String targetSource,List<String> excluded,Map<String,Double> personal){}
  public record FixedDish(String id,String role,MyRecipeService.Snapshot recipe){}
- public record Request(UUID requestId,LocalDate first,int days,List<String> meals,Criteria criteria,boolean usePreferences,boolean consent,List<String> previousNames,@com.fasterxml.jackson.annotation.JsonInclude(com.fasterxml.jackson.annotation.JsonInclude.Include.NON_EMPTY) List<FixedDish> fixedDishes,@com.fasterxml.jackson.annotation.JsonInclude(com.fasterxml.jackson.annotation.JsonInclude.Include.NON_EMPTY) List<String> excludedRecipeNames){
+ public record Sources(RecipeSelectionController.Input selection,List<Long> recipeNumbers) {}
+ public record Request(UUID requestId,LocalDate first,int days,List<String> meals,Criteria criteria,boolean usePreferences,boolean consent,List<String> previousNames,@com.fasterxml.jackson.annotation.JsonInclude(com.fasterxml.jackson.annotation.JsonInclude.Include.NON_EMPTY) List<FixedDish> fixedDishes,@com.fasterxml.jackson.annotation.JsonInclude(com.fasterxml.jackson.annotation.JsonInclude.Include.NON_EMPTY) List<String> excludedRecipeNames,@com.fasterxml.jackson.annotation.JsonInclude(com.fasterxml.jackson.annotation.JsonInclude.Include.NON_NULL) com.onrender.smartnf.health.DietRequirements.Reference requirement,
+  @com.fasterxml.jackson.annotation.JsonInclude(com.fasterxml.jackson.annotation.JsonInclude.Include.NON_NULL) Sources sources){
+  public Request(UUID id,LocalDate first,int days,List<String> meals,Criteria criteria,boolean taste,boolean consent,List<String> previous,
+      List<FixedDish> fixed,List<String> excluded,com.onrender.smartnf.health.DietRequirements.Reference requirement){
+   this(id,first,days,meals,criteria,taste,consent,previous,fixed,excluded,requirement,null);
+  }
+  public Request(UUID id,LocalDate first,int days,List<String> meals,Criteria criteria,boolean usePreferences,boolean consent,List<String> previousNames,List<FixedDish> fixed,List<String> excluded){this(id,first,days,meals,criteria,usePreferences,consent,previousNames,fixed,excluded,null);}
   public Request(UUID id,LocalDate first,int days,List<String> meals,Criteria criteria,boolean usePreferences,boolean consent,List<String> previousNames,List<FixedDish> fixed){this(id,first,days,meals,criteria,usePreferences,consent,previousNames,fixed,List.of());}
   public Request(UUID id,LocalDate first,int days,List<String> meals,Criteria criteria,boolean usePreferences,boolean consent,List<String> previousNames){this(id,first,days,meals,criteria,usePreferences,consent,previousNames,List.of());}
  }
@@ -30,10 +37,49 @@ public class GeminiPeriodService {
  private static final Set<String> MEALS=Set.of("breakfast","lunch","dinner"),KINDS=Set.of("bowl","soup","main","staple","side");
  private static final Pattern GRAMS=Pattern.compile("(.+?)\\s+((?:[0-9]{1,3}(?:,[0-9]{3})+|[0-9]+)(?:\\.[0-9]{1,6})?)\\s*(?:g|그램)",Pattern.CASE_INSENSITIVE);
  private final JdbcTemplate jdbc;private final GeminiPeriodClient gemini;private final TransactionTemplate tx;
+ @org.springframework.beans.factory.annotation.Autowired
+ private com.onrender.smartnf.health.DietRequirementService dietRequirements;
+ @org.springframework.beans.factory.annotation.Autowired private RecipeSelectionController selection;
+ @org.springframework.beans.factory.annotation.Autowired private MyRecipeService myRecipes;
  private final JsonMapper json=JsonMapper.builder().build();private final Set<Long> running=ConcurrentHashMap.newKeySet();
  public GeminiPeriodService(JdbcTemplate jdbc,GeminiPeriodClient gemini,PlatformTransactionManager manager){this.jdbc=jdbc;this.gemini=gemini;this.tx=new TransactionTemplate(manager);}
  public Result generate(long member,Request request,Map<String,Double> taste){
-  validateRequest(request);jdbc.update("DELETE FROM gemini_period_requests WHERE created_at < ?",java.sql.Timestamp.from(Instant.now().minus(Duration.ofDays(7))));String hash=MyRecipeService.fingerprint(json.writeValueAsString(request));
+  validateRequest(request);
+  List<String> directionsForPrompt=List.of();
+  RecipeSelectionController.Preview sources=null;
+  List<MyRecipeService.Saved> chosenRecipes=List.of();
+  if(request.sources()!=null){
+   try{
+    if(request.sources().selection()!=null) {
+     var source=request.sources().selection();
+     if(source.ingredients()!=null&&!source.ingredients().isEmpty()||source.dishes()!=null&&!source.dishes().isEmpty()||source.settings()!=null)
+      throw error(HttpStatus.BAD_REQUEST,"저장한 식품과 상담만 불러올 수 있습니다.");
+     sources=selection.resolvePeriod(member,source);
+     directionsForPrompt=sources.preferences().stream().map(Enum::name).toList();
+    }
+    var numbers=request.sources().recipeNumbers();
+    if(numbers!=null&&!numbers.isEmpty()){
+     if(numbers.size()>10||numbers.stream().anyMatch(number->number==null||number<1))throw error(HttpStatus.BAD_REQUEST,"MyRecipe 선택을 확인해 주세요.");
+     chosenRecipes=myRecipes.list(member).stream().filter(row->numbers.contains(row.number())).toList();
+     if(chosenRecipes.size()!=new HashSet<>(numbers).size())throw error(HttpStatus.NOT_FOUND,"선택한 MyRecipe를 찾을 수 없습니다.");
+    }
+   }catch(com.onrender.smartnf.health.HealthException invalid){
+    throw new ResponseStatusException(org.springframework.http.HttpStatusCode.valueOf(invalid.status()),invalid.getMessage());
+   }
+  }
+  if(request.requirement()!=null && (sources==null||sources.consultation()==null)){
+   try{
+    var directions=dietRequirements.generationPreferences(member,request.requirement(),com.onrender.smartnf.health.DietRequirements.Target.meal,false);
+    directionsForPrompt=directions.stream().map(Enum::name).toList();
+    for(var direction:directions){
+     if((direction.name().equals("lunch")||direction.name().equals("dinner"))&&!request.meals().contains(direction.name()))
+      throw error(HttpStatus.CONFLICT,"확정한 끼니를 식단 요청에 포함해 주세요.");
+    }
+   }catch(com.onrender.smartnf.health.HealthException invalid){
+    throw new ResponseStatusException(org.springframework.http.HttpStatusCode.valueOf(invalid.status()),invalid.getMessage());
+   }
+  }
+  jdbc.update("DELETE FROM gemini_period_requests WHERE created_at < ?",java.sql.Timestamp.from(Instant.now().minus(Duration.ofDays(7))));String hash=MyRecipeService.fingerprint(json.writeValueAsString(request));
   var old=reservation(member,request.requestId());if(old!=null)return replay(old,hash);
   if(!running.add(member))throw error(HttpStatus.CONFLICT,"이 계정의 식단 추천이 진행 중입니다. 완료 후 다시 눌러주세요.");
   try{
@@ -45,8 +91,20 @@ public class GeminiPeriodService {
     List<Dish> pool=new ArrayList<>();List<String> savedAliases=new ArrayList<>();
     for(int i=0;i<originals.size();i++){var dish=originals.get(i);String alias="saved-"+(i+1);pool.add(new Dish(alias,dish.kind(),dish.recipe()));if(saved.contains(dish.id()))savedAliases.add(alias);}
     var fixed=fixedDishes(request);fixed.forEach(d->pool.add(new Dish(d.id(),d.role(),d.recipe())));
-    Set<String> privateHashes=new HashSet<>();fixed.forEach(d->privateHashes.add(MyRecipeService.fingerprint(json.writeValueAsString(d.recipe()))));
-    var input=new LinkedHashMap<String,Object>();input.put("excludedRecipeNames",request.excludedRecipeNames()==null?List.of():request.excludedRecipeNames());input.put("fixedDishes",fixed);input.put("first",request.first().toString());input.put("days",request.days());input.put("meals",request.meals());input.put("criteria",request.criteria());input.put("previousNames",request.previousNames()==null?List.of():request.previousNames());input.put("savedRecipeIds",List.copyOf(savedAliases));input.put("tasteTargets",taste==null?Map.of():taste);input.put("recipes",pool.stream().map(d->Map.of("id",d.id(),"kind",d.kind(),"recipe",Map.of("name",d.recipe().name(),"servings",d.recipe().servings(),"ingredients",d.recipe().ingredients()))).toList());
+    Set<String> privateHashes=new HashSet<>();
+    for(var recipe:chosenRecipes){
+     var checked=canonicalRecipe(recipe.recipe(),request.criteria(),"savedRecipe");
+     String alias="chosen-"+(savedAliases.size()+1);
+     pool.add(new Dish(alias,"main",checked));savedAliases.add(alias);
+     privateHashes.add(MyRecipeService.fingerprint(json.writeValueAsString(checked)));
+    }
+    fixed.forEach(d->privateHashes.add(MyRecipeService.fingerprint(json.writeValueAsString(d.recipe()))));
+    var input=new LinkedHashMap<String,Object>();input.put("generalDietDirections",directionsForPrompt);input.put("excludedRecipeNames",request.excludedRecipeNames()==null?List.of():request.excludedRecipeNames());input.put("fixedDishes",fixed);input.put("first",request.first().toString());input.put("days",request.days());input.put("meals",request.meals());input.put("criteria",request.criteria());input.put("previousNames",request.previousNames()==null?List.of():request.previousNames());input.put("savedRecipeIds",List.copyOf(savedAliases));input.put("tasteTargets",taste==null?Map.of():taste);input.put("recipes",pool.stream().map(d->Map.of("id",d.id(),"kind",d.kind(),"recipe",Map.of("name",d.recipe().name(),"servings",d.recipe().servings(),"ingredients",d.recipe().ingredients()))).toList());
+    if(sources!=null){
+     var foods=sources.units().stream().flatMap(unit->unit.choices().stream()).distinct().toList();
+     input.put("selectedFoods",foods.stream().map(food->Map.of("name",food.name(),"kind",food.kind(),
+       "scope",food.scope(),"management",food.management())).toList());
+    }
     Result result=gemini.withinRecommendation(()->recommend(input,request,pool));
     // Only validated used recipe snapshots are shared; no private overrides/feedback are copied.
     return tx.execute(status->{

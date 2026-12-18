@@ -15,5 +15,12 @@ public class AiNutritionController {
  private <T>ResponseEntity<T> ok(T body){return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(body);}
  @GetMapping("/api/me/ai-nutrition")public ResponseEntity<List<AiNutritionService.Estimate>> list(Authentication auth){return ok(service.list(member(auth)));}
  @PostMapping("/api/me/ai-nutrition")public ResponseEntity<AiNutritionService.Estimate> request(Authentication auth,@RequestBody AiNutritionService.Input input){return ok(service.request(member(auth),input));}
+ @org.springframework.beans.factory.annotation.Autowired
+ private AiServiceConsentController aiConsent;
+ @PostMapping("/api/me/ai-nutrition/recipe-auto")
+ public ResponseEntity<AiNutritionService.Estimate> recipeAuto(Authentication auth,@RequestBody AiNutritionService.Input input) {
+    if (!aiConsent.agreed(auth)) throw new ResponseStatusException(org.springframework.http.HttpStatus.FORBIDDEN);
+    return ok(service.request(member(auth),input));
+ }
  @PostMapping("/api/me/ai-nutrition/{id}/review")public ResponseEntity<AiNutritionService.Estimate> review(Authentication auth,@PathVariable("id")String id,@RequestBody AiNutritionService.Review input){return ok(service.review(member(auth),id,input));}
 }

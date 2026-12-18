@@ -5,3 +5,12 @@
 .reference-table th,.reference-table td{padding:14px 16px;border-top:1px solid #dce8df;vertical-align:top}
 .reference-table thead{background:#edf5ef}
 .reference-table-wrap:focus-visible{outline:3px solid #2d8aab;outline-offset:3px}
+.reference-section { margin-block: 1.5rem; }
+.reference-section h2 { margin-bottom: 0.5rem; }
+.reference-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.65rem; margin-block: 1rem; }
+.reference-actions input[type=file] { min-width: 0; max-width: 100%; }
+.reference-table form { margin-block-start: 0.4rem; }
+.reference-digest { display: block; max-width: 26ch; overflow-wrap: anywhere; }
+.reference-result, .reference-error { padding: 0.7rem 0.9rem; border-radius: 0.5rem; }
+.reference-result { color: #174d3c; background: #e9f3eb; }
+.reference-error { color: #7a2520; background: #fcece8; }

@@ -31,6 +31,7 @@ public class NaverMemberService {
         repository.insertSocial(memberId,"naver",pending.providerId(),now);
         repository.grantUser(memberId,now);
         for(long document:documents)repository.recordAgreement(memberId,document,now);
+        if(form.isAiAccepted())repository.changeAiConsent(memberId,true,now);
     }
     private OAuth2AuthenticationException rejected(){return new OAuth2AuthenticationException(new OAuth2Error("naver_account_unavailable"));}
 }
